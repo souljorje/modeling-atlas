@@ -14,7 +14,7 @@
             d.querySelector('a[href="#' + id + '"]'),
         );
         panel.innerHTML =
-            '<button class="close-term" aria-label="Close concept">×</button><span class="meta"></span><h2 id="concept-title"></h2><p></p><h3>At the café</h3><p></p><div></div><h3>In this topic</h3><nav></nav><a class="jump-term">Go to definition →</a>';
+            '<header class="concept-head"><span class="meta"></span><button type="button" class="close-term" aria-label="Close concept">×</button></header><div class="dialog-scroll concept-content" tabindex="0" role="region" aria-labelledby="concept-title"><h2 id="concept-title"></h2><p></p><h3>At the café</h3><p></p><div class="concept-details"></div><h3>In this topic</h3><nav></nav><a class="jump-term">Go to definition →</a></div>';
         const find = (s) => panel.querySelector(s);
         find('.meta').textContent = section.dataset.searchTitle;
         find('h2').textContent = term;
@@ -59,7 +59,7 @@
             edge.textContent = 'in topic';
             graph.append(edge, parent);
         }
-        const details = find('div');
+        const details = find('.concept-details');
         const heading = document.createElement('h3');
         heading.textContent = 'Connections';
         details.append(heading, graph);
@@ -74,7 +74,7 @@
             seen.add(d.textContent);
             const clone = d.cloneNode(true);
             clone.open = true;
-            find('div').append(clone);
+            details.append(clone);
         }
         for (const b of others) {
             const next = document.createElement('button');
@@ -85,7 +85,7 @@
         find('.jump-term').href = '#' + id;
         if (!panel.open) panel.showModal();
         find('.close-term').focus();
-        panel.scrollTop = 0;
+        find('.concept-content').scrollTop = 0;
     }
     document.addEventListener(
         'click',

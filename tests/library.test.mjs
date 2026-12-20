@@ -15,3 +15,8 @@ test('Standalone drawings require no theme or external resources', () => {
     }
     assert.notEqual(objects.order, objects.form);
 });
+test('Café captions own the labels and live order number', () => {
+    for (const key of ['form', 'order', 'ticket', 'recipe', 'costs'])
+        assert.doesNotMatch(objects[key], /<text|#42/);
+    assert.equal(objects.order, objects.ticket);
+});

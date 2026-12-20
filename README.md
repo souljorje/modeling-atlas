@@ -43,9 +43,9 @@ The HTML fragments are trusted editorial source. The static renderer escapes tex
 
 The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Google Fonts supplies Instrument Sans and IBM Plex Mono. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](ui/ICONOIR-LICENSE).
 
-Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared viewBox, outline and grayscale tokens in plates.mjs. Keep the ground transparent. Each symbol has a specific meaning, with distinct blank and completed forms. Inspect new drawings in both themes at the 390px mobile width. The [gallery](src/pages/illustrations.astro) and its standalone SVG downloads use the same [drawing library](ui/illustrations) as both editions.
+Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared viewBox, outline and grayscale tokens in plates.mjs. Keep the ground transparent. Use silhouettes and shading. Keep words and values in captions so they can change with the café. Inspect new drawings in both themes at the 390px mobile width. The [gallery](src/pages/illustrations.astro) and its standalone SVG downloads use the same [drawing library](ui/illustrations) as both editions.
 
-Edit diagrams in [content/diagrams](content/diagrams) using Mermaid flowchart LR syntax. [Pele](https://github.com/obsidianmd/pele) renders both LR and TB layouts during the Astro build. The narrow layout is selected below 721px and the zoom dialog copies the visible variant. Keep precise diagrams separate when the shape of a relationship matters. The opening scene and illustrations need no external assets.
+Edit diagrams in [content/diagrams](content/diagrams) using Mermaid flowchart LR syntax. [Pele](https://github.com/obsidianmd/pele) renders both LR and TB layouts during the Astro build. The layout with the smaller width is selected below 721px and the zoom dialog copies the visible variant. Keep precise diagrams separate when the shape of a relationship matters. The opening scene and illustrations need no external assets.
 
 ## Content and projections
 

@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
  for edition in ['index','guide']:
   for w in [1280,390]:
-   page=browser.new_page(viewport=dict(width=w,height=840),reduced_motion='reduce',color_scheme='dark' if w==375 else 'light')
+   page=browser.new_page(viewport=dict(width=w,height=647 if w==390 else 840),has_touch=w==390,is_mobile=w==390,reduced_motion='reduce',color_scheme='dark' if w==390 else 'light')
    page.on('pageerror',lambda e:errors.append(str(e)))
    page.route('**/*',lambda r:r.continue_() if r.request.url.startswith('file:') else r.abort())
    page.set_default_timeout(4000)
@@ -24,6 +24,38 @@ with sync_playwright() as pw:
    assert page.locator('#systems [data-object=espresso]').count()==1
    if w==390:
     assert page.locator('.terms:not(.tech-table) tbody td:last-child').first.evaluate("(n)=>getComputedStyle(n,'::before').content")=='none'
+    if edition=='guide':
+     page.click('#philosophy .reference-details summary')
+    page.tap('[data-inspect=philosophy-abstraction]')
+    close=page.locator('.close-term')
+    box=close.bounding_box()
+    assert box['x']+box['width']>=w-20 and box['y']<25
+    start=page.evaluate('scrollY')
+    cdp=page.context.new_cdp_session(page)
+    def swipe(x,y,dx,dy):
+     for i in range(11):
+      cdp.send('Input.dispatchTouchEvent',dict(type='touchMove' if i else 'touchStart',
+       touchPoints=[dict(x=x+i*dx/10,y=y+i*dy/10)]))
+     cdp.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+    swipe(180,535,0,-400)
+    page.wait_for_function("document.querySelector('.concept-content').scrollTop>0 && document.querySelector('.jump-term').getBoundingClientRect().bottom<=innerHeight")
+    assert page.evaluate('scrollY')==start and close.bounding_box()==box
+    close.tap()
+    assert not page.locator('.concept-panel').is_visible()
+    assert page.locator('[data-diagram]').count()==9
+    for button in page.locator('[data-diagram]').all():
+     assert button.inner_text()=='' and button.get_attribute('aria-label')=='Expand diagram'
+     button.tap()
+     assert page.locator('#diagram-stage').evaluate('n=>n.scrollWidth<=n.clientWidth+1 && n.scrollHeight<=n.clientHeight+1')
+     page.tap('#diagram-close')
+    page.tap('#systems [data-diagram]')
+    page.tap('#zoom-in')
+    page.tap('#zoom-in')
+    swipe(330,300,-220,0)
+    page.wait_for_function("document.querySelector('#diagram-stage').scrollLeft>0")
+    page.tap('#zoom-fit')
+    assert page.locator('#diagram-stage').evaluate('n=>n.scrollWidth<=n.clientWidth+1')
+    page.tap('#diagram-close')
    page.select_option('#coord-mode','choreography')
    assert 'Prepared' in page.locator('#coord-diagram .pele:visible').text_content()
    page.click('#coordination-figure [data-diagram]')

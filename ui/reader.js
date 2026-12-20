@@ -774,6 +774,7 @@
         return clone;
     }
 
+    const compactDiagram = matchMedia('(max-width: 720px), (max-height: 500px)');
     function diagramFitScale() {
         if (!diagram || !diagramStage) return 1;
         const style = getComputedStyle(diagramStage);
@@ -782,7 +783,8 @@
         const availableWidth = Math.max(120, diagramStage.clientWidth - horizontal);
         const availableHeight = Math.max(
             160,
-            Math.min(window.innerHeight * 0.68, window.innerHeight * 0.9 - 140) - vertical,
+            (compactDiagram.matches ? diagramStage.clientHeight :
+                Math.min(window.innerHeight * 0.68, window.innerHeight * 0.9 - 140)) - vertical,
         );
         return Math.min(availableWidth / diagram.width, availableHeight / diagram.height);
     }
@@ -790,8 +792,10 @@
         if (!diagram || !diagramStage) return;
         const oldWidth = diagram.svg.getBoundingClientRect().width || diagram.width;
         const oldHeight = diagram.svg.getBoundingClientRect().height || diagram.height;
-        const centerX = (diagramStage.scrollLeft + diagramStage.clientWidth / 2) / oldWidth;
-        const centerY = (diagramStage.scrollTop + diagramStage.clientHeight / 2) / oldHeight;
+        const centerX = diagramStage.scrollWidth <= diagramStage.clientWidth ? 0.5 :
+            (diagramStage.scrollLeft + diagramStage.clientWidth / 2) / oldWidth;
+        const centerY = diagramStage.scrollHeight <= diagramStage.clientHeight ? 0.5 :
+            (diagramStage.scrollTop + diagramStage.clientHeight / 2) / oldHeight;
         diagram.zoom = Math.max(0.35, Math.min(4, zoom));
         if (reset) diagram.fitScale = diagramFitScale();
         const width = diagram.width * diagram.fitScale * diagram.zoom;
@@ -851,7 +855,7 @@
         diagramStage.replaceChildren(svg);
         diagram = { svg, width, height, zoom: 1, fitScale: 1 };
         openDialog(diagramDialog, byId('diagram-close'), button);
-        requestAnimationFrame(() => resizeDiagram(1, true));
+        resizeDiagram(1, true);
     }
     document.addEventListener('click', (event) => {
         const button = event.target.closest('button[data-diagram]');

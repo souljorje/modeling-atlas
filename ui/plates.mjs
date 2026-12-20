@@ -34,7 +34,7 @@ const labels = {
     equipment: 'Café equipment',
     form: 'Blank order form',
     order: 'Completed order',
-    language: 'Field types',
+    language: 'Modeling language',
     recipe: 'Recipe book',
     required: 'Minimum stock',
     typeRule: 'Type rule',
@@ -46,8 +46,8 @@ const labels = {
     check: 'Approved',
     stop: 'Blocked',
     suggestion: 'Draft',
-    volume: 'Volume reading',
-    reading: 'Milk reading',
+    volume: 'Volume',
+    reading: 'Sensor reading',
     chart: 'Bar chart',
 };
 export const nameOf = (key) => labels[key] ?? key[0].toUpperCase() + key.slice(1);
