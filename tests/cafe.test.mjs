@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'bun:test';
 import assert from 'node:assert/strict';
 import { change, inspect, fresh, recipes, transferAllowed } from '../model/cafe.mjs';
 test('A drink consumes exactly its recipe, without mutating earlier history', () => {

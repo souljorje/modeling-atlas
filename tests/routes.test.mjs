@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'bun:test';
 import assert from 'node:assert/strict';
 import { pathsFor } from '../model/routes.mjs';
 import { fresh, forecast } from '../model/cafe.mjs';

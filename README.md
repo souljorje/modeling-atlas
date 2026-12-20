@@ -4,7 +4,11 @@ Explore the building blocks of modeling through one neighborhood café. The refe
 
 ## Read it
 
-Run `npm ci` and then `npm run preview` with Node 22+ and Python 3, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `npm run build` and open `dist/index.html`. Keep the generated files and illustrations directory together. Any static host can serve the contents of `dist`.
+With Bun 1.5.0, run `bun install --frozen-lockfile` and then `bun run preview`, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `bun run build` and open `dist/index.html`. Keep the generated files and illustrations directory together. Any static host can serve the contents of `dist`.
+
+Use `bun run dev` for editing with Astro live reload. `bun start` serves an existing build using Bun.serve. Set `HOST` and `PORT` to override the local preview address.
+
+To publish on Surge, run `bun run build` followed by `bunx --bun surge ./dist your-site.surge.sh`. Replace the example domain with your own. This publishes all generated pages, exports and illustrations.
 
 Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
 
@@ -35,8 +39,8 @@ The HTML fragments are trusted editorial source. The static renderer escapes tex
 
 ## Checks
 
-- `npm test` runs state transition tests and builds both editions. The build checks coverage, references, focus terms, duplicate IDs, missing anchors and technology placement.
-- For browser smoke tests install Python Playwright, run `python -m playwright install chromium`, then `python tests/browser.py`. Set CHROMIUM to use a local executable. Tests block the network and exercise both pages on desktop and mobile.
+- `bun test` runs the unit tests. `bun run build` builds both editions. The build checks coverage, references, focus terms, duplicate IDs, missing anchors and technology placement.
+- Install Chromium once with `bun --bun playwright install chromium` or set `CHROMIUM` to a local executable. Run `bun run check` for the full suite, including a fresh build and browser tests on a temporary Bun server. Tests block external requests and exercise both editions on desktop and mobile.
 - The shared shift is a deterministic teaching simulation. History can branch after stepping back. Reset clears only this shift. The stock-transfer, approval and other focused experiments use independent scenarios.
 
 ## Visual assets

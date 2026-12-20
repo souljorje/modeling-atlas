@@ -9,6 +9,8 @@
     --strong-line: #b8b8b8;
     --soft: #f1f1f1;
     --faint: #e5e5e5;
+    --panel-bg: #202020;
+    --panel-text: #fafafa;
     --inverse: #202020;
     --inverse-ink: #fafafa;
     --font-sans: 'Instrument Sans', Arial, sans-serif;
@@ -28,6 +30,8 @@ html[data-theme='dark'] {
     --strong-line: #626262;
     --soft: #242424;
     --faint: #353535;
+    --panel-bg: var(--soft);
+    --panel-text: var(--ink);
     --inverse: #ededed;
     --inverse-ink: #191919;
     --focus: #d4d4d4;
@@ -43,6 +47,8 @@ html[data-theme='dark'] {
         --strong-line: #626262;
         --soft: #242424;
         --faint: #353535;
+        --panel-bg: var(--soft);
+        --panel-text: var(--ink);
         --inverse: #ededed;
         --inverse-ink: #191919;
         --focus: #d4d4d4;
@@ -923,8 +929,8 @@ kbd {
     max-width: 74ch;
 }
 .inverted {
-    background: var(--inverse);
-    color: var(--inverse-ink);
+    background: var(--panel-bg);
+    color: var(--panel-text);
     border-radius: 5px;
     padding: clamp(24px, 4vw, 42px);
     margin: 32px 0 16px;

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'bun:test';
 import { objects, standalone, plate } from '../ui/plates.mjs';
 import { readFileSync } from 'node:fs';
 const read = (name) => JSON.parse(readFileSync('content/' + name + '.json', 'utf8'));
