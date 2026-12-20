@@ -1,0 +1,394 @@
+{
+  "philosophy": [
+    [
+      "cup",
+      "Drink"
+    ],
+    [
+      "ticket",
+      "Recipe"
+    ],
+    [
+      "chart",
+      "Costs"
+    ]
+  ],
+  "systems": [
+    [
+      "milk",
+      "Ingredients"
+    ],
+    [
+      "machine",
+      "Preparation"
+    ],
+    [
+      "cup",
+      "Drink"
+    ]
+  ],
+  "metamodeling": [
+    [
+      "stack",
+      "Language"
+    ],
+    [
+      "ticket",
+      "Order form"
+    ],
+    [
+      "check",
+      "Order 42"
+    ]
+  ],
+  "structure": [
+    [
+      "person",
+      "Customer"
+    ],
+    [
+      "ticket",
+      "Order 42"
+    ],
+    [
+      "cup",
+      "Cappuccino"
+    ]
+  ],
+  "semantics": [
+    [
+      "machine",
+      "Espresso maker"
+    ],
+    [
+      "stack",
+      "Machine"
+    ],
+    [
+      "shelf",
+      "Equipment"
+    ]
+  ],
+  "constraints": [
+    [
+      "milk",
+      "100 ml left"
+    ],
+    [
+      "ticket",
+      "Need 150 ml"
+    ],
+    [
+      "stop",
+      "Blocked"
+    ]
+  ],
+  "behavior": [
+    [
+      "milk",
+      "2,000 ml"
+    ],
+    [
+      "machine",
+      "Brew one"
+    ],
+    [
+      "milk",
+      "1,850 ml"
+    ]
+  ],
+  "coordination": [
+    [
+      "ticket",
+      "Take order"
+    ],
+    [
+      "machine",
+      "Prepare"
+    ],
+    [
+      "cup",
+      "Serve"
+    ]
+  ],
+  "time": [
+    [
+      "ticket",
+      "09:00"
+    ],
+    [
+      "machine",
+      "09:02"
+    ],
+    [
+      "cup",
+      "09:04"
+    ]
+  ],
+  "knowledge": [
+    [
+      "milk",
+      "Stock"
+    ],
+    [
+      "meter",
+      "Sensor"
+    ],
+    [
+      "ticket",
+      "Reading"
+    ]
+  ],
+  "reasoning-foundations": [
+    [
+      "machine",
+      "M-12"
+    ],
+    [
+      "ticket",
+      "Type rule"
+    ],
+    [
+      "shelf",
+      "Equipment"
+    ]
+  ],
+  "intent": [
+    [
+      "person",
+      "Customer"
+    ],
+    [
+      "clock",
+      "Wait limit"
+    ],
+    [
+      "cup",
+      "Served"
+    ]
+  ],
+  "capabilities": [
+    [
+      "person",
+      "Barista"
+    ],
+    [
+      "machine",
+      "Machine"
+    ],
+    [
+      "cup",
+      "Espresso"
+    ]
+  ],
+  "operations": [
+    [
+      "shelf",
+      "Records"
+    ],
+    [
+      "ticket",
+      "Query"
+    ],
+    [
+      "chart",
+      "Result"
+    ]
+  ],
+  "verification": [
+    [
+      "ticket",
+      "Rule"
+    ],
+    [
+      "stack",
+      "Test cases"
+    ],
+    [
+      "check",
+      "Result"
+    ]
+  ],
+  "decisions": [
+    [
+      "milk",
+      "Stock"
+    ],
+    [
+      "chart",
+      "Options"
+    ],
+    [
+      "cup",
+      "Goal"
+    ]
+  ],
+  "transformation": [
+    [
+      "ticket",
+      "Order"
+    ],
+    [
+      "stack",
+      "Records"
+    ],
+    [
+      "chart",
+      "Summary"
+    ]
+  ],
+  "interoperability": [
+    [
+      "ticket",
+      "0.15 L"
+    ],
+    [
+      "meter",
+      "Convert"
+    ],
+    [
+      "milk",
+      "150 ml"
+    ]
+  ],
+  "realization": [
+    [
+      "ticket",
+      "Recipe"
+    ],
+    [
+      "machine",
+      "Executor"
+    ],
+    [
+      "cup",
+      "Result"
+    ]
+  ],
+  "evolution": [
+    [
+      "ticket",
+      "One check"
+    ],
+    [
+      "stack",
+      "New policy"
+    ],
+    [
+      "check",
+      "Two checks"
+    ]
+  ],
+  "governance": [
+    [
+      "ticket",
+      "Proposal"
+    ],
+    [
+      "person",
+      "Reviewer"
+    ],
+    [
+      "check",
+      "Approved"
+    ]
+  ],
+  "living": [
+    [
+      "meter",
+      "Observe"
+    ],
+    [
+      "stack",
+      "Update"
+    ],
+    [
+      "machine",
+      "Act"
+    ]
+  ],
+  "twins": [
+    [
+      "milk",
+      "Real stock"
+    ],
+    [
+      "meter",
+      "Compare"
+    ],
+    [
+      "ticket",
+      "Record"
+    ]
+  ],
+  "organizations": [
+    [
+      "person",
+      "Team"
+    ],
+    [
+      "ticket",
+      "Shared rule"
+    ],
+    [
+      "machine",
+      "Station"
+    ]
+  ],
+  "ai": [
+    [
+      "ticket",
+      "Staff note"
+    ],
+    [
+      "stack",
+      "Candidate fact"
+    ],
+    [
+      "person",
+      "Review"
+    ]
+  ],
+  "methodology": [
+    [
+      "ticket",
+      "Question"
+    ],
+    [
+      "meter",
+      "Observe"
+    ],
+    [
+      "chart",
+      "Compare"
+    ]
+  ],
+  "conceptual-map": [
+    [
+      "cup",
+      "Reality"
+    ],
+    [
+      "ticket",
+      "Model"
+    ],
+    [
+      "chart",
+      "Decision"
+    ]
+  ],
+  "technology-atlas": [
+    [
+      "ticket",
+      "Definition"
+    ],
+    [
+      "stack",
+      "Format"
+    ],
+    [
+      "machine",
+      "Tool"
+    ]
+  ]
+}

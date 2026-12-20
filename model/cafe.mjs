@@ -53,3 +53,11 @@ export function change(s, action) {
 export function transferAllowed(a, b, q, capacity) {
     return Number.isInteger(q) && q > 0 && q <= a && b + q <= capacity;
 }
+
+// Evaluate one alternate branch without committing it to the active shift.
+export function forecast(state, alternative) {
+    const alternate = change(state, alternative);
+    const { capacity, blocked } = inspect(alternate);
+    const next = change(alternate, 'brew');
+    return { capacity, blocked, alternate, next };
+}

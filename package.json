@@ -2,10 +2,16 @@
   "name": "modeling-atlas",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test tests/*.test.mjs && node build.mjs",
-    "preview": "node build.mjs && python3 -m http.server 4173 --directory dist --bind 127.0.0.1"
+    "build": "astro build",
+    "test": "node --test tests/*.test.mjs && npm run build",
+    "preview": "npm run build && python3 -m http.server 4173 --directory dist --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "astro": "5.18.2",
+    "marked": "15.0.12"
   }
 }

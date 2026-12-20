@@ -1,0 +1,114 @@
+{
+  "philosophy": [
+    "A recipe tells you how to make a drink. A cost sheet tells you what it costs. Both leave something out.",
+    "A projection maps a system state to selected attributes. Two different states can have the same projection."
+  ],
+  "systems": [
+    "Draw a boundary around the counter. What crosses it in each direction?",
+    "For a stock, closing quantity = opening quantity + inflow − outflow, measured in the same units over the same interval."
+  ],
+  "metamodeling": [
+    "One set of rules tells us how to design forms. Another tells us how to fill one in.",
+    "Order 42 conforms to the order schema. The schema itself conforms to a metamodel that defines fields, types and cardinalities."
+  ],
+  "structure": [
+    "A person places an order for a drink. Each connection has a name.",
+    "places ⊆ Customer × Order. If every order has exactly one buyer, then for each order o there is exactly one c with places(c, o)."
+  ],
+  "semantics": [
+    "Calling an espresso maker a machine lets us apply what we know about machines to it.",
+    "EspressoMaker ⊆ Machine ⊆ Equipment implies that every espresso maker is equipment."
+  ],
+  "constraints": [
+    "There is milk in the fridge, but there is too little for this drink.",
+    "The guard milk ≥ 150 ml fails when milk = 100 ml. A valid transfer or refill must preserve milk ≥ 0."
+  ],
+  "behavior": [
+    "A drink uses ingredients. Compare the fridge before and after.",
+    "For a permitted cappuccino action, milk′ = milk − 150 ml, beans′ = beans − 18 g and served′ = served + 1."
+  ],
+  "coordination": [
+    "A ticket lets the cashier and the barista work together.",
+    "The café requires place ≺ prepare ≺ serve for each order. Events for different orders may interleave."
+  ],
+  "time": [
+    "The same order goes through three stages. When did each one happen?",
+    "Elapsed time = t(served) − t(placed). A late recording may give a different result if record times are substituted."
+  ],
+  "knowledge": [
+    "A sensor can go quiet while there is still milk in the fridge.",
+    "Observation maps physical state to a value or unknown. An unknown reading and a measured value of zero are distinct."
+  ],
+  "reasoning-foundations": [
+    "If M-12 is an espresso machine and every espresso machine is equipment, what follows?",
+    "From P(m) and ∀x (P(x) ⇒ Q(x)), infer Q(m). The converse requires a separate premise."
+  ],
+  "intent": [
+    "A customer wants a drink before the bus arrives. That gives us a goal and a deadline.",
+    "A deadline goal is satisfied if a served event for this order occurs at or before the deadline."
+  ],
+  "capabilities": [
+    "A trained barista and a working machine together can make espresso.",
+    "A capability describes achievable outcomes under stated conditions. Availability at a given time is a separate predicate."
+  ],
+  "operations": [
+    "Counting tickets answers a question without changing the orders.",
+    "A read-only query maps a state to an answer. Executing a state-changing command may produce a successor state."
+  ],
+  "verification": [
+    "Check whether any permitted action could leave the fridge with negative stock.",
+    "An inductive invariant holds initially and is preserved by every permitted transition. Checking a few traces alone does not establish it."
+  ],
+  "decisions": [
+    "How many drinks can we make with the ingredients on hand?",
+    "For a working machine and fixed recipe, maximum servings = min floor(stockᵢ / requirementᵢ) over ingredients with positive requirements."
+  ],
+  "transformation": [
+    "A shift report counts orders but usually leaves out individual names.",
+    "A transformation f is lossless on a domain when a recovering map g exists with g(f(x)) = x for every x in that domain."
+  ],
+  "interoperability": [
+    "Two stations can agree on a quantity while using different units.",
+    "For volume in liters x, convert to milliliters with f(x) = 1,000x. Unit conversion preserves the physical quantity."
+  ],
+  "realization": [
+    "A recipe describes the steps. Someone or something must carry them out.",
+    "A realization satisfies its contract if every successful run from a permitted initial state establishes the specified postcondition."
+  ],
+  "evolution": [
+    "A tray that passed yesterday might need another check today.",
+    "The affected set is the set of trays for which valid(old, tray) differs from valid(new, tray)."
+  ],
+  "governance": [
+    "A sensible rule still needs someone with authority to approve it.",
+    "Adoption requires both a valid proposal and an authorized approver. Neither condition alone is sufficient."
+  ],
+  "living": [
+    "A stock display changes as readings arrive. An action can then change the stock itself.",
+    "A live estimate updates from successive observations. An executable transition can operate on a hypothetical state independently of the observation stream."
+  ],
+  "twins": [
+    "When a count disagrees with the register, the café must decide which value to trust.",
+    "A residual is the observed value minus the predicted value at the same time and in the same units. Noise can explain small deviations."
+  ],
+  "organizations": [
+    "The same recipe can guide a trainee and configure a machine.",
+    "Two projections may share an authoritative model while exposing different attributes and permitted operations."
+  ],
+  "ai": [
+    "An assistant can suggest that a machine is broken. A person checks the evidence.",
+    "A proposed assertion retains its source and review status. Extraction alone does not entail acceptance."
+  ],
+  "methodology": [
+    "Start with a question, watch what happens and check whether the model helps.",
+    "A model is adequate for a specified purpose when it meets explicit acceptance criteria within its declared scope."
+  ],
+  "conceptual-map": [
+    "A drink becomes a record. The record helps someone decide what to prepare next.",
+    "Observation, representation and decision are distinct mappings. A decision still requires an executor to change the system."
+  ],
+  "technology-atlas": [
+    "Different tools handle different parts of the same modeling task.",
+    "A mapping between representations may preserve structure without preserving constraints or executable behavior."
+  ]
+}

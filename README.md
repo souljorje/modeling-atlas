@@ -4,7 +4,7 @@ Explore the building blocks of modeling through one neighborhood café. The refe
 
 ## Read it
 
-Run `npm run preview` with Node 22+ and Python 3, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). No package installation is needed for the build. Alternatively run `npm run build` and open `dist/index.html`. Keep both generated HTML files together. Any static host can serve the contents of `dist`.
+Run `npm ci` and then `npm run preview` with Node 22+ and Python 3, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `npm run build` and open `dist/index.html`. Keep all six generated files together. Any static host can serve the contents of `dist`.
 
 Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
 
@@ -12,7 +12,8 @@ Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Be
 
 | Change | Source |
 | --- | --- |
-| Definition, example or introductory question | [Topics](content/topics.json) |
+| Title, question and introduction | [Topic Markdown](content/topics) |
+| Definition or example | [Topics](content/topics.json) |
 | Select the Guide’s short list | The topic’s focus array of term IDs |
 | Change reference order | [Reading path](content/path.json) |
 | Classify a topic under several dimensions | [Axes](content/axes.json) |
@@ -20,10 +21,13 @@ Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Be
 | Technology mapping | [Appendix](content/technologies.json) |
 | Chapter prose and topic placement | [Chapters](content/chapters), [Guide shell](ui/guide.html) |
 | Chapter quizzes and saved progress | [Guide behavior](ui/guide.js) |
-| Illustrations and supporting notes | [Artwork](content/art), [Notes](content/notes) |
+| Illustrations and supporting notes | [Illustrations](content/plates.json), [Notes](content/notes) |
 | Recipe, rules or action | [Café model](model/cafe.mjs) |
-| Another view of a café shift | [Lab](ui/lab.js) and the labs mapping in [build](build.mjs) |
-| Isometric drawing and optional 3D | [Scene](ui/scene.mjs), [Viewer](ui/viewer.js) |
+| Another view of a café shift | [Lab](ui/lab.js) and the labs mapping in [publisher](src/publication.mjs) |
+| Isometric cover and chapter illustrations | [Scene](ui/scene.mjs), [Illustration components](ui/plates.mjs) |
+| Simple and formal explanations | [Depth](content/depth.json) |
+| Labeled concept edges | [Relations](content/relations.json) |
+| Goals and prerequisites | [Routes](content/routes.json) |
 
 Keep IDs stable. A term can appear in different contexts with different senses, so links use scoped IDs instead of matching words. Use lowercase letters, numbers and hyphens. Add a term with id, name, meaning and example. The build supplies its searchable row, panel and permalink. To add a whole topic, add the topic record, classify it, put it in the path, create its art and notes and include a topic slot in one Guide chapter. Keep technology last.
 
@@ -37,4 +41,14 @@ The HTML fragments are trusted editorial source. The static renderer escapes tex
 
 ## Visual assets
 
-The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Google Fonts supplies Instrument Sans and IBM Plex Mono. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](ui/ICONOIR-LICENSE). The optional viewer requests Three.js 0.180.0 and [3DAssets.dev café models](https://3dassets.dev/packs/bakery-and-cafe) on demand. Network access and WebGL are needed only for that viewer and network access for the web fonts.
+The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Google Fonts supplies Instrument Sans and IBM Plex Mono. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](ui/ICONOIR-LICENSE).
+
+Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared tile, monochrome surfaces and projection in plates.mjs. Keep precise diagrams separate when the shape of a relationship matters. The opening scene and illustrations need no external assets.
+
+## Content and projections
+
+Each topic Markdown file starts with a title on an H1 line, a question on an H2 line and an introduction. The first two lines supply plain text fields. The body supports Markdown. Add matching entries in depth.json and plates.json. The Astro layout loads the two editions from the same renderer. Only trusted editorial content is compiled.
+
+Simple mode brings examples forward, Standard shows the glossary and Formal adds topic-level precision. Routes are produced by traversing prerequisites for each selected goal. The concept panel reads curated directed relationships and falls back to topic membership. These are editorial links, not automatic logical entailments.
+
+Astro also emits atlas.md, concepts.csv, atlas.json and graph.json. Publish the complete dist directory. The graph represents topics, concept membership and named relationships. Changes to the what-if selector are evaluated against a copy of the current state and never committed to the timeline.

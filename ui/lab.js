@@ -17,6 +17,13 @@
         };
         for (const [name, value] of Object.entries(facts))
             document.querySelector('[data-fact="' + name + '"]').textContent = value;
+        const structure = document.querySelectorAll('[data-plate="structure"] span');
+        structure[1].textContent = 'Order ' + order;
+        structure[2].textContent = s.drink;
+        const behavior = document.querySelectorAll('[data-plate="behavior"] span');
+        behavior[0].textContent = s.milk + ' ml';
+        behavior[1].textContent = blocked ? 'Blocked' : 'Brew one';
+        behavior[2].textContent = change(s, 'brew').milk + ' ml';
         const plan = !needed
             ? 'Goal reached.'
             : !s.machine
@@ -43,6 +50,30 @@
         };
         for (const el of panels) {
             const lens = el.dataset.lens;
+            const reading = s.sensor ? s.milk + ' ml' : 'unknown';
+            const predicted = change(s, 'brew');
+            const snapshot = el.querySelector('.snapshot');
+            snapshot.innerHTML = `<b>Facts · order #${order}</b>
+            <p>${s.drink} · machine ${s.machine ? 'on' : 'off'}<br>Milk sensor · ${reading}</p>
+            <p><b>Preconditions</b><br>Machine on · ${s.machine ? 'yes' : 'no'}<br>Milk ≥ ${recipe.milk} ml · ${s.milk >= recipe.milk ? 'yes' : 'no'}<br>Beans ≥ ${recipe.beans} g · ${s.beans >= recipe.beans ? 'yes' : 'no'}</p>
+            <p><b>Next state</b><br>${blocked ? 'Blocked. No changes.' : predicted.milk + ' ml of milk · ' + predicted.beans + ' g of beans · ' + predicted.served + ' served'}</p>
+            <p><b>History · step ${cursor}</b><br>${history
+                .slice(Math.max(0, cursor - 3), cursor + 1)
+                .map((h, i) => `${Math.max(0, cursor - 3) + i} · ${h.label}`)
+                .join('<br>')}</p>`;
+            const what = el.querySelector('.whatif');
+            const preview = () => {
+                const {
+                    capacity: possible,
+                    blocked: why,
+                    alternate,
+                    next,
+                } = Cafe.forecast(s, what.querySelector('select').value);
+                what.querySelector('p').textContent =
+                    `With that change, capacity would go from ${capacity} to ${possible} more drinks. ${why ? 'Brewing would be blocked. ' + why : 'One ' + alternate.drink.toLowerCase() + ' would leave ' + next.milk + ' ml of milk and ' + next.beans + ' g of beans.'} The milk reading would be ${alternate.sensor ? alternate.milk + ' ml' : 'unknown'}. Your shift stays unchanged.`;
+            };
+            what.querySelector('select').onchange = preview;
+            preview();
             const controls = el.querySelector('.lab-controls');
             const button = (action, text) =>
                 `<button type="button" data-do="${action}">${text}</button>`;

@@ -33,6 +33,7 @@ with sync_playwright() as pw:
    page.click('#shift-constraints [data-do=low]')
    assert page.is_disabled('#shift-constraints [data-do=brew]')
    page.select_option('#shift-constraints select','Espresso')
+   assert 'Espresso' in page.inner_text('[data-plate=structure]')
    assert page.is_enabled('#shift-constraints [data-do=brew]')
    page.click('#shift-constraints [data-do=reset]')
    page.click('[data-scenario=wh-full]')
@@ -54,8 +55,21 @@ with sync_playwright() as pw:
    page.keyboard.press('Escape')
    page.click('#theme-toggle')
    page.click('[data-theme-value=dark]')
-   page.click('[data-cafe-open=bar]')
-   page.wait_for_selector('#cafe-3d-stage[data-state=error]')
+   assert page.locator('.plate').count()==28
+   assert not page.locator('[data-cafe-open],canvas').count()
+   page.select_option('#depth','formal')
+   assert page.locator('#structure .precise').is_visible()
+   page.select_option('#goal','Build a living model')
+   assert page.locator('#itinerary a').last.get_attribute('href')=='#twins'
+   page.click('#shift-behavior .inspect-state summary')
+   assert 'Preconditions' in page.inner_text('#shift-behavior .snapshot')
+   page.click('#shift-behavior .whatif summary')
+   page.select_option('#shift-behavior .whatif select','low')
+   assert 'blocked' in page.inner_text('#shift-behavior .whatif p')
+   assert '2000' in page.inner_text('#shift-behavior .lab-stock')
+   page.click('[data-inspect=behavior-precondition]')
+   page.click('.neighbors [data-inspect=behavior-action]')
+   assert page.inner_text('#concept-title')=='Action'
    page.keyboard.press('Escape')
    assert not errors,errors
    page.close()

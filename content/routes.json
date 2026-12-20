@@ -1,0 +1,22 @@
+{
+ "requires":{
+ "structure":["systems"],"systems":["philosophy"],"semantics":["structure"],
+ "constraints":["semantics"],"behavior":["constraints"],"time":["behavior"],
+ "knowledge":["structure"],"reasoning-foundations":["knowledge","semantics"],
+ "operations":["structure"],"verification":["behavior","operations"],
+ "coordination":["behavior"],"intent":["systems"],"decisions":["intent","behavior"],
+ "living":["time","knowledge"],"twins":["living","operations"],
+ "metamodeling":["semantics"],"transformation":["metamodeling"],"interoperability":["transformation"],
+ "ai":["reasoning-foundations","decisions"],"evolution":["metamodeling"],"governance":["evolution"]
+ },
+ "goals":{
+ "Understand a system":["structure","semantics","behavior"],
+ "Represent knowledge":["reasoning-foundations","metamodeling"],
+ "Design a workflow":["coordination","time"],
+ "Build a living model":["twins"],
+ "Explore AI agents":["ai"],
+ "Verify a rule":["verification"],
+ "Exchange models":["interoperability"],
+ "Change a modeling language":["governance"]
+ }
+}

@@ -1,0 +1,235 @@
+.plate {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10% minmax(0, 1fr) 10% minmax(0, 1fr);
+    align-items: center;
+    max-width: 700px;
+    margin: 32px auto 40px;
+    text-align: center;
+    --face: var(--scene-255);
+    --front: var(--scene-224);
+    --side: var(--scene-160);
+    --rim: var(--scene-192);
+}
+.plate svg {
+    display: block;
+    width: min(100%, 145px);
+    margin: auto;
+}
+.plate div {
+    align-self: start;
+}
+.plate span {
+    display: block;
+    margin-top: 9px;
+    font-size: 16px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.plate i {
+    position: relative;
+    border-top: 1px dashed var(--secondary);
+    margin-bottom: 20px;
+}
+.plate i:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid;
+    border-right: 1px solid;
+    transform: rotate(45deg);
+}
+.preferences,
+.exports {
+    border-block: 1px solid var(--line);
+    padding: 24px 0;
+    display: flex;
+    gap: 16px 36px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.preferences,
+.whatif label {
+    font-size: 15px;
+}
+.preferences select,
+.whatif select {
+    appearance: auto;
+    background: var(--paper);
+    color: inherit;
+    font: inherit;
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-left: 6px;
+    max-width: 100%;
+}
+#itinerary {
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+#itinerary nav,
+.exports nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 14px;
+}
+#itinerary a:before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero) ' ';
+    font: 12px var(--font-mono);
+    color: var(--secondary);
+}
+#itinerary nav {
+    counter-reset: step;
+}
+.exports {
+    margin: 64px 0;
+    display: block;
+    padding: 48px 0;
+}
+.exports p {
+    margin: 16px 0;
+}
+.exports a,
+#itinerary a {
+    text-underline-offset: 4px;
+}
+.primer,
+.precise,
+[data-depth='simple'] .section-body > .intro {
+    display: none;
+}
+[data-depth='simple'] .primer,
+[data-depth='formal'] .precise {
+    display: block;
+}
+.primer {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+.precise,
+.snapshot {
+    padding: 18px;
+    margin: 12px 0 0;
+    background: var(--soft);
+    border-left: 2px solid var(--ink);
+}
+.precise p,
+.snapshot p,
+.whatif p {
+    margin-top: 8px;
+    line-height: 1.55;
+}
+.snapshot {
+    font: 14px/1.65 var(--font-mono);
+    overflow-wrap: anywhere;
+}
+.lab details {
+    margin: 12px 0;
+    line-height: 1.5;
+}
+.lab summary {
+    cursor: pointer;
+    font-weight: 500;
+}
+.lab details[open] summary {
+    margin-bottom: 12px;
+}
+.lab small {
+    margin-top: 20px;
+}
+.neighbors {
+    margin: 18px 0;
+}
+.neighbors button {
+    display: block;
+    width: 100%;
+    color: inherit;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    font: inherit;
+    cursor: pointer;
+}
+.neighbors button:hover {
+    border-color: var(--ink);
+}
+.neighbors .focus-node {
+    display: block;
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+}
+.neighbors .edge {
+    text-align: center;
+    font-size: 13px;
+    display: block;
+    color: var(--secondary);
+    padding: 9px 2px;
+}
+.neighbors .edge:before {
+    content: '↓ ';
+    color: var(--ink);
+}
+.neighbors .branch {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.neighbors .tier {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
+    gap: 6px;
+}
+@media (max-width: 600px) {
+    .plate span {
+        font-size: 13px;
+    }
+    .plate {
+        grid-template-columns: 1fr 6% 1fr 6% 1fr;
+    }
+    .preferences label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 5px;
+    }
+    .preferences select {
+        max-width: 62%;
+    }
+    #itinerary label {
+        justify-content: start;
+    }
+}
+.neighbors > a {
+    display: block;
+    text-align: center;
+}
+.precise,
+.primer,
+.intro p {
+    overflow-wrap: anywhere;
+}
+html[data-depth='simple'] .concept-panel h3 + p {
+    font-size: 20px;
+}
+html[data-depth='simple'] .terms:not(.tech-table) td:nth-child(2),
+html[data-depth='simple'] .terms:not(.tech-table) th:nth-child(2) {
+    display: none;
+}
+html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
+    font-size: 16px;
+    color: var(--ink);
+}

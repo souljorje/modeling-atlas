@@ -717,9 +717,7 @@
             if (byId('alt'))
                 byId('alt').textContent =
                     button.dataset.scene === 'cafe'
-                        ? drawing.querySelector('[data-render-ready=true]')
-                            ? 'A monochrome 3D representation of the working coffee bar.'
-                            : 'A café with a striped awning, espresso counter and outdoor tables.'
+                        ? 'A café with a striped awning, espresso counter and outdoor tables.'
                         : 'The customer places an order. A barista prepares the drink using the ingredients shown.';
         }),
     );

@@ -20,7 +20,58 @@
         find('h2').textContent = term;
         find('p').textContent = meaning;
         find('h3+p').textContent = example;
+        const graph = document.createElement('div');
+        graph.className = 'neighbors';
+        graph.setAttribute('aria-label', 'Related concepts');
+        const incoming = document.createElement('div'),
+            outgoing = document.createElement('div');
+        incoming.className = outgoing.className = 'tier';
+        const node = document.createElement('strong');
+        node.className = 'focus-node';
+        node.textContent = term;
+        graph.append(incoming, node, outgoing);
+        for (const [a, label, b] of Atlas.relations) {
+            if (a !== id && b !== id) continue;
+            const from = a === id;
+            const other = from ? b : a;
+            const branch = document.createElement('div');
+            branch.className = 'branch';
+            const button = document.createElement('button');
+            button.textContent = document.getElementById(other).cells[0].textContent;
+            button.dataset.inspect = other;
+            const edge = document.createElement('span');
+            edge.className = 'edge';
+            edge.textContent = label;
+            if (from) {
+                branch.append(edge, button);
+                outgoing.append(branch);
+            } else {
+                branch.append(button, edge);
+                incoming.append(branch);
+            }
+        }
+        if (!incoming.children.length && !outgoing.children.length) {
+            const parent = document.createElement('a');
+            parent.href = '#' + section.id;
+            parent.textContent = section.dataset.searchTitle;
+            const edge = document.createElement('span');
+            edge.className = 'edge';
+            edge.textContent = 'in topic';
+            graph.append(edge, parent);
+        }
+        const details = find('div');
+        const heading = document.createElement('h3');
+        heading.textContent = 'Connections';
+        details.append(heading, graph);
+        if (document.documentElement.dataset.depth === 'formal') {
+            const formal = document.createElement('p');
+            formal.textContent = Atlas.depth[section.id][1];
+            details.prepend(formal);
+        }
+        const seen = new Set();
         for (const d of comparisons) {
+            if (seen.has(d.textContent)) continue;
+            seen.add(d.textContent);
             const clone = d.cloneNode(true);
             clone.open = true;
             find('div').append(clone);

@@ -1,8 +1,5 @@
 {
   "philosophy": {
-    "title": "Philosophy of modeling",
-    "question": "What is a model, and what does it represent?",
-    "intro": "A café can be understood in many ways. A customer cares about the menu and the wait; a manager may care about stock, costs and staffing. A model keeps the details that matter for a question and leaves the rest out. It is a purposeful representation, not the real place itself.",
     "terms": [
       {
         "id": "philosophy-abstraction",
@@ -103,9 +100,6 @@
     ]
   },
   "systems": {
-    "title": "Systems thinking",
-    "question": "What makes something a system?",
-    "intro": "A café is more than a room full of things. People, equipment, orders and ingredients interact to keep it running. When we draw a boundary around the café, we can talk about what happens inside, what comes from outside and how the parts affect one another.",
     "terms": [
       {
         "id": "systems-system",
@@ -206,9 +200,6 @@
     ]
   },
   "metamodeling": {
-    "title": "Metamodeling",
-    "question": "How are models themselves defined?",
-    "intro": "A model describes a café. But what describes the model itself? A metamodel defines the building blocks we can use to make models: kinds of things, relationships, actions and rules. A schema specifies which structures and values are allowed. Syntax is how we express them; semantics is what they mean.",
     "terms": [
       {
         "id": "metamodeling-model",
@@ -302,9 +293,6 @@
     ]
   },
   "structure": {
-    "title": "Structural modeling",
-    "question": "What exists, and how is it connected?",
-    "intro": "A customer places an order. A barista prepares a drink. A coffee machine uses water and beans. Structural modeling makes these things and connections explicit. Entities have identity, properties describe them, and relationships connect them. Relationships may also carry their own properties.",
     "terms": [
       {
         "id": "structure-entity",
@@ -417,9 +405,6 @@
     ]
   },
   "semantics": {
-    "title": "Types and semantics",
-    "question": "What does the structure mean?",
-    "intro": "Knowing that M-12 is an espresso machine tells us more than its name. It is also a machine and a piece of equipment. Semantic modeling gives concepts and relationships explicit meanings, so we can understand their implications and sometimes derive new knowledge.",
     "terms": [
       {
         "id": "semantics-concept",
@@ -549,9 +534,6 @@
     ]
   },
   "constraints": {
-    "title": "Constraints and rules",
-    "question": "What is permissible, required or derivable?",
-    "intro": "Not every imaginable situation makes sense. A café cannot have negative stock, and a pastry tray should not be put on display before its required checks. Constraints define what is permitted; invariants are conditions that must hold in every valid state. Other rules can derive information or guide decisions.",
     "terms": [
       {
         "id": "constraints-constraint",
@@ -681,9 +663,6 @@
     ]
   },
   "behavior": {
-    "title": "Behavioral modeling",
-    "question": "What can happen, under which conditions?",
-    "intro": "A café is always changing. Orders arrive, drinks are made, and milk moves from the pantry to the counter fridge. Behavioral modeling describes those possible changes: what needs to be true before an action, what it does, and what must be true afterward.",
     "terms": [
       {
         "id": "behavior-actor",
@@ -814,9 +793,6 @@
     ]
   },
   "coordination": {
-    "title": "Coordination",
-    "question": "How do actions and participants work together?",
-    "intro": "Serving a drink can involve several people and pieces of equipment. They need to know when to act, how to hand off work and what to do when something goes wrong. Coordination describes how individual actions fit together, with or without a central coordinator.",
     "terms": [
       {
         "id": "coordination-process",
@@ -916,9 +892,6 @@
     ]
   },
   "time": {
-    "title": "State and temporal modeling",
-    "question": "How does the system change over time?",
-    "intro": "An order is placed, prepared and served. A machine can break before anyone records the fault. Temporal modeling represents states, events and their ordering in time. It can also distinguish when something was true from when we learned about it.",
     "terms": [
       {
         "id": "time-state",
@@ -1037,9 +1010,6 @@
     ]
   },
   "knowledge": {
-    "title": "Epistemic modeling",
-    "question": "What do we know, and why should we believe it?",
-    "intro": "The café’s records are not the café itself. A thermometer reading, a staff report and a manager’s belief can tell different stories. Epistemic modeling makes those differences explicit by recording what is claimed, how it is supported and how certain we are.",
     "terms": [
       {
         "id": "knowledge-proposition",
@@ -1152,9 +1122,6 @@
     ]
   },
   "reasoning-foundations": {
-    "title": "Reasoning foundations",
-    "question": "What assumptions govern reasoning?",
-    "intro": "If a missing entry says nothing about a coffee machine, can we conclude that it does not exist? The answer depends on the rules of reasoning. Different approaches to truth and uncertainty shape what a model can establish, and how it handles new or conflicting information.",
     "terms": [
       {
         "id": "reasoning-foundations-open-world-assumption",
@@ -1224,9 +1191,6 @@
     ]
   },
   "intent": {
-    "title": "Intent",
-    "question": "Why does the system exist, and what should happen?",
-    "intro": "A café might aim to make people feel welcome, serve drinks quickly and avoid waste. Those intentions are not the same as what is happening right now. Goals state desired outcomes, requirements set boundaries, and preferences help choose among acceptable alternatives.",
     "terms": [
       {
         "id": "intent-intent",
@@ -1332,9 +1296,6 @@
     ]
   },
   "capabilities": {
-    "title": "Capabilities",
-    "question": "What must the system be able to do?",
-    "intro": "The café needs the ability to prepare a good cup of coffee. A trained barista and an automatic machine could both provide that ability in different ways. Capabilities describe what a system can do, without committing to a particular implementation.",
     "terms": [
       {
         "id": "capabilities-capability",
@@ -1416,9 +1377,6 @@
     ]
   },
   "operations": {
-    "title": "Model operations",
-    "question": "What can be done with a model?",
-    "intro": "A model is useful because we can do things with it. We can ask how much milk is left, check a rule, infer a fact, explore a possible future or find a plan. These operations act on a model rather than being part of its basic vocabulary.",
     "terms": [
       {
         "id": "operations-query",
@@ -1693,9 +1651,6 @@
     ]
   },
   "verification": {
-    "title": "Formal specification and verification",
-    "question": "Can the specified properties be established?",
-    "intro": "Will a pastry tray ever be released without the required checks? A formal specification gives that question precise meaning. Verification can establish whether specified properties hold under modeled assumptions. Validation and real-world evidence answer different questions about adequacy and actual behavior.",
     "terms": [
       {
         "id": "verification-formal-syntax",
@@ -1808,9 +1763,6 @@
     ]
   },
   "decisions": {
-    "title": "Simulation, planning and optimization",
-    "question": "What might happen, and how can we reach a goal?",
-    "intro": "The café has a limited number of baristas, machines and hours. Can it serve all its expected orders? Simulation explores what might happen, planning finds a path toward a goal, scheduling assigns time and resources, and optimization compares alternatives under an objective.",
     "terms": [
       {
         "id": "decisions-scenario",
@@ -1911,9 +1863,6 @@
     ]
   },
   "transformation": {
-    "title": "Representation and transformation",
-    "question": "How can one model be expressed in many forms?",
-    "intro": "One order can appear as a paper ticket, a digital record or a node in a graph. The underlying meaning can stay the same even when the representation changes. Model transformation lets us derive different views and artifacts, while checking which information each view preserves.",
     "terms": [
       {
         "id": "transformation-abstract-model",
@@ -2019,9 +1968,6 @@
     ]
   },
   "interoperability": {
-    "title": "Interoperability",
-    "question": "How can independent representations work together?",
-    "intro": "The till sends an order to the coffee station. Both systems may understand the same format but interpret “ready” differently. Interoperability needs shared meaning as well as compatible data. A mapping can make that correspondence explicit, and may lose information.",
     "terms": [
       {
         "id": "interoperability-interoperability",
@@ -2085,9 +2031,6 @@
     ]
   },
   "realization": {
-    "title": "Realization and execution",
-    "question": "How does an abstract model produce concrete effects?",
-    "intro": "A recipe does not brew coffee by itself. In the same way, an action definition needs a performer or execution mechanism to produce real effects. People, software and machines can realize the same abstract capability through different mechanisms.",
     "terms": [
       {
         "id": "realization-implementation-independence",
@@ -2193,9 +2136,6 @@
     ]
   },
   "evolution": {
-    "title": "Model evolution",
-    "question": "How do data, models and modeling languages change?",
-    "intro": "A café changes its menu, equipment and rules over time. Some changes update individual records; others change the model’s definitions, or even the language used to describe them. Versioning, compatibility and migration help us understand the effects of those changes.",
     "terms": [
       {
         "id": "evolution-revision",
@@ -2307,9 +2247,6 @@
     ]
   },
   "governance": {
-    "title": "Model governance",
-    "question": "Who can define, change or act on the model?",
-    "intro": "Someone can suggest a new pastry-display rule, but that does not mean everyone may adopt it. Governance establishes who owns knowledge and policies, who may act, and how decisions and changes are recorded and reviewed.",
     "terms": [
       {
         "id": "governance-authority",
@@ -2391,9 +2328,6 @@
     ]
   },
   "living": {
-    "title": "Static, typed, living and executable models",
-    "question": "Are these different kinds of modeling?",
-    "intro": "A floor plan can be static, a stock model can stay up to date with new observations, and an action model can drive behavior. Static, typed, semantic, living and executable describe different qualities of models. They can coexist and do not form a mandatory progression.",
     "terms": [
       {
         "id": "living-static-model",
@@ -2451,9 +2385,6 @@
     ]
   },
   "twins": {
-    "title": "Digital twins and reconciliation",
-    "question": "How does a model stay connected to reality?",
-    "intro": "A live representation of the coffee machine or fridge can help us understand how it is doing. Observations connect the model to a particular real subject. When actual conditions differ from a desired state, a controller or person may take an authorized corrective action and observe again.",
     "terms": [
       {
         "id": "twins-digital-twin",
@@ -2523,9 +2454,6 @@
     ]
   },
   "organizations": {
-    "title": "Model-centric organizations",
-    "question": "Can a system be defined independently of its operators and applications?",
-    "intro": "A café might use separate tools for sales, staffing and stock. A model-centric approach makes their shared concepts, intentions and rules explicit so people and tools can work from a common understanding. It does not mean every decision must be automated.",
     "terms": [
       {
         "id": "organizations-model-centric-system",
@@ -2583,9 +2511,6 @@
     ]
   },
   "ai": {
-    "title": "AI-assisted modeling",
-    "question": "How can agents contribute without replacing the model?",
-    "intro": "An agent might read staff notes, find references to a broken espresso machine, suggest a new rule or propose a schedule. These are useful contributions, but a suggestion is not necessarily a fact or an authorized decision. Evidence, validation and review still matter.",
     "terms": [
       {
         "id": "ai-knowledge-extraction",
@@ -2655,9 +2580,6 @@
     ]
   },
   "methodology": {
-    "title": "Modeling methodology",
-    "question": "How can we approach a real system?",
-    "intro": "There is no need to model the entire café at once. Start with a question or a useful capability, such as preparing an order reliably. Work from goals down toward details, or from observed work up toward the model. Refine the representation as you learn.",
     "terms": [
       {
         "id": "methodology-top-down-modeling",
@@ -2732,14 +2654,6 @@
       "methodology-vertical-slice"
     ]
   },
-  "conceptual-map": {
-    "title": "Unified conceptual map",
-    "question": "The relationship between definitions, models, operations and reality.",
-    "intro": "All these concepts fit together. Definitions describe what a model can express; a model represents selected aspects of reality; operations let us understand and work with that representation. Observation and realization connect it back to the world."
-  },
-  "technology-atlas": {
-    "title": "Technology and standards atlas",
-    "question": "Established foundations and emerging model-centric approaches.",
-    "intro": "Many tools implement some of the concepts we have explored. This catalog groups standards, languages and projects by the parts of modeling they address. It is a reference for further exploration, not a ranking or a claim that every tool solves the same problem."
-  }
+  "conceptual-map": {},
+  "technology-atlas": {}
 }
