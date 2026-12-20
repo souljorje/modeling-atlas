@@ -1,3 +1,4 @@
+import { diagram, variants } from './diagrams.mjs';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { scene } from '../ui/scene.mjs';
@@ -84,7 +85,7 @@ function lab(k) {
 function topic(k, guide) {
     const t = topics[k],
         next = order[order.indexOf(k) + 1];
-    let notes = read('content/notes/' + k + '.html');
+    let notes = read('content/notes/' + k + '.html').replace(/<mermaid-chart label="([^"]+)"><\/mermaid-chart>/, (_,label)=>diagram(k,label));
     if (!guide) notes = notes.replace(/<div class="practice-instruction">[\s\S]*?<\/div>/g, '');
     const art = guide && chapterArt.has(k) ? '' : plate(k);
     let body = art + (labs[k] ? lab(k) : '');
@@ -202,7 +203,7 @@ export function render(guide) {
         ';return {fresh,recipes,inspect,change,transferAllowed,forecast}})()';
     const scripts = [
         model,
-        'const Atlas=' + JSON.stringify({ relations, paths, depth }).replaceAll('<', '\\u003c'),
+        'const Atlas=' + JSON.stringify({ relations, paths, depth, diagrams:variants(guide) }).replaceAll('<', '\\u003c'),
         ...['examples', ...(guide ? ['guide'] : []), 'reader', 'lab', 'concepts', 'edition'].map(
             (k) => read('ui/' + k + '.js'),
         ),

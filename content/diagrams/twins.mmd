@@ -1,0 +1,5 @@
+flowchart LR
+    D[Desired state] --> C[Controller]
+    C -->|authorized action| A[Actual system]
+    A -->|observe| S[Observed state]
+    S -->|feedback| C

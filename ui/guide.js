@@ -349,53 +349,21 @@ persistGuide();
 renderGuideState();
 const views = {
     flow: {
-        nodes: [
-            ['Ingredients', 'Input'],
-            ['Preparation', 'Make'],
-            ['Quality check', 'Check'],
-            ['Serving', 'Output'],
-        ],
         result: 'Follow orders from preparation to service.',
         note: 'Include routing, waiting times and bottlenecks. Omit details that do not affect the flow.',
     },
     capacity: {
-        nodes: [
-            ['Espresso machine', '60 drinks / hour'],
-            ['Quality check', '45 drinks / hour'],
-            ['Serving', '80 drinks / hour'],
-        ],
         result: 'Quality checks limit this simplified steady-state flow to 45 drinks/hour.',
         note: 'Assumes a serial process, equal yields, no downtime and no alternative route. The slowest stage limits this simplified model.',
     },
     authority: {
-        nodes: [
-            ['Manager', 'Policy owner'],
-            ['Inspector', 'Records approval'],
-            ['Release officer', 'Authorizes release'],
-        ],
         result: 'The model emphasizes responsibilities and permissions.',
         note: 'Machine geometry and material routing are less relevant when the question is who may approve a batch.',
     },
 };
 function updateViewpoint() {
     const v = views[$('viewpoint').value];
-    $('view-diagram').replaceChildren();
-    v.nodes.forEach((n, i) => {
-        if (i) {
-            const arrow = document.createElement('span');
-            arrow.className = 'v-arrow';
-            arrow.textContent = '→';
-            $('view-diagram').append(arrow);
-        }
-        const div = document.createElement('div');
-        div.className = 'v-node';
-        const b = document.createElement('b');
-        b.textContent = n[0];
-        const small = document.createElement('small');
-        small.textContent = n[1];
-        div.append(b, small);
-        $('view-diagram').append(div);
-    });
+    $('view-diagram').innerHTML = Atlas.diagrams[$('viewpoint').value];
     txt('view-result', v.result);
     txt('view-note', v.note);
 }

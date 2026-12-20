@@ -1,0 +1,39 @@
+---
+import { collections, illustration, nameOf } from '../../ui/plates.mjs'
+import base from '../../ui/base.css?raw'
+import icons from '../../ui/icons.json'
+---
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Café illustrations · Modeling Atlas</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet"/>
+<style is:inline set:html={base}></style>
+<style is:inline>
+main{--front:var(--scene-224);--side:var(--scene-160);--face:var(--scene-255);padding-bottom:80px}
+header,header a,header button{display:flex;align-items:center;gap:8px;text-decoration:none}
+header{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+header button{color:inherit;background:none;border:none;font:inherit;cursor:pointer}
+h1{font-size:clamp(42px,6vw,64px);margin:60px 0 14px}
+h2{font-size:26px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-top:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(134px,46%),1fr));gap:24px 14px;margin-top:20px}
+.grid a{display:flex;flex-direction:column;align-items:center;padding:10px 0 16px;text-align:center;font-size:15px;text-decoration:none;border-radius:12px}
+.grid a:hover,.grid a:focus-visible{background:var(--soft)}
+.grid svg{width:120px;max-width:100%;margin-bottom:8px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><a href="index.html"><Fragment set:html={icons['nav-arrow-left']}/>Modeling Atlas</a><button id="switch"><Fragment set:html={icons['half-moon']}/>Switch theme</button></header>
+<h1>Café illustrations</h1>
+<p>Choose an illustration to download its SVG. Each file has a transparent background.</p>
+{collections.map(([title,set])=><section><h2>{title}</h2><div class="grid">{Object.keys(set).map(key=><a href={'illustrations/'+key+'.svg'} download><Fragment set:html={illustration(key)}/>{nameOf(key)}</a>)}</div></section>)}
+</main>
+<script is:inline>
+const root=document.documentElement
+try{root.dataset.theme=localStorage.getItem('modeling-atlas-theme')||'system'}catch{}
+document.querySelector('#switch').onclick=()=>root.dataset.theme=getComputedStyle(root).colorScheme==='dark'?'light':'dark'
+</script>
+</body></html>

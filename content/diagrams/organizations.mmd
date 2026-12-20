@@ -1,0 +1,8 @@
+flowchart LR
+    M[Shared model] --> P[People]
+    M --> S[Software]
+    M --> E[Machines]
+    P --> R[Observed outcomes]
+    S --> R
+    E --> R
+    R -.->|feedback| M

@@ -7,7 +7,7 @@ errors=[]
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
  for edition in ['index','guide']:
-  for w in [1280,375]:
+  for w in [1280,390]:
    page=browser.new_page(viewport=dict(width=w,height=840),reduced_motion='reduce',color_scheme='dark' if w==375 else 'light')
    page.on('pageerror',lambda e:errors.append(str(e)))
    page.route('**/*',lambda r:r.continue_() if r.request.url.startswith('file:') else r.abort())
@@ -19,6 +19,16 @@ with sync_playwright() as pw:
    page.click('[data-scene=model]')
    assert page.locator('.physical').evaluate('n=>getComputedStyle(n).opacity')=='0'
    page.click('[data-scene=cafe]')
+   assert page.locator('.big-picture .ui-icon svg').count()==9
+   assert page.locator('.figure svg.pele:visible').count()==9
+   assert page.locator('#systems [data-object=espresso]').count()==1
+   if w==390:
+    assert page.locator('.terms:not(.tech-table) tbody td:last-child').first.evaluate("(n)=>getComputedStyle(n,'::before').content")=='none'
+   page.select_option('#coord-mode','choreography')
+   assert 'Prepared' in page.locator('#coord-diagram .pele:visible').text_content()
+   page.click('#coordination-figure [data-diagram]')
+   assert page.locator('#diagram-stage svg.pele').is_visible()
+   page.click('#diagram-close')
    page.click('#search-open')
    page.fill('#search-input','precondition')
    assert 'Precondition' in page.inner_text('#search-results')

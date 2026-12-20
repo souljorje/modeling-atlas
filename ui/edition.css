@@ -233,3 +233,60 @@ html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
     font-size: 16px;
     color: var(--ink);
 }
+.dimension-no .icon,
+.operations-strip .icon {
+    width: 25px;
+    height: 25px;
+    color: var(--ink);
+    vertical-align: middle;
+}
+.dimension-no {
+    align-self: center;
+    display: flex;
+}
+.operations-strip a {
+    position: relative;
+    padding-left: 57px;
+}
+.operations-strip b > .icon {
+    display: inline-flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.pele {
+    --pele-bg: var(--canvas);
+    --pele-fg: var(--ink);
+    --pele-line: var(--ink);
+    --pele-border: var(--ink);
+    --pele-surface: var(--paper);
+    --pele-surface-alt: var(--soft);
+    --pele-muted: var(--secondary);
+    --pele-accent: var(--ink);
+    --pele-font: var(--font-sans);
+    --pele-radius: 7px;
+}
+.diagram-surface.wide svg.pele,
+.view-diagram svg.pele {
+    display: block;
+    min-width: 0;
+    width: min(100%, var(--natural));
+    margin: auto;
+}
+.diagram-surface.wide svg[data-layout='narrow'],
+.view-diagram svg[data-layout='narrow'] {
+    display: none;
+}
+@media (max-width: 720px) {
+    .diagram-surface.wide svg[data-layout='wide'],
+    .view-diagram svg[data-layout='wide'] {
+        display: none;
+    }
+    .diagram-surface.wide svg[data-layout='narrow'],
+    .view-diagram svg[data-layout='narrow'] {
+        display: block;
+    }
+    .operations-strip a {
+        padding-left: 38px;
+    }
+}

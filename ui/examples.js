@@ -401,32 +401,12 @@ function schedule() {
     );
 }
 listen(['sched-rate', 'sched-hours', 'sched-goal'], schedule);
-const coordNode = (x, y, w, label) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="48" rx="3" class="svg-node"/><text x="${x + w / 2}" y="${y + 29}" class="svg-text" text-anchor="middle">${label}</text>`;
 function coordination() {
     const mode = $('coord-mode').value;
-    let content, description;
-    if (mode === 'orchestration') {
-        content =
-            coordNode(275, 4, 230, 'Coordinator') +
-            coordNode(10, 118, 210, 'Preparation') +
-            coordNode(285, 118, 210, 'Quality check') +
-            coordNode(560, 118, 210, 'Serving') +
-            '<path class="svg-line" d="M390 52 V80 H115 V118 M390 80 V118 M390 80 H665 V118"/><text class="svg-small" x="390" y="72" text-anchor="middle">Assign and observe work</text>';
-        description =
-            'A designated coordinator advances the process when the required results arrive. It may exchange commands, events or both.';
-    } else {
-        content =
-            coordNode(10, 72, 200, 'Preparation') +
-            coordNode(290, 72, 200, 'Quality check') +
-            coordNode(570, 72, 200, 'Serving') +
-            '<path class="svg-line" d="M210 96 H290 M280 90 L290 96 L280 102 M490 96 H570 M560 90 L570 96 L560 102"/><text class="svg-small" x="250" y="61" text-anchor="middle">Prepared</text><text class="svg-small" x="530" y="61" text-anchor="middle">Released</text>';
-        description =
-            'Each participant reacts to agreed interactions. The checker responds to preparation; counter staff act after release. No single workflow controller directs the entire process.';
-    }
-    $('coord-diagram').innerHTML =
-        `<svg viewBox="0 0 780 180" role="img" aria-label="${mode} diagram">${content}</svg>`;
-    txt('coord-text', description);
+    $('coord-diagram').innerHTML = Atlas.diagrams[mode];
+    txt('coord-text', mode==='orchestration'
+        ? 'A coordinator assigns each step and waits for its result before advancing the order.'
+        : 'The checker responds to preparation. Counter staff act after release. Each station responds to an event.');
 }
 $('coord-mode').addEventListener('input', coordination);
 warehouse();

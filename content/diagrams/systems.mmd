@@ -1,0 +1,8 @@
+flowchart LR
+    I[Ingredients] --> P[Preparation]
+    T[Order ticket] --> P
+    B[Staff and machines] --> P
+    P --> Q[Quality check]
+    Q -->|Pass| C[Counter]
+    Q -->|Adjust| P
+    C --> S[Order served]

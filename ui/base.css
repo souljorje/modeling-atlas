@@ -2443,7 +2443,6 @@ dialog[open] {
         margin-top: 9px;
     }
     .terms td:last-child::before {
-        content: 'Example · ';
         font-size: 11px;
         font-family: var(--font-mono);
     }

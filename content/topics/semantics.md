@@ -2,4 +2,6 @@
 
 ## What does the structure mean?
 
-Knowing that M-12 is an espresso machine tells us more than its name. It is also a machine and a piece of equipment. Semantic modeling gives concepts and relationships explicit meanings, so we can understand their implications and sometimes derive new knowledge.
+An espresso machine and a grinder do different jobs. Both are machines, and both count as café equipment. A cup counts as equipment too. Does that make it a machine?
+
+**Semantic modeling** defines what our terms mean and which conclusions follow from them. If M-12 is an espresso machine, we can infer that it belongs on the equipment list. Finding M-12 on the equipment list alone tells us much less.

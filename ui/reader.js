@@ -817,7 +817,7 @@
     }
     function openDiagram(button) {
         const figure = byId(button.dataset.diagram) || button.closest('.figure');
-        const source = figure?.querySelector('svg:not(.icon)');
+        const source = Array.from(figure?.querySelectorAll('svg.pele') || []).find(svg=>svg.getClientRects().length);
         if (!source || !diagramDialog || !diagramStage) {
             toast('This diagram is still loading. Try again in a moment.');
             return;

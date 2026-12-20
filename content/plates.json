@@ -5,7 +5,7 @@
       "Drink"
     ],
     [
-      "ticket",
+      "recipe",
       "Recipe"
     ],
     [
@@ -19,8 +19,8 @@
       "Ingredients"
     ],
     [
-      "machine",
-      "Preparation"
+      "espresso",
+      "Espresso machine"
     ],
     [
       "cup",
@@ -29,15 +29,15 @@
   ],
   "metamodeling": [
     [
-      "stack",
-      "Language"
+      "language",
+      "Modeling language"
     ],
     [
-      "ticket",
+      "form",
       "Order form"
     ],
     [
-      "check",
+      "order",
       "Order 42"
     ]
   ],
@@ -57,15 +57,15 @@
   ],
   "semantics": [
     [
-      "machine",
-      "Espresso maker"
+      "espresso",
+      "Espresso machine"
     ],
     [
-      "stack",
-      "Machine"
+      "machines",
+      "Machines"
     ],
     [
-      "shelf",
+      "equipment",
       "Equipment"
     ]
   ],
@@ -75,7 +75,7 @@
       "100 ml left"
     ],
     [
-      "ticket",
+      "required",
       "Need 150 ml"
     ],
     [
@@ -89,7 +89,7 @@
       "2,000 ml"
     ],
     [
-      "machine",
+      "espresso",
       "Brew one"
     ],
     [
@@ -99,11 +99,11 @@
   ],
   "coordination": [
     [
-      "ticket",
+      "order",
       "Take order"
     ],
     [
-      "machine",
+      "espresso",
       "Prepare"
     ],
     [
@@ -113,11 +113,11 @@
   ],
   "time": [
     [
-      "ticket",
+      "order",
       "09:00"
     ],
     [
-      "machine",
+      "espresso",
       "09:02"
     ],
     [
@@ -135,21 +135,21 @@
       "Sensor"
     ],
     [
-      "ticket",
+      "reading",
       "Reading"
     ]
   ],
   "reasoning-foundations": [
     [
-      "machine",
+      "espresso",
       "M-12"
     ],
     [
-      "ticket",
+      "typeRule",
       "Type rule"
     ],
     [
-      "shelf",
+      "equipment",
       "Equipment"
     ]
   ],
@@ -169,11 +169,11 @@
   ],
   "capabilities": [
     [
-      "person",
+      "barista",
       "Barista"
     ],
     [
-      "machine",
+      "espresso",
       "Machine"
     ],
     [
@@ -183,11 +183,11 @@
   ],
   "operations": [
     [
-      "shelf",
+      "records",
       "Records"
     ],
     [
-      "ticket",
+      "query",
       "Query"
     ],
     [
@@ -197,11 +197,11 @@
   ],
   "verification": [
     [
-      "ticket",
+      "policy",
       "Rule"
     ],
     [
-      "stack",
+      "records",
       "Test cases"
     ],
     [
@@ -225,11 +225,11 @@
   ],
   "transformation": [
     [
-      "ticket",
+      "order",
       "Order"
     ],
     [
-      "stack",
+      "records",
       "Records"
     ],
     [
@@ -239,7 +239,7 @@
   ],
   "interoperability": [
     [
-      "ticket",
+      "volume",
       "0.15 L"
     ],
     [
@@ -253,11 +253,11 @@
   ],
   "realization": [
     [
-      "ticket",
+      "recipe",
       "Recipe"
     ],
     [
-      "machine",
+      "espresso",
       "Executor"
     ],
     [
@@ -267,21 +267,21 @@
   ],
   "evolution": [
     [
-      "ticket",
+      "one",
       "One check"
     ],
     [
-      "stack",
+      "policy",
       "New policy"
     ],
     [
-      "check",
+      "two",
       "Two checks"
     ]
   ],
   "governance": [
     [
-      "ticket",
+      "suggestion",
       "Proposal"
     ],
     [
@@ -299,11 +299,11 @@
       "Observe"
     ],
     [
-      "stack",
+      "records",
       "Update"
     ],
     [
-      "machine",
+      "espresso",
       "Act"
     ]
   ],
@@ -317,31 +317,31 @@
       "Compare"
     ],
     [
-      "ticket",
+      "records",
       "Record"
     ]
   ],
   "organizations": [
     [
-      "person",
+      "team",
       "Team"
     ],
     [
-      "ticket",
+      "policy",
       "Shared rule"
     ],
     [
-      "machine",
+      "espresso",
       "Station"
     ]
   ],
   "ai": [
     [
-      "ticket",
+      "staff",
       "Staff note"
     ],
     [
-      "stack",
+      "suggestion",
       "Candidate fact"
     ],
     [
@@ -351,7 +351,7 @@
   ],
   "methodology": [
     [
-      "ticket",
+      "question",
       "Question"
     ],
     [
@@ -369,7 +369,7 @@
       "Reality"
     ],
     [
-      "ticket",
+      "model",
       "Model"
     ],
     [
@@ -379,15 +379,15 @@
   ],
   "technology-atlas": [
     [
-      "ticket",
+      "definition",
       "Definition"
     ],
     [
-      "stack",
+      "format",
       "Format"
     ],
     [
-      "machine",
+      "tools",
       "Tool"
     ]
   ]

@@ -4,7 +4,7 @@ Explore the building blocks of modeling through one neighborhood café. The refe
 
 ## Read it
 
-Run `npm ci` and then `npm run preview` with Node 22+ and Python 3, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `npm run build` and open `dist/index.html`. Keep all six generated files together. Any static host can serve the contents of `dist`.
+Run `npm ci` and then `npm run preview` with Node 22+ and Python 3, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `npm run build` and open `dist/index.html`. Keep the generated files and illustrations directory together. Any static host can serve the contents of `dist`.
 
 Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
 
@@ -43,7 +43,9 @@ The HTML fragments are trusted editorial source. The static renderer escapes tex
 
 The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Google Fonts supplies Instrument Sans and IBM Plex Mono. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](ui/ICONOIR-LICENSE).
 
-Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared tile, monochrome surfaces and projection in plates.mjs. Keep precise diagrams separate when the shape of a relationship matters. The opening scene and illustrations need no external assets.
+Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared viewBox, outline and grayscale tokens in plates.mjs. Keep the ground transparent. Each symbol has a specific meaning, with distinct blank and completed forms. Inspect new drawings in both themes at the 390px mobile width. The [gallery](src/pages/illustrations.astro) and its standalone SVG downloads use the same [drawing library](ui/illustrations) as both editions.
+
+Edit diagrams in [content/diagrams](content/diagrams) using Mermaid flowchart LR syntax. [Pele](https://github.com/obsidianmd/pele) renders both LR and TB layouts during the Astro build. The narrow layout is selected below 721px and the zoom dialog copies the visible variant. Keep precise diagrams separate when the shape of a relationship matters. The opening scene and illustrations need no external assets.
 
 ## Content and projections
 
