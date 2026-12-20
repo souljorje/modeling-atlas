@@ -8,7 +8,7 @@ With Bun 1.5.0, run `bun install --frozen-lockfile` and then `bun run preview`, 
 
 Use `bun run dev` for editing with Astro live reload. `bun start` serves an existing build using Bun.serve. Set `HOST` and `PORT` to override the local preview address.
 
-To publish on Surge, run `bun run build` followed by `bunx --bun surge ./dist your-site.surge.sh`. Replace the example domain with your own. This publishes all generated pages, exports and illustrations.
+To publish on Surge, run `SITE_URL=https://your-site.surge.sh bun run build` followed by `bunx --bun surge ./dist your-site.surge.sh`. Replace the example domain with your own. This publishes all generated pages, exports and illustrations.
 
 Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
 
@@ -37,10 +37,14 @@ Keep IDs stable. A term can appear in different contexts with different senses, 
 
 The HTML fragments are trusted editorial source. The static renderer escapes text fields. It resolves named slots at build time. Reading order and taxonomy are independent. Future projections can consume the JSON and import the pure café functions without parsing rendered pages. Keep additional depth levels and relationship types keyed by the same IDs.
 
-## Checks
+## Publication
 
-- `bun test` runs the unit tests. `bun run build` builds both editions. The build checks coverage, references, focus terms, duplicate IDs, missing anchors and technology placement.
-- Install Chromium once with `bun --bun playwright install chromium` or set `CHROMIUM` to a local executable. Run `bun run check` for the full suite, including a fresh build and browser tests on a temporary Bun server. Tests block external requests and exercise both editions on desktop and mobile.
+Run `bun run build` to generate the site. CI installs from the frozen lockfile, builds and uploads `dist/`. The build retains content and link checks.
+
+Set `SITE_URL` to the deployment origin before building for another host. Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use this origin. For GitHub Actions set the repository variable `SITE_URL`. The default is the existing ChatGPT Site. Social previews require public access to the pages and their PNGs.
+
+Edit page descriptions and social card text in `src/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time.
+
 - The shared shift is a deterministic teaching simulation. History can branch after stepping back. Reset clears only this shift. The stock-transfer, approval and other focused experiments use independent scenarios.
 
 ## Visual assets

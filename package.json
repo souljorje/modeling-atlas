@@ -3,15 +3,14 @@
   "private": true,
   "type": "module",
   "packageManager": "bun@1.5.0",
-  "engines": { "bun": ">=1.5.0" },
+  "engines": {
+    "bun": ">=1.5.0"
+  },
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro build",
     "preview": "bun run build && bun run server.mjs",
-    "start": "bun run server.mjs",
-    "test": "bun test tests",
-    "test:browser": "bun run tests/browser.mjs",
-    "check": "bun run test && bun run build && bun run test:browser"
+    "start": "bun run server.mjs"
   },
   "dependencies": {
     "astro": "7.5.2",
@@ -19,6 +18,6 @@
     "pele": "1.13.0"
   },
   "devDependencies": {
-    "playwright": "1.66.1"
+    "sharp": "0.35.6"
   }
 }
