@@ -3009,12 +3009,12 @@ html[data-theme='dark'] {
     text-decoration: underline;
     text-underline-offset: 5px;
 }
-.dimension-no,
 .dimension-arrow {
     font-size: 13px;
     color: var(--secondary);
     font-family: var(--font-mono);
 }
+.dimension-no,
 .dimension-name {
     font-size: 23px;
     font-weight: 450;
@@ -3048,7 +3048,7 @@ html[data-theme='dark'] {
     display: block;
     letter-spacing: -0.02em;
 }
-.operations-strip span {
+.operations-strip a > span {
     display: block;
     margin-top: 6px;
     font-size: 15px;
@@ -3194,9 +3194,12 @@ html[data-theme='dark'] {
         grid-column: 1;
         grid-row: 1;
     }
+    .dimension-no,
+    .dimension-name {
+        font-size: 21px;
+    }
     .dimension-name {
         grid-column: 2;
-        font-size: 21px;
     }
     .dimension-question {
         grid-column: 2;

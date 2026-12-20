@@ -241,18 +241,23 @@ html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
     vertical-align: middle;
 }
 .dimension-no {
-    align-self: center;
+    align-self: start;
     display: flex;
+    align-items: center;
+    height: 1lh;
 }
 .operations-strip a {
     position: relative;
     padding-left: 57px;
 }
+.operations-strip b {
+    line-height: 1.2;
+}
 .operations-strip b > .icon {
     display: inline-flex;
     position: absolute;
     left: 0;
-    top: 0;
+    top: calc((1.2 * 22px - 25px) / 2);
 }
 .pele {
     --pele-bg: var(--canvas);
