@@ -37,11 +37,20 @@ Keep IDs stable. A term can appear in different contexts with different senses, 
 
 The HTML fragments are trusted editorial source. The static renderer escapes text fields. It resolves named slots at build time. Reading order and taxonomy are independent. Future projections can consume the JSON and import the pure café functions without parsing rendered pages. Keep additional depth levels and relationship types keyed by the same IDs.
 
+## Automatic deployment
+
+Pushes to `main` and manual runs on `main` publish the completed build to [Modeling Atlas](https://modeling-atlas.surge.sh/). Pull requests only build and upload the artifact. If the token is absent the workflow reports a skipped deployment.
+
+1. Sign in locally with `bun x --bun surge@0.59.0 login` using the account that manages this domain.
+2. Run `bun x --bun surge@0.59.0 tokens add --domain modeling-atlas.surge.sh -m "Modeling Atlas GitHub Actions"`.
+3. Save the printed value as the [repository Actions secret](https://github.com/souljorje/modeling-atlas/settings/secrets/actions/new) named `SURGE_TOKEN`.
+4. For the first publish, select **Run workflow** on [the workflow page](https://github.com/souljorje/modeling-atlas/actions/workflows/check.yml) with `main` selected. Later pushes deploy automatically.
+
 ## Publication
 
 Run `bun run build` to generate the site. CI installs from the frozen lockfile, builds and uploads `dist/`. The build retains content and link checks.
 
-Set `SITE_URL` to the deployment origin before building for another host. Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use this origin. For GitHub Actions set the repository variable `SITE_URL`. The default is the existing ChatGPT Site. Social previews require public access to the pages and their PNGs.
+Set `SITE_URL` to the deployment origin before building for another host. Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use this origin. The default for local builds is the existing ChatGPT Site. GitHub Actions derives the origin from `SURGE_DOMAIN` in the workflow. Social previews require public access to the pages and their PNGs.
 
 Edit page descriptions and social card text in `src/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time.
 

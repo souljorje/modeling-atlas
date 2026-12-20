@@ -1,20 +1,48 @@
-name: Build and package the Atlas
-on: [push, pull_request, workflow_dispatch]
+name: Build and deploy Modeling Atlas
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: atlas-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   publication:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SURGE_DOMAIN: modeling-atlas.surge.sh
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run build
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: https://${{ env.SURGE_DOMAIN }}
       - uses: actions/upload-artifact@v7
         with:
           name: modeling-atlas
           path: dist/
+          if-no-files-found: error
+      - name: Publish to Surge
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          if [[ -z "$SURGE_TOKEN" ]]; then
+            echo "::warning::Deployment skipped. Add the SURGE_TOKEN repository secret and run this workflow on main."
+            echo "Build complete. **Deployment skipped** because SURGE_TOKEN is missing." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bun x --bun surge@0.59.0 ./dist "$SURGE_DOMAIN"
+          echo "Published [Modeling Atlas](https://$SURGE_DOMAIN/)." >> "$GITHUB_STEP_SUMMARY"
