@@ -1,0 +1,191 @@
+.drawing[data-view='cafe'] .abstract {
+    opacity: 0;
+    pointer-events: none;
+}
+.plant .physical,
+.plant .abstract {
+    transform-origin: center;
+    transition:
+        opacity 0.35s ease,
+        transform 0.5s ease;
+}
+.drawing[data-view='model'] .physical,
+.drawing[data-view='cafe'] .abstract {
+    transform: scale(0.94);
+}
+.inspect,
+.close-term,
+.concept-panel nav button,
+.lab-controls button,
+.lab-controls select {
+    cursor: pointer;
+    background: none;
+    color: inherit;
+    border: none;
+    font: inherit;
+    padding: 0;
+    text-align: left;
+}
+.inspect {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55em;
+    justify-content: space-between;
+    width: 100%;
+}
+.inspect .icon {
+    width: 14px;
+    height: 14px;
+    opacity: 0.55;
+    align-self: center;
+}
+.inspect:hover,
+.concept-panel nav button:hover {
+    text-decoration: underline;
+}
+.contrast {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    line-height: 1.55;
+}
+.contrast summary {
+    cursor: pointer;
+    font-weight: 500;
+}
+.contrast p,
+.concept-panel p {
+    margin: 16px 0;
+    line-height: 1.55;
+}
+.contrast dd {
+    margin: 4px 0 14px;
+    color: var(--secondary);
+}
+.concept-panel {
+    margin: auto 0 auto auto;
+    padding: clamp(22px, 5vw, 64px);
+    width: min(560px, 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    max-width: 100%;
+    color: var(--ink);
+    background: var(--canvas);
+    border: 0;
+    overscroll-behavior: contain;
+}
+.concept-panel::backdrop {
+    background: rgb(0 0 0/0.36);
+}
+body:has(.concept-panel[open]) {
+    overflow: hidden;
+}
+.close-term {
+    float: right;
+    font-size: 28px;
+    line-height: 1;
+    width: 38px;
+    text-align: center;
+}
+.concept-panel h2 {
+    font-size: 38px;
+    margin: 28px 0 12px;
+    overflow-wrap: anywhere;
+}
+.concept-panel h3 {
+    margin: 28px 0 12px;
+}
+.concept-panel nav {
+    display: flex;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+.concept-panel nav button {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+}
+.lab {
+    margin: 30px 0;
+    background: var(--paper);
+    padding: clamp(16px, 3vw, 36px);
+}
+.lab h3 {
+    margin: 8px 0 24px;
+}
+.lab-stock {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5%;
+    font-size: 14px;
+}
+.lab-stock strong {
+    display: block;
+    font-size: clamp(17px, 2vw, 26px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+}
+.lab-stock span,
+.lab-stock i {
+    display: block;
+    height: 5px;
+    background: var(--line);
+    margin-top: 10px;
+}
+.lab-stock i {
+    background: var(--ink);
+    transition: width 0.25s;
+}
+.lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 26px 0 18px;
+    font-size: 15px;
+}
+.lab-controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.lab-controls button,
+.lab-controls select {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 9px 14px;
+    min-height: 42px;
+    background: var(--canvas);
+}
+.lab-controls button:enabled:hover,
+.lab-controls select:hover {
+    border-color: var(--ink);
+}
+.lab-controls button[data-do='brew'] {
+    background: var(--ink);
+    color: var(--canvas);
+}
+.lab-controls button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.lab-note {
+    line-height: 1.5;
+    margin: 12px 0;
+}
+.lab small {
+    color: var(--secondary);
+    line-height: 1.5;
+    display: block;
+    font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .plant g,
+    .lab-stock i {
+        transition: none !important;
+    }
+}
+.taxonomy {
+    margin: 8px 0 15px;
+    color: var(--secondary);
+}

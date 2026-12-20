@@ -1,0 +1,67 @@
+.chapter-done-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+.chapter-done-status[hidden],
+.undo-complete[hidden],
+.quiz-retry[hidden],
+.quiz-reveal[hidden],
+.complete-chapter[hidden],
+#reset-progress-notice[hidden],
+#undo-progress-reset[hidden] {
+    display: none !important;
+}
+.guide-check-note,
+.progress-storage-note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+.guide-check-note {
+    margin-top: 10px;
+}
+.quiz-explanation {
+    max-width: 70ch;
+    line-height: 1.6;
+}
+.reset-progress-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 14px;
+}
+.knowledge-check[data-feedback='hint'] .quiz-feedback,
+.knowledge-check[data-feedback='revealed'] .quiz-feedback {
+    color: var(--ink);
+}
+/* A single reading indicator sits above each chapter's existing content column. */
+.chapter {
+    row-gap: 14px;
+}
+.chapter-rail {
+    grid-column: 2;
+    display: block;
+    padding-top: 0;
+    margin: 0;
+}
+.chapter-content {
+    grid-column: 2;
+}
+.chapter-reading-indicator {
+    font: 12px/1.5 var(--font-mono);
+    letter-spacing: 0;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+.footer .edition-guidance {
+    margin-top: 10px;
+}
+@media (max-width: 580px) {
+    .chapter-rail {
+        margin-bottom: 16px;
+    }
+}

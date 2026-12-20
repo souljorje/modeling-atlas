@@ -1,0 +1,240 @@
+/* Shared visual language: Iconoir UI, CC0 café geometry, and lightweight semantic diagrams. */
+.ui-icon {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    line-height: 1;
+    vertical-align: middle;
+}
+.ui-icon > svg {
+    width: 100%;
+    height: 100%;
+}
+.drawing .cafe-3d-open {
+    min-height: 44px;
+    padding-inline: 12px;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-top: 4px;
+}
+.drawing .cafe-3d-open .icon {
+    width: 16px;
+    height: 16px;
+}
+.drawing .drawing-caption {
+    margin-top: 7px;
+}
+.drawing .drawing-explore {
+    display: flex;
+    justify-content: center;
+}
+.opening-art .asset-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 0;
+    margin: 4px 0 0;
+    background: none;
+    border: 0;
+    color: var(--secondary);
+    font-size: 13px;
+    min-height: 44px;
+    text-underline-offset: 4px;
+    text-decoration: underline;
+}
+.opening-art .asset-explore:hover {
+    color: var(--ink);
+}
+.asset-explore .icon {
+    width: 16px;
+    height: 16px;
+}
+#cafe-3d-dialog {
+    width: min(900px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    border: 1px solid var(--line);
+    padding: 0;
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: auto;
+    box-shadow: none;
+}
+#cafe-3d-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.58);
+}
+#cafe-3d-dialog .cafe-3d-inner {
+    padding: clamp(16px, 3vw, 32px);
+    display: grid;
+    gap: 15px;
+}
+.cafe-3d-title {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+}
+.cafe-3d-title h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    letter-spacing: -0.035em;
+}
+.cafe-3d-title p {
+    font-size: 14px;
+    color: var(--secondary);
+    margin-top: 6px;
+    max-width: 54ch;
+    line-height: 1.5;
+}
+.cafe-3d-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.cafe-3d-controls label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--secondary);
+}
+.cafe-3d-controls select {
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    min-height: 44px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 7px 10px;
+    font-size: 14px;
+}
+.cafe-style-select {
+    display: flex;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 3px;
+    gap: 3px;
+}
+.cafe-style-select button {
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    border-radius: 4px;
+    padding: 7px 12px;
+    min-height: 36px;
+}
+.cafe-style-select button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--canvas);
+}
+.cafe-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(210px, 48dvh, 480px);
+    border-block: 1px solid var(--line);
+    background: var(--canvas);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+.cafe-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+    outline-offset: -4px;
+}
+.cafe-stage canvas:active {
+    cursor: grabbing;
+}
+.cafe-stage canvas[hidden] {
+    display: none;
+}
+.cafe-stage-message {
+    max-width: 42ch;
+    text-align: center;
+    font-size: 14px;
+    color: var(--secondary);
+    padding: 20px;
+    line-height: 1.5;
+}
+.cafe-stage-message a {
+    display: inline-block;
+    margin-top: 8px;
+}
+.cafe-3d-help {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--secondary);
+}
+.cafe-3d-help button {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.cafe-style-note {
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 3em;
+}
+.cafe-credit {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+@media (max-width: 520px) {
+    .cafe-3d-controls {
+        align-items: stretch;
+    }
+    .cafe-3d-controls label {
+        width: 100%;
+    }
+    .cafe-3d-controls select {
+        flex: 1;
+        min-width: 0;
+    }
+    .cafe-style-select {
+        width: 100%;
+    }
+    .cafe-style-select button {
+        flex: 1;
+        padding-inline: 8px;
+        min-height: 40px;
+    }
+    #cafe-3d-dialog {
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+}
+@media print {
+    .asset-explore,
+    .drawing-explore,
+    #cafe-3d-dialog {
+        display: none !important;
+    }
+}
+
+.cafe-stage[data-state='error'] {
+    height: auto;
+    min-height: 180px;
+}
+.cafe-stage[data-state='loading'] {
+    height: clamp(180px, 36dvh, 320px);
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Foundations",
+    "intro": "The language, philosophical assumptions and abstraction levels behind every model.",
+    "topics": [
+      "philosophy",
+      "systems",
+      "metamodeling"
+    ]
+  },
+  {
+    "title": "Modeling dimensions",
+    "intro": "Different aspects of the same system: what exists, what it means, what is desired and what can happen.",
+    "topics": [
+      "structure",
+      "semantics",
+      "constraints",
+      "behavior",
+      "coordination",
+      "time",
+      "knowledge",
+      "reasoning-foundations",
+      "intent",
+      "capabilities"
+    ]
+  },
+  {
+    "title": "Operating on models",
+    "intro": "Operations are performed on representations. They are not the same thing as the constructs represented within them.",
+    "topics": [
+      "operations",
+      "verification",
+      "decisions"
+    ]
+  },
+  {
+    "title": "Model engineering",
+    "intro": "The disciplines that make models portable, operational, evolvable and governed.",
+    "topics": [
+      "transformation",
+      "interoperability",
+      "realization",
+      "evolution",
+      "governance"
+    ]
+  },
+  {
+    "title": "Living systems",
+    "intro": "Models connected to time, observation, behavior, feedback and agents.",
+    "topics": [
+      "living",
+      "twins",
+      "organizations",
+      "ai"
+    ]
+  },
+  {
+    "title": "Synthesis",
+    "intro": "Methods, shared principles and a separate reference to the technologies that implement parts of this landscape.",
+    "topics": [
+      "methodology",
+      "conceptual-map",
+      "technology-atlas"
+    ]
+  }
+]

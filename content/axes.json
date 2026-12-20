@@ -1,0 +1,12 @@
+{
+ "Foundations": ["philosophy","systems","methodology","conceptual-map"],
+ "Primitives": ["structure","semantics","constraints","behavior","time"],
+ "Dimensions": ["structure","semantics","constraints","behavior","coordination","time","knowledge","reasoning-foundations","intent","capabilities"],
+ "Operations": ["operations","verification","decisions","transformation","realization","ai"],
+ "Properties": ["verification","living","interoperability"],
+ "Representation": ["transformation","interoperability","semantics","metamodeling"],
+ "Abstraction": ["philosophy","metamodeling","conceptual-map"],
+ "Lifecycle": ["evolution","governance","twins","organizations","living"],
+ "Capabilities": ["living","twins","realization","decisions","organizations","ai"],
+ "Technologies": ["technology-atlas"]
+}

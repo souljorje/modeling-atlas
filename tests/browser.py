@@ -1,0 +1,61 @@
+"""After building, run with Playwright and Chromium. No network required."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import os
+root=Path(__file__).resolve().parents[1]
+errors=[]
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
+ for edition in ['index','guide']:
+  for w in [1280,375]:
+   page=browser.new_page(viewport=dict(width=w,height=840),reduced_motion='reduce',color_scheme='dark' if w==375 else 'light')
+   page.on('pageerror',lambda e:errors.append(str(e)))
+   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith('file:') else r.abort())
+   page.set_default_timeout(4000)
+   page.goto((root/'dist'/(edition+'.html')).as_uri())
+   print(edition,w,errors)
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   assert page.locator('tr[data-entry]').count()==page.locator(".inspect").count()+page.locator(".tech-table tbody tr").count()
+   page.click('[data-scene=model]')
+   assert page.locator('.physical').evaluate('n=>getComputedStyle(n).opacity')=='0'
+   page.click('[data-scene=cafe]')
+   page.click('#search-open')
+   page.fill('#search-input','precondition')
+   assert 'Precondition' in page.inner_text('#search-results')
+   page.click('#search-close')
+   page.locator('#shift-behavior [data-do=brew]').click()
+   assert '1850' in page.inner_text('#shift-decisions .lab-stock')
+   page.click('#shift-time [data-do=back]')
+   assert '2000' in page.inner_text('#shift-time .lab-stock')
+   page.click('#shift-time [data-do=next]')
+   page.click('#shift-knowledge [data-do=sensor]')
+   assert 'unknown' in page.inner_text('#shift-knowledge .lab-note')
+   page.click('#shift-constraints [data-do=low]')
+   assert page.is_disabled('#shift-constraints [data-do=brew]')
+   page.select_option('#shift-constraints select','Espresso')
+   assert page.is_enabled('#shift-constraints [data-do=brew]')
+   page.click('#shift-constraints [data-do=reset]')
+   page.click('[data-scenario=wh-full]')
+   assert 'capacity' in page.text_content('#wh-validation')
+   page.click('[data-scenario=wh-ready]')
+   page.click('#wh-execute')
+   assert page.inner_text('#wh-b')=='45'
+   if edition=='guide':
+    page.click('#behavior .reference-details summary')
+    page.locator('.quiz-option').first.click()
+    page.locator('.check-answer').first.click()
+    page.locator('.complete-chapter').first.click()
+    page.reload()
+    assert page.locator('.undo-complete').first.is_visible()
+    page.locator('.undo-complete').first.click()
+    page.click('#behavior .reference-details summary')
+   page.click('[data-inspect=behavior-precondition]')
+   assert 'Before, after' in page.inner_text('.concept-panel')
+   page.keyboard.press('Escape')
+   page.click('#theme-toggle')
+   page.click('[data-theme-value=dark]')
+   page.click('[data-cafe-open=bar]')
+   page.wait_for_selector('#cafe-3d-stage[data-state=error]')
+   page.keyboard.press('Escape')
+   assert not errors,errors
+   page.close()

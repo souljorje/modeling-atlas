@@ -1,0 +1,2745 @@
+{
+  "philosophy": {
+    "title": "Philosophy of modeling",
+    "question": "What is a model, and what does it represent?",
+    "intro": "A café can be understood in many ways. A customer cares about the menu and the wait; a manager may care about stock, costs and staffing. A model keeps the details that matter for a question and leaves the rest out. It is a purposeful representation, not the real place itself.",
+    "terms": [
+      {
+        "id": "philosophy-abstraction",
+        "name": "Abstraction",
+        "meaning": "Retaining relevant distinctions while omitting others.",
+        "example": "Describe an espresso machine by its capacity, not every screw."
+      },
+      {
+        "id": "philosophy-representation",
+        "name": "Representation",
+        "meaning": "A correspondence between something and its description.",
+        "example": "A floor plan represents the café."
+      },
+      {
+        "id": "philosophy-domain",
+        "name": "Domain",
+        "meaning": "The subject matter and context under consideration.",
+        "example": "Running a café."
+      },
+      {
+        "id": "philosophy-referent",
+        "name": "Referent",
+        "meaning": "The thing a representation is about.",
+        "example": "The actual espresso machine M-12."
+      },
+      {
+        "id": "philosophy-ontology",
+        "name": "Ontology",
+        "meaning": "The kinds of things taken to exist and the relationships among them; also an explicit account of those kinds.",
+        "example": "Customers, orders, drinks and their relationships."
+      },
+      {
+        "id": "philosophy-epistemology",
+        "name": "Epistemology",
+        "meaning": "The study of what is known and how knowledge is justified.",
+        "example": "How do we know a tray of pastries passed its checks?"
+      },
+      {
+        "id": "philosophy-mereology",
+        "name": "Mereology",
+        "meaning": "The study of parts and wholes.",
+        "example": "A machine has parts; a café has service areas."
+      },
+      {
+        "id": "philosophy-identity",
+        "name": "Identity",
+        "meaning": "The criterion by which something remains the same thing across observations or changes.",
+        "example": "M-12 remains the same machine after repair."
+      },
+      {
+        "id": "philosophy-equivalence",
+        "name": "Equivalence",
+        "meaning": "Sameness under explicitly chosen criteria.",
+        "example": "Two drinks satisfy the same recipe."
+      },
+      {
+        "id": "philosophy-causality",
+        "name": "Causality",
+        "meaning": "A relation in which one occurrence contributes to another, beyond mere association.",
+        "example": "A clogged filter contributes to slow coffee extraction."
+      },
+      {
+        "id": "philosophy-emergence",
+        "name": "Emergence",
+        "meaning": "System-level properties arising from interactions among parts.",
+        "example": "Service speed depends on the whole café, not just the machine."
+      },
+      {
+        "id": "philosophy-purpose",
+        "name": "Purpose",
+        "meaning": "The reason a model or system exists.",
+        "example": "Understand what makes orders late."
+      },
+      {
+        "id": "philosophy-assumption",
+        "name": "Assumption",
+        "meaning": "A premise accepted within a model's scope.",
+        "example": "Assume the thermometer is calibrated."
+      },
+      {
+        "id": "philosophy-idealization",
+        "name": "Idealization",
+        "meaning": "A deliberate simplification that is not literally true.",
+        "example": "Treat the time to prepare a drink as constant."
+      },
+      {
+        "id": "philosophy-fidelity",
+        "name": "Fidelity",
+        "meaning": "How closely a model represents relevant aspects of its subject.",
+        "example": "A minute-by-minute order model versus a daily summary."
+      }
+    ],
+    "focus": [
+      "philosophy-abstraction",
+      "philosophy-representation",
+      "philosophy-ontology",
+      "philosophy-epistemology"
+    ]
+  },
+  "systems": {
+    "title": "Systems thinking",
+    "question": "What makes something a system?",
+    "intro": "A café is more than a room full of things. People, equipment, orders and ingredients interact to keep it running. When we draw a boundary around the café, we can talk about what happens inside, what comes from outside and how the parts affect one another.",
+    "terms": [
+      {
+        "id": "systems-system",
+        "name": "System",
+        "meaning": "A whole considered through its interacting parts.",
+        "example": "A café serving drinks and food."
+      },
+      {
+        "id": "systems-environment",
+        "name": "Environment",
+        "meaning": "Conditions and entities outside the chosen system boundary.",
+        "example": "Suppliers, customers and the electricity grid."
+      },
+      {
+        "id": "systems-boundary",
+        "name": "Boundary",
+        "meaning": "The distinction between what is inside and outside the model.",
+        "example": "The café's work is inside; a supplier's work is outside."
+      },
+      {
+        "id": "systems-subsystem",
+        "name": "Subsystem",
+        "meaning": "A system considered as part of a larger system.",
+        "example": "The coffee preparation station."
+      },
+      {
+        "id": "systems-system-of-systems",
+        "name": "System of systems",
+        "meaning": "Independently useful systems cooperating to achieve a larger purpose.",
+        "example": "Cafés, suppliers and delivery services working together."
+      },
+      {
+        "id": "systems-interaction",
+        "name": "Interaction",
+        "meaning": "An exchange or influence between elements.",
+        "example": "A barista starts the espresso machine."
+      },
+      {
+        "id": "systems-interface",
+        "name": "Interface",
+        "meaning": "An agreed point of interaction across a boundary.",
+        "example": "The order ticket passed from cashier to barista."
+      },
+      {
+        "id": "systems-resource",
+        "name": "Resource",
+        "meaning": "Something available or consumed in performing work.",
+        "example": "Beans, milk, electricity, staff time."
+      },
+      {
+        "id": "systems-flow",
+        "name": "Flow",
+        "meaning": "Movement of matter, energy, information or work.",
+        "example": "Ingredients move from storage to the counter."
+      },
+      {
+        "id": "systems-feedback",
+        "name": "Feedback",
+        "meaning": "Information about outcomes used to influence future behavior.",
+        "example": "Customer feedback helps change a recipe."
+      },
+      {
+        "id": "systems-stock",
+        "name": "Stock",
+        "meaning": "Accumulated quantity at a point in time.",
+        "example": "Milk cartons in the fridge."
+      },
+      {
+        "id": "systems-throughput",
+        "name": "Throughput",
+        "meaning": "Rate of completed flow through a system.",
+        "example": "Drinks served per hour."
+      },
+      {
+        "id": "systems-bottleneck",
+        "name": "Bottleneck",
+        "meaning": "A constraint that limits overall performance.",
+        "example": "The slowest step in preparing orders."
+      },
+      {
+        "id": "systems-equilibrium",
+        "name": "Equilibrium",
+        "meaning": "A condition in which relevant forces or flows balance.",
+        "example": "Milk arrives at the same average rate as it is used."
+      },
+      {
+        "id": "systems-resilience",
+        "name": "Resilience",
+        "meaning": "Ability to maintain or recover function under disturbances.",
+        "example": "Switch to another brewing method when a machine fails."
+      }
+    ],
+    "focus": [
+      "systems-system",
+      "systems-boundary",
+      "systems-feedback",
+      "systems-bottleneck"
+    ]
+  },
+  "metamodeling": {
+    "title": "Metamodeling",
+    "question": "How are models themselves defined?",
+    "intro": "A model describes a café. But what describes the model itself? A metamodel defines the building blocks we can use to make models: kinds of things, relationships, actions and rules. A schema specifies which structures and values are allowed. Syntax is how we express them; semantics is what they mean.",
+    "terms": [
+      {
+        "id": "metamodeling-model",
+        "name": "Model",
+        "meaning": "A representation of something, made for a particular purpose.",
+        "example": "A representation of the café's work."
+      },
+      {
+        "id": "metamodeling-metamodel",
+        "name": "Metamodel",
+        "meaning": "A model that defines the constructs of a modeling language.",
+        "example": "Definitions of entity type, relationship type and action."
+      },
+      {
+        "id": "metamodeling-meta-metamodel",
+        "name": "Meta-metamodel",
+        "meaning": "A foundation used to define metamodels.",
+        "example": "Generic constructs for defining modeling constructs."
+      },
+      {
+        "id": "metamodeling-schema",
+        "name": "Schema",
+        "meaning": "A definition of which structures and values are allowed.",
+        "example": "Every pastry batch has an identifier and quantity."
+      },
+      {
+        "id": "metamodeling-modeling-language",
+        "name": "Modeling language",
+        "meaning": "A vocabulary with rules for constructing and interpreting models.",
+        "example": "A language for describing orders and actions."
+      },
+      {
+        "id": "metamodeling-abstract-syntax",
+        "name": "Abstract syntax",
+        "meaning": "The logical structure of expressions, independent of notation.",
+        "example": "A relationship has a source, target and kind."
+      },
+      {
+        "id": "metamodeling-concrete-syntax",
+        "name": "Concrete syntax",
+        "meaning": "The notation used to express abstract syntax.",
+        "example": "A diagram, a text declaration or structured data."
+      },
+      {
+        "id": "metamodeling-semantics",
+        "name": "Semantics",
+        "meaning": "The interpretation of a construct or expression.",
+        "example": "“Contains” connects a storage area to its inventory."
+      },
+      {
+        "id": "metamodeling-domain-specific-language-dsl",
+        "name": "Domain-specific language (DSL)",
+        "meaning": "A language designed for a focused subject or task.",
+        "example": "A notation for café shifts and orders."
+      },
+      {
+        "id": "metamodeling-profile",
+        "name": "Profile",
+        "meaning": "A restricted or specialized use of a broader modeling language.",
+        "example": "A café modeling profile focused on ingredient flows."
+      },
+      {
+        "id": "metamodeling-conformance",
+        "name": "Conformance",
+        "meaning": "Satisfaction of a governing schema, metamodel or specification.",
+        "example": "A pastry batch record follows its schema."
+      },
+      {
+        "id": "metamodeling-metalanguage",
+        "name": "Metalanguage",
+        "meaning": "A language used to define or discuss another language.",
+        "example": "A schema language defining the café scheduling language."
+      },
+      {
+        "id": "metamodeling-reflection",
+        "name": "Reflection",
+        "meaning": "Inspection of a model's own definitions or structure.",
+        "example": "Discover which fields the batch type requires."
+      },
+      {
+        "id": "metamodeling-extensibility",
+        "name": "Extensibility",
+        "meaning": "Ability to add new constructs without rebuilding the entire modeling system.",
+        "example": "Introduce equipment maintenance events later."
+      }
+    ],
+    "focus": [
+      "metamodeling-schema",
+      "metamodeling-metamodel",
+      "metamodeling-conformance"
+    ]
+  },
+  "structure": {
+    "title": "Structural modeling",
+    "question": "What exists, and how is it connected?",
+    "intro": "A customer places an order. A barista prepares a drink. A coffee machine uses water and beans. Structural modeling makes these things and connections explicit. Entities have identity, properties describe them, and relationships connect them. Relationships may also carry their own properties.",
+    "terms": [
+      {
+        "id": "structure-entity",
+        "name": "Entity",
+        "meaning": "A thing that can be identified and described.",
+        "example": "A fridge, drink order or barista."
+      },
+      {
+        "id": "structure-instance",
+        "name": "Instance",
+        "meaning": "A particular occurrence of a defined kind.",
+        "example": "Storage area A."
+      },
+      {
+        "id": "structure-identity",
+        "name": "Identity",
+        "meaning": "What distinguishes one thing from another and lets us refer to it consistently.",
+        "example": "Pastry batch B-42."
+      },
+      {
+        "id": "structure-property",
+        "name": "Property",
+        "meaning": "A characteristic of a modeled element.",
+        "example": "Espresso machine operating status."
+      },
+      {
+        "id": "structure-attribute",
+        "name": "Attribute",
+        "meaning": "A descriptive characteristic, often expressed as a value.",
+        "example": "Fridge capacity."
+      },
+      {
+        "id": "structure-value",
+        "name": "Value",
+        "meaning": "A particular item of data or an assigned quantity.",
+        "example": "100 milk cartons."
+      },
+      {
+        "id": "structure-relationship",
+        "name": "Relationship",
+        "meaning": "A meaningful connection between two or more things.",
+        "example": "A fridge stores a milk carton."
+      },
+      {
+        "id": "structure-association",
+        "name": "Association",
+        "meaning": "A general relation between modeled elements.",
+        "example": "A barista is assigned to a coffee machine."
+      },
+      {
+        "id": "structure-reference",
+        "name": "Reference",
+        "meaning": "A way to identify or link to another element.",
+        "example": "The source storage ID in a stock transfer."
+      },
+      {
+        "id": "structure-role",
+        "name": "Role",
+        "meaning": "How a participant acts within a relationship or context.",
+        "example": "Source storage area in a transfer."
+      },
+      {
+        "id": "structure-composition",
+        "name": "Composition",
+        "meaning": "A whole-part relation with strong ownership or dependency as defined by the model.",
+        "example": "An order and its line items."
+      },
+      {
+        "id": "structure-aggregation",
+        "name": "Aggregation",
+        "meaning": "Grouping parts into a whole without necessarily exclusive ownership.",
+        "example": "A team and its members."
+      },
+      {
+        "id": "structure-collection",
+        "name": "Collection",
+        "meaning": "A grouping of elements.",
+        "example": "A list of ingredients in stock."
+      },
+      {
+        "id": "structure-cardinality",
+        "name": "Cardinality",
+        "meaning": "How many values or participants are permitted.",
+        "example": "Every drink belongs to exactly one order in this model."
+      },
+      {
+        "id": "structure-arity",
+        "name": "Arity",
+        "meaning": "The number of participant positions of a relation.",
+        "example": "A transfer involves stock, source and destination."
+      },
+      {
+        "id": "structure-connectivity",
+        "name": "Connectivity",
+        "meaning": "The pattern of links among elements.",
+        "example": "Which stations are connected by order handoffs."
+      },
+      {
+        "id": "structure-topology",
+        "name": "Topology",
+        "meaning": "Structural arrangement of connections independent of some physical details.",
+        "example": "The routes from order counter to preparation stations."
+      }
+    ],
+    "focus": [
+      "structure-entity",
+      "structure-relationship",
+      "structure-property",
+      "structure-cardinality"
+    ]
+  },
+  "semantics": {
+    "title": "Types and semantics",
+    "question": "What does the structure mean?",
+    "intro": "Knowing that M-12 is an espresso machine tells us more than its name. It is also a machine and a piece of equipment. Semantic modeling gives concepts and relationships explicit meanings, so we can understand their implications and sometimes derive new knowledge.",
+    "terms": [
+      {
+        "id": "semantics-concept",
+        "name": "Concept",
+        "meaning": "An abstract notion in a domain.",
+        "example": "Coffee preparation."
+      },
+      {
+        "id": "semantics-type",
+        "name": "Type",
+        "meaning": "A defined kind of admissible value or entity.",
+        "example": "Order status."
+      },
+      {
+        "id": "semantics-category",
+        "name": "Category",
+        "meaning": "A grouping of things under a chosen criterion.",
+        "example": "Equipment that requires cleaning."
+      },
+      {
+        "id": "semantics-datatype",
+        "name": "Datatype",
+        "meaning": "A kind of data value with defined interpretation.",
+        "example": "Integer, date or duration."
+      },
+      {
+        "id": "semantics-enumeration",
+        "name": "Enumeration",
+        "meaning": "An explicitly limited set of values.",
+        "example": "Pending, released, held."
+      },
+      {
+        "id": "semantics-unit-of-measure",
+        "name": "Unit of measure",
+        "meaning": "A standard reference for a quantity.",
+        "example": "Grams, liters or minutes."
+      },
+      {
+        "id": "semantics-specialization",
+        "name": "Specialization",
+        "meaning": "A more specific concept satisfying a broader concept's criteria.",
+        "example": "An espresso machine is a kind of machine."
+      },
+      {
+        "id": "semantics-generalization",
+        "name": "Generalization",
+        "meaning": "Forming a broader concept shared by more specific ones.",
+        "example": "Machines and tools are equipment."
+      },
+      {
+        "id": "semantics-substitutability",
+        "name": "Substitutability",
+        "meaning": "The ability to use one alternative where another is expected, under a contract.",
+        "example": "Two brewing methods meet the same drink contract."
+      },
+      {
+        "id": "semantics-polymorphic-interpretation",
+        "name": "Polymorphic interpretation",
+        "meaning": "Different admissible forms handled under a common abstraction.",
+        "example": "Different machines accept the same preparation request."
+      },
+      {
+        "id": "semantics-mixin-shared-aspect",
+        "name": "Mixin / shared aspect",
+        "meaning": "A reusable set of characteristics independent of a hierarchy.",
+        "example": "Any café asset can have maintenance records."
+      },
+      {
+        "id": "semantics-taxonomy",
+        "name": "Taxonomy",
+        "meaning": "A classification hierarchy of concepts.",
+        "example": "Equipment → Machine → Espresso machine."
+      },
+      {
+        "id": "semantics-vocabulary",
+        "name": "Vocabulary",
+        "meaning": "A shared set of terms and their meanings.",
+        "example": "Café order and preparation terminology."
+      },
+      {
+        "id": "semantics-ontology",
+        "name": "Ontology",
+        "meaning": "An account of domain concepts, relations and their semantics.",
+        "example": "Define orders, drinks, equipment and their relationships."
+      },
+      {
+        "id": "semantics-predicate",
+        "name": "Predicate",
+        "meaning": "A proposition-valued expression over arguments.",
+        "example": "operational(M-12)."
+      },
+      {
+        "id": "semantics-axiom",
+        "name": "Axiom",
+        "meaning": "A proposition accepted within a formal theory.",
+        "example": "Every espresso machine is a machine."
+      },
+      {
+        "id": "semantics-equivalence",
+        "name": "Equivalence",
+        "meaning": "Two expressions or concepts have the same meaning under specified semantics.",
+        "example": "Two eligibility rules select exactly the same pastry batches."
+      },
+      {
+        "id": "semantics-disjointness",
+        "name": "Disjointness",
+        "meaning": "Two categories cannot share members under the model.",
+        "example": "Released and held are mutually exclusive current states."
+      },
+      {
+        "id": "semantics-subsumption",
+        "name": "Subsumption",
+        "meaning": "One concept encompasses all instances of another.",
+        "example": "Machine subsumes Espresso machine."
+      },
+      {
+        "id": "semantics-namespace",
+        "name": "Namespace",
+        "meaning": "An identifier scope distinguishing independently defined terms.",
+        "example": "Counter:Order versus Supplier:Order."
+      }
+    ],
+    "focus": [
+      "semantics-type",
+      "semantics-specialization",
+      "semantics-axiom"
+    ]
+  },
+  "constraints": {
+    "title": "Constraints and rules",
+    "question": "What is permissible, required or derivable?",
+    "intro": "Not every imaginable situation makes sense. A café cannot have negative stock, and a pastry tray should not be put on display before its required checks. Constraints define what is permitted; invariants are conditions that must hold in every valid state. Other rules can derive information or guide decisions.",
+    "terms": [
+      {
+        "id": "constraints-constraint",
+        "name": "Constraint",
+        "meaning": "A restriction on permitted values or states.",
+        "example": "Stock cannot be negative."
+      },
+      {
+        "id": "constraints-invariant",
+        "name": "Invariant",
+        "meaning": "A condition that must hold in every valid state.",
+        "example": "Every displayed (released) pastry batch satisfies the approval rule."
+      },
+      {
+        "id": "constraints-assertion",
+        "name": "Assertion",
+        "meaning": "A statement declared to hold.",
+        "example": "Espresso machine M-12 is operational."
+      },
+      {
+        "id": "constraints-requiredness",
+        "name": "Requiredness",
+        "meaning": "A value or relationship must be present.",
+        "example": "Every order has an order time."
+      },
+      {
+        "id": "constraints-uniqueness",
+        "name": "Uniqueness",
+        "meaning": "No duplicate value or combination within a defined scope.",
+        "example": "Each batch ID is unique."
+      },
+      {
+        "id": "constraints-referential-integrity",
+        "name": "Referential integrity",
+        "meaning": "References resolve to admissible existing targets.",
+        "example": "A transfer references existing inventory."
+      },
+      {
+        "id": "constraints-range",
+        "name": "Range",
+        "meaning": "Permitted values or targets.",
+        "example": "Quantity is a nonnegative integer."
+      },
+      {
+        "id": "constraints-pattern",
+        "name": "Pattern",
+        "meaning": "An admissible textual or structural form.",
+        "example": "Machine IDs begin with M-."
+      },
+      {
+        "id": "constraints-cardinality-constraint",
+        "name": "Cardinality constraint",
+        "meaning": "A bound on the number of associated elements.",
+        "example": "At least two independent approvals."
+      },
+      {
+        "id": "constraints-condition",
+        "name": "Condition",
+        "meaning": "An expression evaluated as true or false.",
+        "example": "The drink temperature is in its specified range."
+      },
+      {
+        "id": "constraints-expression",
+        "name": "Expression",
+        "meaning": "A computable or logical combination of values.",
+        "example": "Number of drinks × price per drink."
+      },
+      {
+        "id": "constraints-formula",
+        "name": "Formula",
+        "meaning": "A mathematical relation among quantities.",
+        "example": "Utilization = busy time / available time."
+      },
+      {
+        "id": "constraints-integrity-rule",
+        "name": "Integrity rule",
+        "meaning": "A rule that rejects or identifies invalid states.",
+        "example": "Reject negative stock."
+      },
+      {
+        "id": "constraints-derivation-rule",
+        "name": "Derivation rule",
+        "meaning": "A rule that derives another value or proposition.",
+        "example": "If the batch has passed checks and has enough approvals, infer eligibility."
+      },
+      {
+        "id": "constraints-classification-rule",
+        "name": "Classification rule",
+        "meaning": "A rule deciding category membership.",
+        "example": "Classify equipment as overdue for maintenance."
+      },
+      {
+        "id": "constraints-decision-rule",
+        "name": "Decision rule",
+        "meaning": "Conditions mapped to a decision.",
+        "example": "Reject an order item that cannot meet its allergen requirement."
+      },
+      {
+        "id": "constraints-production-rule",
+        "name": "Production rule",
+        "meaning": "A rule triggering an operation when a condition matches.",
+        "example": "Notify staff when a fridge is too warm."
+      },
+      {
+        "id": "constraints-business-rule",
+        "name": "Business rule",
+        "meaning": "A domain-specific constraint, derivation or decision.",
+        "example": "Require distinct approvers for a pastry tray."
+      },
+      {
+        "id": "constraints-default",
+        "name": "Default",
+        "meaning": "A value used when none is supplied, where specified.",
+        "example": "A new batch starts as Pending."
+      },
+      {
+        "id": "constraints-exception",
+        "name": "Exception",
+        "meaning": "An explicitly modeled departure from a rule.",
+        "example": "A different approval process for a supplier's packaged pastries."
+      }
+    ],
+    "focus": [
+      "constraints-constraint",
+      "constraints-invariant",
+      "constraints-derivation-rule"
+    ]
+  },
+  "behavior": {
+    "title": "Behavioral modeling",
+    "question": "What can happen, under which conditions?",
+    "intro": "A café is always changing. Orders arrive, drinks are made, and milk moves from the pantry to the counter fridge. Behavioral modeling describes those possible changes: what needs to be true before an action, what it does, and what must be true afterward.",
+    "terms": [
+      {
+        "id": "behavior-actor",
+        "name": "Actor",
+        "meaning": "A participant capable of performing a role in behavior.",
+        "example": "A barista."
+      },
+      {
+        "id": "behavior-agent",
+        "name": "Agent",
+        "meaning": "An actor that can select or carry out actions with some autonomy.",
+        "example": "An autonomous café scheduling assistant."
+      },
+      {
+        "id": "behavior-action",
+        "name": "Action",
+        "meaning": "A defined operation capable of affecting state or producing a result.",
+        "example": "Move milk cartons from the pantry to the counter fridge."
+      },
+      {
+        "id": "behavior-command",
+        "name": "Command",
+        "meaning": "A request that an action be performed.",
+        "example": "Transfer ten cartons."
+      },
+      {
+        "id": "behavior-query",
+        "name": "Query",
+        "meaning": "A request to retrieve or derive information.",
+        "example": "How many cartons are available?"
+      },
+      {
+        "id": "behavior-event",
+        "name": "Event",
+        "meaning": "A representation of an occurrence, not a request.",
+        "example": "Cartons were transferred."
+      },
+      {
+        "id": "behavior-trigger",
+        "name": "Trigger",
+        "meaning": "A condition or occurrence that initiates behavior.",
+        "example": "An order arrives."
+      },
+      {
+        "id": "behavior-parameter",
+        "name": "Parameter",
+        "meaning": "An input declared by a definition.",
+        "example": "The transfer quantity."
+      },
+      {
+        "id": "behavior-argument",
+        "name": "Argument",
+        "meaning": "A concrete value supplied for a parameter.",
+        "example": "10 milk cartons."
+      },
+      {
+        "id": "behavior-precondition",
+        "name": "Precondition",
+        "meaning": "A condition that must hold before an action is permitted.",
+        "example": "The source has enough stock."
+      },
+      {
+        "id": "behavior-guard",
+        "name": "Guard",
+        "meaning": "A condition enabling a particular transition or branch.",
+        "example": "A pastry batch can be released only with sufficient approvals."
+      },
+      {
+        "id": "behavior-effect",
+        "name": "Effect",
+        "meaning": "A change produced by an action.",
+        "example": "Decrease source stock."
+      },
+      {
+        "id": "behavior-side-effect",
+        "name": "Side effect",
+        "meaning": "An observable change beyond the returned result.",
+        "example": "Record a stock-transfer receipt."
+      },
+      {
+        "id": "behavior-postcondition",
+        "name": "Postcondition",
+        "meaning": "A condition guaranteed after an action completes successfully.",
+        "example": "Combined stock stays the same."
+      },
+      {
+        "id": "behavior-outcome",
+        "name": "Outcome",
+        "meaning": "The resulting state or consequence.",
+        "example": "The destination holds ten more cartons."
+      },
+      {
+        "id": "behavior-failure-mode",
+        "name": "Failure mode",
+        "meaning": "A way an operation may fail or depart from expectation.",
+        "example": "The counter fridge is unavailable."
+      },
+      {
+        "id": "behavior-compensation",
+        "name": "Compensation",
+        "meaning": "An operation intended to mitigate effects of earlier work.",
+        "example": "Move the cartons back if still permitted."
+      },
+      {
+        "id": "behavior-contract",
+        "name": "Contract",
+        "meaning": "The inputs, obligations and guarantees governing an interaction.",
+        "example": "Transfer stock without violating inventory and capacity limits."
+      },
+      {
+        "id": "behavior-atomicity",
+        "name": "Atomicity",
+        "meaning": "An operation's effects are applied as a unit within a defined boundary.",
+        "example": "Both stock updates happen or neither happens."
+      },
+      {
+        "id": "behavior-idempotence",
+        "name": "Idempotence",
+        "meaning": "Repeating an operation has the same relevant effect as performing it once.",
+        "example": "Replaying a transfer ID does not move the same cartons twice."
+      }
+    ],
+    "focus": [
+      "behavior-precondition",
+      "behavior-effect",
+      "behavior-postcondition",
+      "behavior-command"
+    ]
+  },
+  "coordination": {
+    "title": "Coordination",
+    "question": "How do actions and participants work together?",
+    "intro": "Serving a drink can involve several people and pieces of equipment. They need to know when to act, how to hand off work and what to do when something goes wrong. Coordination describes how individual actions fit together, with or without a central coordinator.",
+    "terms": [
+      {
+        "id": "coordination-process",
+        "name": "Process",
+        "meaning": "Related activities contributing to an outcome.",
+        "example": "Serve a café order."
+      },
+      {
+        "id": "coordination-workflow",
+        "name": "Workflow",
+        "meaning": "A coordinated flow of tasks and decisions.",
+        "example": "Prepare → check → serve."
+      },
+      {
+        "id": "coordination-task",
+        "name": "Task",
+        "meaning": "A unit of work.",
+        "example": "Check pastry batch B-42."
+      },
+      {
+        "id": "coordination-procedure",
+        "name": "Procedure",
+        "meaning": "A defined method for performing work.",
+        "example": "Clean and calibrate the espresso machine."
+      },
+      {
+        "id": "coordination-protocol",
+        "name": "Protocol",
+        "meaning": "Agreed interaction rules among participants.",
+        "example": "Exchange an order request and its completion notification."
+      },
+      {
+        "id": "coordination-sequence",
+        "name": "Sequence",
+        "meaning": "Ordered operations.",
+        "example": "Grind beans before brewing."
+      },
+      {
+        "id": "coordination-branch",
+        "name": "Branch",
+        "meaning": "Conditional alternative.",
+        "example": "Remake or reject a drink that fails a check."
+      },
+      {
+        "id": "coordination-loop",
+        "name": "Loop",
+        "meaning": "Repeated operation while a condition holds.",
+        "example": "Repeat the preparation step for each drink."
+      },
+      {
+        "id": "coordination-concurrency",
+        "name": "Concurrency",
+        "meaning": "Activities progressing independently or overlapping.",
+        "example": "Prepare coffee while warming a pastry."
+      },
+      {
+        "id": "coordination-synchronization",
+        "name": "Synchronization",
+        "meaning": "Coordination of progress among concurrent activities.",
+        "example": "Wait for a drink and pastry to be ready before serving together."
+      },
+      {
+        "id": "coordination-dependency",
+        "name": "Dependency",
+        "meaning": "One activity needs another result or resource.",
+        "example": "Serving a pastry depends on its release."
+      },
+      {
+        "id": "coordination-orchestration",
+        "name": "Orchestration",
+        "meaning": "Coordination by a designated controlling component or actor.",
+        "example": "A shift lead directs preparation and checks."
+      },
+      {
+        "id": "coordination-choreography",
+        "name": "Choreography",
+        "meaning": "Coordination through shared interaction rules among participants.",
+        "example": "The checker reacts to BatchPrepared; counter staff react to BatchReleased."
+      },
+      {
+        "id": "coordination-handoff",
+        "name": "Handoff",
+        "meaning": "Transfer of work or responsibility between participants.",
+        "example": "Pass a ready order from the barista to counter staff."
+      },
+      {
+        "id": "coordination-deadlock",
+        "name": "Deadlock",
+        "meaning": "Participants cannot progress because of conflicting waits.",
+        "example": "Two tasks each hold a piece of equipment the other needs."
+      }
+    ],
+    "focus": [
+      "coordination-orchestration",
+      "coordination-choreography",
+      "coordination-protocol"
+    ]
+  },
+  "time": {
+    "title": "State and temporal modeling",
+    "question": "How does the system change over time?",
+    "intro": "An order is placed, prepared and served. A machine can break before anyone records the fault. Temporal modeling represents states, events and their ordering in time. It can also distinguish when something was true from when we learned about it.",
+    "terms": [
+      {
+        "id": "time-state",
+        "name": "State",
+        "meaning": "The condition of the modeled system at a particular moment.",
+        "example": "Storage A contains 30 cartons; a pastry batch is pending."
+      },
+      {
+        "id": "time-state-variable",
+        "name": "State variable",
+        "meaning": "A property whose value may change.",
+        "example": "Fridge temperature."
+      },
+      {
+        "id": "time-initial-state",
+        "name": "Initial state",
+        "meaning": "The starting configuration of an analysis.",
+        "example": "A new pastry batch is Pending."
+      },
+      {
+        "id": "time-terminal-state",
+        "name": "Terminal state",
+        "meaning": "A configuration where the modeled process ends.",
+        "example": "An order has been served."
+      },
+      {
+        "id": "time-snapshot",
+        "name": "Snapshot",
+        "meaning": "A recorded representation of state.",
+        "example": "Stock at closing time."
+      },
+      {
+        "id": "time-transition",
+        "name": "Transition",
+        "meaning": "A change from one state to another.",
+        "example": "Pending → Released."
+      },
+      {
+        "id": "time-state-machine",
+        "name": "State machine",
+        "meaning": "A model of states and permitted transitions.",
+        "example": "Pastry batch release lifecycle."
+      },
+      {
+        "id": "time-lifecycle",
+        "name": "Lifecycle",
+        "meaning": "The stages through which something develops.",
+        "example": "Order placed to order served."
+      },
+      {
+        "id": "time-history",
+        "name": "History",
+        "meaning": "Recorded past observations, states or changes.",
+        "example": "Machine maintenance history."
+      },
+      {
+        "id": "time-event",
+        "name": "Event",
+        "meaning": "An occurrence represented in time.",
+        "example": "A pastry tray was checked."
+      },
+      {
+        "id": "time-timestamp",
+        "name": "Timestamp",
+        "meaning": "A time reference associated with something.",
+        "example": "Check recorded at 10:00."
+      },
+      {
+        "id": "time-duration",
+        "name": "Duration",
+        "meaning": "Length of an occurrence or interval.",
+        "example": "Brewing takes 30 seconds."
+      },
+      {
+        "id": "time-validity-interval",
+        "name": "Validity interval",
+        "meaning": "Period during which a statement applies.",
+        "example": "A staff certification valid through December."
+      },
+      {
+        "id": "time-valid-time",
+        "name": "Valid time",
+        "meaning": "When a fact held in the represented world.",
+        "example": "A machine fault began at 09:55."
+      },
+      {
+        "id": "time-transaction-time",
+        "name": "Transaction time",
+        "meaning": "When a statement was recorded by the system.",
+        "example": "The fault was recorded at 10:07."
+      },
+      {
+        "id": "time-bitemporality",
+        "name": "Bitemporality",
+        "meaning": "Tracking both valid time and transaction time.",
+        "example": "Reconstruct the café's state and what staff knew at a given time."
+      },
+      {
+        "id": "time-event-sourcing",
+        "name": "Event sourcing",
+        "meaning": "Maintaining state from recorded state-changing events.",
+        "example": "Rebuild stock from receipts and transfers."
+      },
+      {
+        "id": "time-temporal-constraint",
+        "name": "Temporal constraint",
+        "meaning": "A condition involving time or ordering.",
+        "example": "Check a pastry tray before placing it on display."
+      }
+    ],
+    "focus": [
+      "time-state",
+      "time-transition",
+      "time-event",
+      "time-bitemporality"
+    ]
+  },
+  "knowledge": {
+    "title": "Epistemic modeling",
+    "question": "What do we know, and why should we believe it?",
+    "intro": "The café’s records are not the café itself. A thermometer reading, a staff report and a manager’s belief can tell different stories. Epistemic modeling makes those differences explicit by recording what is claimed, how it is supported and how certain we are.",
+    "terms": [
+      {
+        "id": "knowledge-proposition",
+        "name": "Proposition",
+        "meaning": "A statement capable of being true or false.",
+        "example": "Pastry batch B-42 passed its check."
+      },
+      {
+        "id": "knowledge-claim",
+        "name": "Claim",
+        "meaning": "A proposition asserted by a source.",
+        "example": "A barista reports that B-42 passed."
+      },
+      {
+        "id": "knowledge-fact",
+        "name": "Fact",
+        "meaning": "A proposition accepted as true under stated assumptions.",
+        "example": "The verified check result is Pass."
+      },
+      {
+        "id": "knowledge-observation",
+        "name": "Observation",
+        "meaning": "Recorded information about something observed.",
+        "example": "The thermometer reads 4°C."
+      },
+      {
+        "id": "knowledge-evidence",
+        "name": "Evidence",
+        "meaning": "Information supporting or challenging a claim.",
+        "example": "A signed temperature log."
+      },
+      {
+        "id": "knowledge-provenance",
+        "name": "Provenance",
+        "meaning": "Where information came from and how it was produced or changed.",
+        "example": "Thermometer T-2, staff member O-4 and observation time."
+      },
+      {
+        "id": "knowledge-attribution",
+        "name": "Attribution",
+        "meaning": "Association of information with its author or source.",
+        "example": "Staff member O-4 submitted the log."
+      },
+      {
+        "id": "knowledge-derivation",
+        "name": "Derivation",
+        "meaning": "How a conclusion was obtained from prior information.",
+        "example": "Eligibility follows from checks and approvals."
+      },
+      {
+        "id": "knowledge-confidence",
+        "name": "Confidence",
+        "meaning": "Estimated strength of belief or reliability.",
+        "example": "Estimated 90% confidence in an automated image classification."
+      },
+      {
+        "id": "knowledge-uncertainty",
+        "name": "Uncertainty",
+        "meaning": "Lack of complete or precise knowledge.",
+        "example": "A missing maintenance report."
+      },
+      {
+        "id": "knowledge-hypothesis",
+        "name": "Hypothesis",
+        "meaning": "Tentative proposition or explanation.",
+        "example": "A blocked filter caused slow brewing."
+      },
+      {
+        "id": "knowledge-assumption",
+        "name": "Assumption",
+        "meaning": "A premise provisionally accepted for reasoning.",
+        "example": "The thermometer was calibrated."
+      },
+      {
+        "id": "knowledge-belief",
+        "name": "Belief",
+        "meaning": "A proposition accepted by an actor.",
+        "example": "The shift lead believes the coffee machine is available."
+      },
+      {
+        "id": "knowledge-contradiction",
+        "name": "Contradiction",
+        "meaning": "Statements that cannot jointly hold under a given interpretation.",
+        "example": "Two records disagree about whether the same check passed."
+      },
+      {
+        "id": "knowledge-retraction",
+        "name": "Retraction",
+        "meaning": "Withdrawal of a previously accepted assertion.",
+        "example": "Withdraw an invalid temperature reading."
+      },
+      {
+        "id": "knowledge-truth-maintenance",
+        "name": "Truth maintenance",
+        "meaning": "Revising accepted conclusions as premises or evidence change.",
+        "example": "Recompute eligibility after discovering a faulty thermometer."
+      },
+      {
+        "id": "knowledge-context",
+        "name": "Context",
+        "meaning": "Conditions or scope under which knowledge applies.",
+        "example": "The observation applies to a particular tray and time."
+      }
+    ],
+    "focus": [
+      "knowledge-claim",
+      "knowledge-evidence",
+      "knowledge-provenance",
+      "knowledge-confidence"
+    ]
+  },
+  "reasoning-foundations": {
+    "title": "Reasoning foundations",
+    "question": "What assumptions govern reasoning?",
+    "intro": "If a missing entry says nothing about a coffee machine, can we conclude that it does not exist? The answer depends on the rules of reasoning. Different approaches to truth and uncertainty shape what a model can establish, and how it handles new or conflicting information.",
+    "terms": [
+      {
+        "id": "reasoning-foundations-open-world-assumption",
+        "name": "Open-world assumption",
+        "meaning": "Missing information does not imply falsity.",
+        "example": "No check record does not establish that a check never happened."
+      },
+      {
+        "id": "reasoning-foundations-closed-world-assumption",
+        "name": "Closed-world assumption",
+        "meaning": "Unrecorded propositions may be treated as false within a defined scope.",
+        "example": "Within the authoritative register, absent approval records count as no recorded approval."
+      },
+      {
+        "id": "reasoning-foundations-monotonic-reasoning",
+        "name": "Monotonic reasoning",
+        "meaning": "Adding premises does not invalidate earlier entailments.",
+        "example": "Adding another machine does not invalidate the inference that all espresso machines are equipment."
+      },
+      {
+        "id": "reasoning-foundations-non-monotonic-reasoning",
+        "name": "Non-monotonic reasoning",
+        "meaning": "New evidence may defeat a previous conclusion.",
+        "example": "Assume the machine works unless a fault is reported."
+      },
+      {
+        "id": "reasoning-foundations-probabilistic-reasoning",
+        "name": "Probabilistic reasoning",
+        "meaning": "Reasoning with probabilities or uncertain outcomes.",
+        "example": "Estimate equipment failure probability from observations."
+      },
+      {
+        "id": "reasoning-foundations-fuzzy-logic",
+        "name": "Fuzzy logic",
+        "meaning": "Reasoning with degrees of truth rather than only binary truth.",
+        "example": "The milk is “warm” to a defined degree."
+      },
+      {
+        "id": "reasoning-foundations-paraconsistent-reasoning",
+        "name": "Paraconsistent reasoning",
+        "meaning": "Reasoning despite contradictions without allowing arbitrary conclusions.",
+        "example": "Retain inconsistent check claims without deriving arbitrary conclusions."
+      },
+      {
+        "id": "reasoning-foundations-entailment",
+        "name": "Entailment",
+        "meaning": "A conclusion follows in every interpretation satisfying the premises.",
+        "example": "If every espresso machine is a machine, M-12 is a machine."
+      },
+      {
+        "id": "reasoning-foundations-soundness",
+        "name": "Soundness",
+        "meaning": "A reasoning procedure does not derive conclusions outside its stated semantics.",
+        "example": "Every inferred eligible tray satisfies the rule."
+      },
+      {
+        "id": "reasoning-foundations-completeness",
+        "name": "Completeness",
+        "meaning": "A procedure can derive every conclusion in its intended supported fragment.",
+        "example": "Find every implied equipment membership within the modeled fragment."
+      }
+    ],
+    "focus": [
+      "reasoning-foundations-open-world-assumption",
+      "reasoning-foundations-closed-world-assumption",
+      "reasoning-foundations-entailment"
+    ]
+  },
+  "intent": {
+    "title": "Intent",
+    "question": "Why does the system exist, and what should happen?",
+    "intro": "A café might aim to make people feel welcome, serve drinks quickly and avoid waste. Those intentions are not the same as what is happening right now. Goals state desired outcomes, requirements set boundaries, and preferences help choose among acceptable alternatives.",
+    "terms": [
+      {
+        "id": "intent-intent",
+        "name": "Intent",
+        "meaning": "Desired direction or purpose.",
+        "example": "Make café service more reliable."
+      },
+      {
+        "id": "intent-goal",
+        "name": "Goal",
+        "meaning": "A desired condition or outcome.",
+        "example": "Serve an order on time."
+      },
+      {
+        "id": "intent-objective",
+        "name": "Objective",
+        "meaning": "A specific, often measurable target.",
+        "example": "Serve 95% of orders within five minutes."
+      },
+      {
+        "id": "intent-requirement",
+        "name": "Requirement",
+        "meaning": "A condition a solution must satisfy.",
+        "example": "A drink must meet its ordered recipe and dietary requirements."
+      },
+      {
+        "id": "intent-acceptance-criterion",
+        "name": "Acceptance criterion",
+        "meaning": "An observable condition for accepting a result.",
+        "example": "The served drink matches the order."
+      },
+      {
+        "id": "intent-value",
+        "name": "Value",
+        "meaning": "A principle informing choices.",
+        "example": "Safety before speed."
+      },
+      {
+        "id": "intent-preference",
+        "name": "Preference",
+        "meaning": "A desirable but negotiable condition.",
+        "example": "Prefer local suppliers."
+      },
+      {
+        "id": "intent-priority",
+        "name": "Priority",
+        "meaning": "Relative importance of competing considerations.",
+        "example": "Prevent allergic reactions before increasing speed."
+      },
+      {
+        "id": "intent-utility",
+        "name": "Utility",
+        "meaning": "A measure of desirability used to compare options.",
+        "example": "Score a schedule by waiting time, cost and quality."
+      },
+      {
+        "id": "intent-cost",
+        "name": "Cost",
+        "meaning": "Resources or sacrifices associated with a choice.",
+        "example": "Ingredients, energy and staff time per drink."
+      },
+      {
+        "id": "intent-risk",
+        "name": "Risk",
+        "meaning": "Potential adverse consequences and associated uncertainty.",
+        "example": "The espresso machine may fail during the morning rush."
+      },
+      {
+        "id": "intent-strategy",
+        "name": "Strategy",
+        "meaning": "A general approach for reaching goals.",
+        "example": "Train staff to cover more than one station."
+      },
+      {
+        "id": "intent-plan",
+        "name": "Plan",
+        "meaning": "A proposed sequence or partial ordering of actions.",
+        "example": "Take order, prepare, check and serve."
+      },
+      {
+        "id": "intent-policy",
+        "name": "Policy",
+        "meaning": "A rule governing decisions or behavior.",
+        "example": "Keep pastry trays off display until their required checks are complete."
+      },
+      {
+        "id": "intent-obligation",
+        "name": "Obligation",
+        "meaning": "Something an actor is required to do.",
+        "example": "Record allergen information."
+      },
+      {
+        "id": "intent-prohibition",
+        "name": "Prohibition",
+        "meaning": "Something an actor is forbidden to do.",
+        "example": "Serving a rejected pastry batch is forbidden."
+      }
+    ],
+    "focus": [
+      "intent-goal",
+      "intent-requirement",
+      "intent-preference"
+    ]
+  },
+  "capabilities": {
+    "title": "Capabilities",
+    "question": "What must the system be able to do?",
+    "intro": "The café needs the ability to prepare a good cup of coffee. A trained barista and an automatic machine could both provide that ability in different ways. Capabilities describe what a system can do, without committing to a particular implementation.",
+    "terms": [
+      {
+        "id": "capabilities-capability",
+        "name": "Capability",
+        "meaning": "An ability to achieve a kind of outcome.",
+        "example": "Prepare a cup of coffee."
+      },
+      {
+        "id": "capabilities-function",
+        "name": "Function",
+        "meaning": "A defined contribution to system behavior or purpose.",
+        "example": "Heat milk to the required temperature."
+      },
+      {
+        "id": "capabilities-responsibility",
+        "name": "Responsibility",
+        "meaning": "An assigned obligation to achieve or maintain an outcome.",
+        "example": "A shift lead owns decisions about putting a pastry batch on display."
+      },
+      {
+        "id": "capabilities-service",
+        "name": "Service",
+        "meaning": "A capability offered through a defined interface.",
+        "example": "Provide an order's preparation status on request."
+      },
+      {
+        "id": "capabilities-functional-decomposition",
+        "name": "Functional decomposition",
+        "meaning": "Breaking a function into smaller contributions.",
+        "example": "Prepare coffee → grind → brew → pour."
+      },
+      {
+        "id": "capabilities-capability-composition",
+        "name": "Capability composition",
+        "meaning": "Combining abilities to deliver a larger outcome.",
+        "example": "Take an order, prepare a drink and serve it."
+      },
+      {
+        "id": "capabilities-contract",
+        "name": "Contract",
+        "meaning": "An explicit agreement about inputs, obligations and guarantees.",
+        "example": "A drink-preparation capability accepts a recipe and produces a drink meeting it."
+      },
+      {
+        "id": "capabilities-allocation",
+        "name": "Allocation",
+        "meaning": "Assigning a function or responsibility to a performer or resource.",
+        "example": "Assign coffee preparation to a barista at station C-2."
+      },
+      {
+        "id": "capabilities-realization",
+        "name": "Realization",
+        "meaning": "The concrete mechanism that fulfills an abstract capability.",
+        "example": "A trained barista or an automatic machine prepares a drink."
+      },
+      {
+        "id": "capabilities-availability",
+        "name": "Availability",
+        "meaning": "Whether a capability can be used in a given context.",
+        "example": "The coffee station is ready to use."
+      },
+      {
+        "id": "capabilities-capacity",
+        "name": "Capacity",
+        "meaning": "The amount of work or resources a performer can handle.",
+        "example": "Prepare 60 drinks per hour."
+      },
+      {
+        "id": "capabilities-competence",
+        "name": "Competence",
+        "meaning": "Knowledge or skill needed to perform a capability.",
+        "example": "A barista can safely steam milk."
+      }
+    ],
+    "focus": [
+      "capabilities-capability",
+      "capabilities-contract",
+      "capabilities-realization"
+    ]
+  },
+  "operations": {
+    "title": "Model operations",
+    "question": "What can be done with a model?",
+    "intro": "A model is useful because we can do things with it. We can ask how much milk is left, check a rule, infer a fact, explore a possible future or find a plan. These operations act on a model rather than being part of its basic vocabulary.",
+    "terms": [
+      {
+        "id": "operations-query",
+        "name": "Query",
+        "meaning": "Retrieve facts or results matching a condition.",
+        "example": "Return all pending pastry batches."
+      },
+      {
+        "id": "operations-traversal",
+        "name": "Traversal",
+        "meaning": "Follow relations from a starting element.",
+        "example": "Find orders that depend on a particular coffee machine."
+      },
+      {
+        "id": "operations-search",
+        "name": "Search",
+        "meaning": "Locate relevant elements or statements.",
+        "example": "Find records mentioning a clogged filter."
+      },
+      {
+        "id": "operations-pattern-matching",
+        "name": "Pattern matching",
+        "meaning": "Find structures that match a specified pattern.",
+        "example": "Find orders with no assigned barista."
+      },
+      {
+        "id": "operations-classification",
+        "name": "Classification",
+        "meaning": "Assign or infer an element's category.",
+        "example": "Classify an espresso machine as equipment."
+      },
+      {
+        "id": "operations-aggregation",
+        "name": "Aggregation",
+        "meaning": "Summarize a set of values.",
+        "example": "Total cartons in the pantry and counter fridge."
+      },
+      {
+        "id": "operations-dependency-analysis",
+        "name": "Dependency analysis",
+        "meaning": "Identify reliance among elements.",
+        "example": "Which orders depend on M-12?"
+      },
+      {
+        "id": "operations-impact-analysis",
+        "name": "Impact analysis",
+        "meaning": "Estimate what a change may affect.",
+        "example": "Assess the effect of a new allergen rule."
+      },
+      {
+        "id": "operations-explanation",
+        "name": "Explanation",
+        "meaning": "Present grounds for a result or decision.",
+        "example": "Explain why a tray cannot be displayed."
+      },
+      {
+        "id": "operations-inference",
+        "name": "Inference",
+        "meaning": "Deriving conclusions from existing information under a set of rules.",
+        "example": "Infer that an espresso machine is equipment."
+      },
+      {
+        "id": "operations-deduction",
+        "name": "Deduction",
+        "meaning": "Derive logically entailed conclusions.",
+        "example": "Every espresso machine is a machine; M-12 is an espresso machine."
+      },
+      {
+        "id": "operations-induction",
+        "name": "Induction",
+        "meaning": "Generalize from particular observations.",
+        "example": "Suggest a trend from observed waiting times."
+      },
+      {
+        "id": "operations-abduction",
+        "name": "Abduction",
+        "meaning": "Propose explanations for observations.",
+        "example": "Suggest a clogged filter as a cause of slow brewing."
+      },
+      {
+        "id": "operations-prediction",
+        "name": "Prediction",
+        "meaning": "Estimate unknown or future conditions.",
+        "example": "Forecast next week's demand."
+      },
+      {
+        "id": "operations-constraint-solving",
+        "name": "Constraint solving",
+        "meaning": "Find assignments satisfying constraints.",
+        "example": "Assign orders to available baristas."
+      },
+      {
+        "id": "operations-satisfiability-checking",
+        "name": "Satisfiability checking",
+        "meaning": "Determine whether conditions can jointly hold.",
+        "example": "Can all orders be served within the available time?"
+      },
+      {
+        "id": "operations-extraction",
+        "name": "Extraction",
+        "meaning": "Derive structured information from an existing source.",
+        "example": "Extract cleaning events from staff notes."
+      },
+      {
+        "id": "operations-entity-resolution",
+        "name": "Entity resolution",
+        "meaning": "Identify when references denote the same thing.",
+        "example": "Resolve M12 and M-12 to the same machine."
+      },
+      {
+        "id": "operations-ontology-learning",
+        "name": "Ontology learning",
+        "meaning": "Discover candidate domain concepts and relationships.",
+        "example": "Suggest an EquipmentCleaning concept."
+      },
+      {
+        "id": "operations-knowledge-fusion",
+        "name": "Knowledge fusion",
+        "meaning": "Combine information from multiple sources.",
+        "example": "Combine equipment readings and staff reports."
+      },
+      {
+        "id": "operations-parsing",
+        "name": "Parsing",
+        "meaning": "Read a representation according to a syntax.",
+        "example": "Interpret a structured order definition."
+      },
+      {
+        "id": "operations-type-checking",
+        "name": "Type checking",
+        "meaning": "Check that values or expressions satisfy expected types.",
+        "example": "Reject text where a numeric quantity is required."
+      },
+      {
+        "id": "operations-validation",
+        "name": "Validation",
+        "meaning": "Check conformance to constraints or intended requirements.",
+        "example": "Check a batch record against the display policy."
+      },
+      {
+        "id": "operations-consistency-checking",
+        "name": "Consistency checking",
+        "meaning": "Check compatibility of assertions under given semantics.",
+        "example": "Detect conflicting check results."
+      },
+      {
+        "id": "operations-verification",
+        "name": "Verification",
+        "meaning": "Establish that a model or implementation satisfies specified properties.",
+        "example": "Show that the release transition preserves the approval invariant."
+      },
+      {
+        "id": "operations-testing",
+        "name": "Testing",
+        "meaning": "Evaluate selected concrete scenarios.",
+        "example": "Test a stock transfer with insufficient cartons."
+      },
+      {
+        "id": "operations-proof",
+        "name": "Proof",
+        "meaning": "A formal demonstration of a proposition.",
+        "example": "Prove that stock is conserved in every allowed transfer."
+      },
+      {
+        "id": "operations-simulation",
+        "name": "Simulation",
+        "meaning": "Exploring hypothetical behavior without performing its real-world effects.",
+        "example": "Predict stock after moving cartons."
+      },
+      {
+        "id": "operations-planning",
+        "name": "Planning",
+        "meaning": "Finding a possible sequence or structure of actions to achieve a goal.",
+        "example": "Find the steps needed to make a tray eligible for display."
+      },
+      {
+        "id": "operations-scheduling",
+        "name": "Scheduling",
+        "meaning": "Assign tasks to times and resources.",
+        "example": "Reserve a coffee station for order O-12."
+      },
+      {
+        "id": "operations-optimization",
+        "name": "Optimization",
+        "meaning": "Select solutions according to objectives under constraints.",
+        "example": "Minimize waiting time given available resources."
+      },
+      {
+        "id": "operations-decision-making",
+        "name": "Decision-making",
+        "meaning": "Choose among available alternatives.",
+        "example": "Choose the next drink to prepare."
+      },
+      {
+        "id": "operations-execution",
+        "name": "Execution",
+        "meaning": "Carrying out an action to produce effects.",
+        "example": "Commit a stock transfer."
+      },
+      {
+        "id": "operations-monitoring",
+        "name": "Monitoring",
+        "meaning": "Observe a running system or process.",
+        "example": "Collect fridge readings."
+      },
+      {
+        "id": "operations-reconciliation",
+        "name": "Reconciliation",
+        "meaning": "Compare desired and observed states and resolve differences where possible.",
+        "example": "Place an incorrectly released tray on hold."
+      },
+      {
+        "id": "operations-adaptation",
+        "name": "Adaptation",
+        "meaning": "Adjust behavior or model based on new information.",
+        "example": "Reassign work after a machine breaks."
+      },
+      {
+        "id": "operations-mapping",
+        "name": "Mapping",
+        "meaning": "Establish correspondence between elements in representations.",
+        "example": "Map order properties to storage fields."
+      },
+      {
+        "id": "operations-transformation",
+        "name": "Transformation",
+        "meaning": "Derive a different model or representation.",
+        "example": "Generate a data schema from the shared model."
+      },
+      {
+        "id": "operations-normalization",
+        "name": "Normalization",
+        "meaning": "Convert equivalent representations to a consistent form.",
+        "example": "Normalize machine IDs and measurement units."
+      },
+      {
+        "id": "operations-projection",
+        "name": "Projection",
+        "meaning": "Derive a view emphasizing selected information.",
+        "example": "Show only equipment dependencies."
+      },
+      {
+        "id": "operations-generation",
+        "name": "Generation",
+        "meaning": "Produce artifacts from a model.",
+        "example": "Generate an order data contract."
+      },
+      {
+        "id": "operations-comparison",
+        "name": "Comparison",
+        "meaning": "Identify differences between states or models.",
+        "example": "Compare two versions of the display rule."
+      },
+      {
+        "id": "operations-merge",
+        "name": "Merge",
+        "meaning": "Combine compatible changes or reconcile conflicts.",
+        "example": "Combine independently edited café models."
+      },
+      {
+        "id": "operations-migration",
+        "name": "Migration",
+        "meaning": "Move data or models to a new definition or representation.",
+        "example": "Add required approval evidence to existing batch records."
+      }
+    ],
+    "focus": [
+      "operations-query",
+      "operations-inference",
+      "operations-validation",
+      "operations-execution"
+    ]
+  },
+  "verification": {
+    "title": "Formal specification and verification",
+    "question": "Can the specified properties be established?",
+    "intro": "Will a pastry tray ever be released without the required checks? A formal specification gives that question precise meaning. Verification can establish whether specified properties hold under modeled assumptions. Validation and real-world evidence answer different questions about adequacy and actual behavior.",
+    "terms": [
+      {
+        "id": "verification-formal-syntax",
+        "name": "Formal syntax",
+        "meaning": "Precisely defined rules for well-formed expressions.",
+        "example": "An action declaration follows a grammar."
+      },
+      {
+        "id": "verification-formal-semantics",
+        "name": "Formal semantics",
+        "meaning": "Precisely defined meaning of valid expressions.",
+        "example": "Moving cartons changes two inventory values by opposite amounts."
+      },
+      {
+        "id": "verification-specification",
+        "name": "Specification",
+        "meaning": "Explicit statement of required or permitted behavior.",
+        "example": "Displaying a pastry tray requires sufficient independent approvals."
+      },
+      {
+        "id": "verification-property",
+        "name": "Property",
+        "meaning": "A proposition about a modeled system or behavior.",
+        "example": "No released tray lacks sufficient approvals."
+      },
+      {
+        "id": "verification-safety",
+        "name": "Safety",
+        "meaning": "A property excluding undesirable behavior.",
+        "example": "Stock never becomes negative."
+      },
+      {
+        "id": "verification-liveness",
+        "name": "Liveness",
+        "meaning": "A property requiring eventual progress under stated assumptions.",
+        "example": "Every eligible order eventually progresses."
+      },
+      {
+        "id": "verification-reachability",
+        "name": "Reachability",
+        "meaning": "Whether a state can be reached from an initial state.",
+        "example": "Can an unapproved tray become Released?"
+      },
+      {
+        "id": "verification-satisfiability",
+        "name": "Satisfiability",
+        "meaning": "Existence of an interpretation or assignment satisfying a formula.",
+        "example": "Can the café serve all orders with the available staff?"
+      },
+      {
+        "id": "verification-temporal-logic",
+        "name": "Temporal logic",
+        "meaning": "Logic expressing properties over states or time.",
+        "example": "Check a tray before release; eventually serve eligible orders."
+      },
+      {
+        "id": "verification-model-checking",
+        "name": "Model checking",
+        "meaning": "Systematic exploration or symbolic analysis of modeled behavior against properties.",
+        "example": "Explore reachable batch states for an unsafe release."
+      },
+      {
+        "id": "verification-theorem-proving",
+        "name": "Theorem proving",
+        "meaning": "Constructing a logical argument for a proposition.",
+        "example": "Prove that transferring cartons conserves stock."
+      },
+      {
+        "id": "verification-counterexample",
+        "name": "Counterexample",
+        "meaning": "A concrete witness that a claimed property fails.",
+        "example": "Pending → Released without approvals."
+      },
+      {
+        "id": "verification-proof-obligation",
+        "name": "Proof obligation",
+        "meaning": "A proposition that must be established to justify a verification step.",
+        "example": "Every allowed transfer preserves nonnegative stock."
+      },
+      {
+        "id": "verification-refinement",
+        "name": "Refinement",
+        "meaning": "Making a model more concrete while preserving specified abstract behavior.",
+        "example": "Implement an atomic stock transfer using a transactional protocol."
+      },
+      {
+        "id": "verification-implementation-conformance",
+        "name": "Implementation conformance",
+        "meaning": "Evidence that the realized system satisfies the model.",
+        "example": "Tests and proofs connect the inventory software to the transfer contract."
+      },
+      {
+        "id": "verification-real-world-validity",
+        "name": "Real-world validity",
+        "meaning": "Whether assumptions and modeled behavior fit the real system.",
+        "example": "The real stock matches the café's records."
+      },
+      {
+        "id": "verification-traceability",
+        "name": "Traceability",
+        "meaning": "Explicit links among requirements, models, evidence and realization.",
+        "example": "Link the approval invariant to its tests and procedure."
+      }
+    ],
+    "focus": [
+      "verification-safety",
+      "verification-liveness",
+      "verification-model-checking",
+      "verification-counterexample"
+    ]
+  },
+  "decisions": {
+    "title": "Simulation, planning and optimization",
+    "question": "What might happen, and how can we reach a goal?",
+    "intro": "The café has a limited number of baristas, machines and hours. Can it serve all its expected orders? Simulation explores what might happen, planning finds a path toward a goal, scheduling assigns time and resources, and optimization compares alternatives under an objective.",
+    "terms": [
+      {
+        "id": "decisions-scenario",
+        "name": "Scenario",
+        "meaning": "A chosen set of initial conditions and assumptions.",
+        "example": "The espresso machine is unavailable for an hour."
+      },
+      {
+        "id": "decisions-simulation",
+        "name": "Simulation",
+        "meaning": "Model-based evaluation of hypothetical behavior.",
+        "example": "Simulate moving cartons between storage areas."
+      },
+      {
+        "id": "decisions-scenario-analysis",
+        "name": "Scenario analysis",
+        "meaning": "Compare different plausible conditions.",
+        "example": "Explore quiet and busy periods."
+      },
+      {
+        "id": "decisions-sensitivity-analysis",
+        "name": "Sensitivity analysis",
+        "meaning": "Determine how changes in inputs affect results.",
+        "example": "Vary preparation time and compare drinks served."
+      },
+      {
+        "id": "decisions-planning-problem",
+        "name": "Planning problem",
+        "meaning": "An initial state, available actions and desired goal.",
+        "example": "Obtain enough approvals to display a pastry tray."
+      },
+      {
+        "id": "decisions-plan-search",
+        "name": "Plan search",
+        "meaning": "Explore possible action sequences to reach a goal.",
+        "example": "Find a preparation route using an alternative coffee station."
+      },
+      {
+        "id": "decisions-feasible-solution",
+        "name": "Feasible solution",
+        "meaning": "A candidate satisfying relevant constraints.",
+        "example": "A schedule that respects staff and machine capacity."
+      },
+      {
+        "id": "decisions-objective-function",
+        "name": "Objective function",
+        "meaning": "A measure used to rank feasible outcomes.",
+        "example": "Minimize total order waiting time."
+      },
+      {
+        "id": "decisions-optimization",
+        "name": "Optimization",
+        "meaning": "Find a better or optimal feasible solution under defined objectives.",
+        "example": "Choose a schedule with less overtime."
+      },
+      {
+        "id": "decisions-trade-off",
+        "name": "Trade-off",
+        "meaning": "A compromise between competing goals.",
+        "example": "Lower cost versus quicker service."
+      },
+      {
+        "id": "decisions-scheduling",
+        "name": "Scheduling",
+        "meaning": "Assign activities to times and resources.",
+        "example": "Allocate barista shifts and equipment time."
+      },
+      {
+        "id": "decisions-policy",
+        "name": "Policy",
+        "meaning": "A rule or strategy for choosing actions as state changes.",
+        "example": "Prioritize eligible urgent orders."
+      },
+      {
+        "id": "decisions-deterministic-model",
+        "name": "Deterministic model",
+        "meaning": "Specified conditions produce a unique modeled result.",
+        "example": "Stock decreases by exactly the transfer amount."
+      },
+      {
+        "id": "decisions-stochastic-model",
+        "name": "Stochastic model",
+        "meaning": "Outcomes or parameters include probability.",
+        "example": "Time until machine failure follows a probability distribution."
+      },
+      {
+        "id": "decisions-robustness",
+        "name": "Robustness",
+        "meaning": "Performance maintained under varying inputs or disturbances.",
+        "example": "A service plan survives a short equipment outage."
+      }
+    ],
+    "focus": [
+      "decisions-simulation",
+      "decisions-planning-problem",
+      "decisions-optimization",
+      "decisions-scheduling"
+    ]
+  },
+  "transformation": {
+    "title": "Representation and transformation",
+    "question": "How can one model be expressed in many forms?",
+    "intro": "One order can appear as a paper ticket, a digital record or a node in a graph. The underlying meaning can stay the same even when the representation changes. Model transformation lets us derive different views and artifacts, while checking which information each view preserves.",
+    "terms": [
+      {
+        "id": "transformation-abstract-model",
+        "name": "Abstract model",
+        "meaning": "A representation independent of a particular realization or notation.",
+        "example": "A display policy independent of a database."
+      },
+      {
+        "id": "transformation-canonical-model",
+        "name": "Canonical model",
+        "meaning": "A common reference representation for a chosen scope.",
+        "example": "The shared definition of a pastry batch."
+      },
+      {
+        "id": "transformation-serialization",
+        "name": "Serialization",
+        "meaning": "Encoding a model in a transferable representation.",
+        "example": "Store a batch model as text."
+      },
+      {
+        "id": "transformation-deserialization",
+        "name": "Deserialization",
+        "meaning": "Reconstructing model data from an encoded representation.",
+        "example": "Read it back into a runtime representation."
+      },
+      {
+        "id": "transformation-mapping",
+        "name": "Mapping",
+        "meaning": "A correspondence between elements of different models.",
+        "example": "Batch ID maps to a storage key."
+      },
+      {
+        "id": "transformation-transformation",
+        "name": "Transformation",
+        "meaning": "An operation producing a model or representation from another.",
+        "example": "Generate validation rules from a schema."
+      },
+      {
+        "id": "transformation-normalization",
+        "name": "Normalization",
+        "meaning": "Convert equivalent forms to a consistent form.",
+        "example": "Convert milk volumes to a common unit."
+      },
+      {
+        "id": "transformation-projection",
+        "name": "Projection",
+        "meaning": "A derived, possibly partial view of a model.",
+        "example": "Show only batch state and approvals."
+      },
+      {
+        "id": "transformation-view",
+        "name": "View",
+        "meaning": "A representation emphasizing selected concerns.",
+        "example": "A café inventory graph."
+      },
+      {
+        "id": "transformation-viewpoint",
+        "name": "Viewpoint",
+        "meaning": "A specification of concerns and conventions for a view.",
+        "example": "A stock viewpoint includes quantities and ingredient flows."
+      },
+      {
+        "id": "transformation-materialization",
+        "name": "Materialization",
+        "meaning": "Persisting derived information explicitly.",
+        "example": "Store derived eligibility explicitly for fast retrieval."
+      },
+      {
+        "id": "transformation-code-generation",
+        "name": "Code generation",
+        "meaning": "Producing implementation artifacts from a model.",
+        "example": "Generate a data validator."
+      },
+      {
+        "id": "transformation-reverse-engineering",
+        "name": "Reverse engineering",
+        "meaning": "Extracting a higher-level description from an existing implementation.",
+        "example": "Recover order-system integration contracts from source files."
+      },
+      {
+        "id": "transformation-round-trip-engineering",
+        "name": "Round-trip engineering",
+        "meaning": "Maintain correspondence across model and implementation changes.",
+        "example": "Reflect accepted contract changes into the model."
+      },
+      {
+        "id": "transformation-structural-diff",
+        "name": "Structural diff",
+        "meaning": "Difference between represented structures.",
+        "example": "A pastry batch gains a new property."
+      },
+      {
+        "id": "transformation-semantic-diff",
+        "name": "Semantic diff",
+        "meaning": "Difference in meaning or behavior under a defined interpretation.",
+        "example": "Release requires three approvals instead of two."
+      }
+    ],
+    "focus": [
+      "transformation-canonical-model",
+      "transformation-projection",
+      "transformation-transformation"
+    ]
+  },
+  "interoperability": {
+    "title": "Interoperability",
+    "question": "How can independent representations work together?",
+    "intro": "The till sends an order to the coffee station. Both systems may understand the same format but interpret “ready” differently. Interoperability needs shared meaning as well as compatible data. A mapping can make that correspondence explicit, and may lose information.",
+    "terms": [
+      {
+        "id": "interoperability-interoperability",
+        "name": "Interoperability",
+        "meaning": "Independent systems exchange and use information or capabilities meaningfully.",
+        "example": "The till correctly understands a drink preparation result."
+      },
+      {
+        "id": "interoperability-syntactic-compatibility",
+        "name": "Syntactic compatibility",
+        "meaning": "Representations can be parsed or exchanged together.",
+        "example": "Two devices read the same structured order format."
+      },
+      {
+        "id": "interoperability-semantic-alignment",
+        "name": "Semantic alignment",
+        "meaning": "Correspondence between concepts under a shared interpretation.",
+        "example": "“Ready” and “prepared” correspond only if the definitions agree."
+      },
+      {
+        "id": "interoperability-semantic-equivalence",
+        "name": "Semantic equivalence",
+        "meaning": "Two representations preserve the same relevant meaning.",
+        "example": "Two approval formulas yield identical eligibility for all allowed states."
+      },
+      {
+        "id": "interoperability-portability",
+        "name": "Portability",
+        "meaning": "Ability to move a model across platforms with acceptable loss or adaptation.",
+        "example": "Use the same batch definition in several environments."
+      },
+      {
+        "id": "interoperability-compatibility",
+        "name": "Compatibility",
+        "meaning": "Ability to use versions or systems together under agreed conditions.",
+        "example": "An old till client understands a newly optional field."
+      },
+      {
+        "id": "interoperability-adapter",
+        "name": "Adapter",
+        "meaning": "A boundary component translating between interfaces or representations.",
+        "example": "Translate a coffee machine reading into a canonical format."
+      },
+      {
+        "id": "interoperability-mapping-loss",
+        "name": "Mapping loss",
+        "meaning": "Meaning or distinctions not retained by a transformation.",
+        "example": "A target cannot represent historical evidence."
+      },
+      {
+        "id": "interoperability-stable-identifier",
+        "name": "Stable identifier",
+        "meaning": "A durable reference surviving suitable changes.",
+        "example": "Batch B-42 keeps its ID when moving between systems."
+      }
+    ],
+    "focus": [
+      "interoperability-semantic-alignment",
+      "interoperability-mapping-loss",
+      "interoperability-portability"
+    ]
+  },
+  "realization": {
+    "title": "Realization and execution",
+    "question": "How does an abstract model produce concrete effects?",
+    "intro": "A recipe does not brew coffee by itself. In the same way, an action definition needs a performer or execution mechanism to produce real effects. People, software and machines can realize the same abstract capability through different mechanisms.",
+    "terms": [
+      {
+        "id": "realization-implementation-independence",
+        "name": "Implementation independence",
+        "meaning": "Meaning is defined without selecting a concrete platform or performer.",
+        "example": "A drink preparation contract works for a barista or machine."
+      },
+      {
+        "id": "realization-realization",
+        "name": "Realization",
+        "meaning": "Concrete fulfillment of a modeled capability or specification.",
+        "example": "An automatic coffee machine prepares a drink."
+      },
+      {
+        "id": "realization-executor",
+        "name": "Executor",
+        "meaning": "Performer that carries out a supported action.",
+        "example": "A staff member or stock system carries out a transfer."
+      },
+      {
+        "id": "realization-interpreter",
+        "name": "Interpreter",
+        "meaning": "Runtime that gives supported model constructs operational meaning.",
+        "example": "A runtime evaluates a release transition."
+      },
+      {
+        "id": "realization-compiler",
+        "name": "Compiler",
+        "meaning": "Transformer producing executable artifacts for a target environment.",
+        "example": "Generate a function that checks a release policy."
+      },
+      {
+        "id": "realization-binding",
+        "name": "Binding",
+        "meaning": "Association of a model element with a concrete performer or implementation.",
+        "example": "Bind BrewEspresso to coffee machine M-12."
+      },
+      {
+        "id": "realization-adapter",
+        "name": "Adapter",
+        "meaning": "Translator between the abstract contract and concrete interface.",
+        "example": "Translate a preparation request to device commands."
+      },
+      {
+        "id": "realization-actuator",
+        "name": "Actuator",
+        "meaning": "A mechanism producing physical change.",
+        "example": "A coffee machine pump moves water."
+      },
+      {
+        "id": "realization-sensor",
+        "name": "Sensor",
+        "meaning": "A mechanism observing physical or digital conditions.",
+        "example": "A thermometer reports temperature."
+      },
+      {
+        "id": "realization-execution-semantics",
+        "name": "Execution semantics",
+        "meaning": "Defined rules for the effects of executing constructs.",
+        "example": "Release sets status only if the guard holds."
+      },
+      {
+        "id": "realization-controller",
+        "name": "Controller",
+        "meaning": "Mechanism observing and adjusting a system toward desired conditions.",
+        "example": "Maintain milk stock above a target."
+      },
+      {
+        "id": "realization-desired-state",
+        "name": "Desired state",
+        "meaning": "A specification of how the system should be configured.",
+        "example": "A tray stays Pending until all required approvals exist."
+      },
+      {
+        "id": "realization-observed-state",
+        "name": "Observed state",
+        "meaning": "A representation derived from actual observations.",
+        "example": "The register marks a pastry tray Released."
+      },
+      {
+        "id": "realization-reconciliation-loop",
+        "name": "Reconciliation loop",
+        "meaning": "Repeated observation and authorized adjustment toward desired state.",
+        "example": "Detect an incorrectly released tray and initiate a hold."
+      },
+      {
+        "id": "realization-human-execution",
+        "name": "Human execution",
+        "meaning": "A human realizes an action through a procedure.",
+        "example": "A barista performs a manual quality check."
+      },
+      {
+        "id": "realization-agentic-realization",
+        "name": "Agentic realization",
+        "meaning": "An agent selects or performs capabilities toward intent within constraints.",
+        "example": "Choose an available coffee station to prepare an order."
+      }
+    ],
+    "focus": [
+      "realization-execution-semantics",
+      "realization-executor",
+      "realization-binding"
+    ]
+  },
+  "evolution": {
+    "title": "Model evolution",
+    "question": "How do data, models and modeling languages change?",
+    "intro": "A café changes its menu, equipment and rules over time. Some changes update individual records; others change the model’s definitions, or even the language used to describe them. Versioning, compatibility and migration help us understand the effects of those changes.",
+    "terms": [
+      {
+        "id": "evolution-revision",
+        "name": "Revision",
+        "meaning": "An identifiable state of an artifact.",
+        "example": "Display policy revision 3."
+      },
+      {
+        "id": "evolution-versioning",
+        "name": "Versioning",
+        "meaning": "Tracking identifiable revisions and their relationships.",
+        "example": "A history of café definitions."
+      },
+      {
+        "id": "evolution-diff",
+        "name": "Diff",
+        "meaning": "A description of changes between revisions.",
+        "example": "Approval threshold changed from two to three."
+      },
+      {
+        "id": "evolution-semantic-diff",
+        "name": "Semantic diff",
+        "meaning": "A comparison of represented meaning, rules or structure.",
+        "example": "A previously eligible tray is no longer eligible."
+      },
+      {
+        "id": "evolution-patch",
+        "name": "Patch",
+        "meaning": "A specified set of edits.",
+        "example": "Add an approval evidence field."
+      },
+      {
+        "id": "evolution-migration",
+        "name": "Migration",
+        "meaning": "Transform existing instances to conform to new definitions.",
+        "example": "Populate a new required allergen-check field."
+      },
+      {
+        "id": "evolution-schema-evolution",
+        "name": "Schema evolution",
+        "meaning": "Change the admissible structure or values.",
+        "example": "Add a check method to batch records."
+      },
+      {
+        "id": "evolution-ontology-evolution",
+        "name": "Ontology evolution",
+        "meaning": "Change concepts and semantic relationships.",
+        "example": "Distinguish baked-on-site and supplier pastry batches."
+      },
+      {
+        "id": "evolution-metamodel-evolution",
+        "name": "Metamodel evolution",
+        "meaning": "Change the language's available constructs.",
+        "example": "Add first-class action definitions."
+      },
+      {
+        "id": "evolution-model-merging",
+        "name": "Model merging",
+        "meaning": "Combine changes to models.",
+        "example": "Merge café order and ingredient definitions."
+      },
+      {
+        "id": "evolution-conflict-resolution",
+        "name": "Conflict resolution",
+        "meaning": "Reconcile incompatible changes.",
+        "example": "Resolve two proposed approval thresholds."
+      },
+      {
+        "id": "evolution-deprecation",
+        "name": "Deprecation",
+        "meaning": "Mark a construct for gradual retirement.",
+        "example": "Retire the old status value."
+      },
+      {
+        "id": "evolution-compatibility",
+        "name": "Compatibility",
+        "meaning": "Maintain agreed interactions across revisions.",
+        "example": "Old batch records remain valid after an optional field is added."
+      },
+      {
+        "id": "evolution-synchronization",
+        "name": "Synchronization",
+        "meaning": "Maintain correspondence among related representations.",
+        "example": "Update a derived stock view."
+      },
+      {
+        "id": "evolution-self-modeling",
+        "name": "Self-modeling",
+        "meaning": "Represent aspects of the model or system itself.",
+        "example": "A model records its own schema revision."
+      },
+      {
+        "id": "evolution-reflection",
+        "name": "Reflection",
+        "meaning": "Inspect one's own definitions or capabilities.",
+        "example": "Discover supported actions dynamically."
+      },
+      {
+        "id": "evolution-self-modification",
+        "name": "Self-modification",
+        "meaning": "Change one's own governing definitions or behavior.",
+        "example": "Propose a new display-policy rule."
+      }
+    ],
+    "focus": [
+      "evolution-semantic-diff",
+      "evolution-migration",
+      "evolution-metamodel-evolution"
+    ]
+  },
+  "governance": {
+    "title": "Model governance",
+    "question": "Who can define, change or act on the model?",
+    "intro": "Someone can suggest a new pastry-display rule, but that does not mean everyone may adopt it. Governance establishes who owns knowledge and policies, who may act, and how decisions and changes are recorded and reviewed.",
+    "terms": [
+      {
+        "id": "governance-authority",
+        "name": "Authority",
+        "meaning": "Recognized right to make or approve a decision.",
+        "example": "A café manager may approve changes to display policy."
+      },
+      {
+        "id": "governance-ownership",
+        "name": "Ownership",
+        "meaning": "Assigned responsibility for an element or definition.",
+        "example": "The shift lead owns the quality-check criteria."
+      },
+      {
+        "id": "governance-permission",
+        "name": "Permission",
+        "meaning": "Authorization to perform an operation.",
+        "example": "A barista can record a temperature reading."
+      },
+      {
+        "id": "governance-delegation",
+        "name": "Delegation",
+        "meaning": "Transfer or assignment of a bounded authority.",
+        "example": "Authorize a supervisor to release routine pastry trays."
+      },
+      {
+        "id": "governance-approval",
+        "name": "Approval",
+        "meaning": "A recorded decision accepting a proposed action or change.",
+        "example": "Approve revision 3 of the display rule."
+      },
+      {
+        "id": "governance-separation-of-duties",
+        "name": "Separation of duties",
+        "meaning": "Distribute roles to reduce conflicts or unchecked authority.",
+        "example": "One staff member cannot supply both independent approvals."
+      },
+      {
+        "id": "governance-accountability",
+        "name": "Accountability",
+        "meaning": "Responsibility for decisions and outcomes.",
+        "example": "Record who authorized a pastry tray's release."
+      },
+      {
+        "id": "governance-audit-trail",
+        "name": "Audit trail",
+        "meaning": "Traceable record of actions and changes.",
+        "example": "History of checks, approvals and state transitions."
+      },
+      {
+        "id": "governance-traceability",
+        "name": "Traceability",
+        "meaning": "Links from a model element to its sources, obligations or effects.",
+        "example": "Connect a rule to its evidence and tests."
+      },
+      {
+        "id": "governance-controlled-evolution",
+        "name": "Controlled evolution",
+        "meaning": "Change definitions through bounded, reviewed mechanisms.",
+        "example": "Propose, validate and approve a schema migration."
+      },
+      {
+        "id": "governance-source-of-authority",
+        "name": "Source of authority",
+        "meaning": "The record or actor governing a particular question.",
+        "example": "The authorized register determines recorded approval status."
+      },
+      {
+        "id": "governance-policy-enforcement",
+        "name": "Policy enforcement",
+        "meaning": "Mechanism checking or preventing prohibited behavior.",
+        "example": "Reject an unauthorized release request."
+      }
+    ],
+    "focus": [
+      "governance-authority",
+      "governance-permission",
+      "governance-accountability"
+    ]
+  },
+  "living": {
+    "title": "Static, typed, living and executable models",
+    "question": "Are these different kinds of modeling?",
+    "intro": "A floor plan can be static, a stock model can stay up to date with new observations, and an action model can drive behavior. Static, typed, semantic, living and executable describe different qualities of models. They can coexist and do not form a mandatory progression.",
+    "terms": [
+      {
+        "id": "living-static-model",
+        "name": "Static model",
+        "meaning": "Represents a subject or state without an intrinsic update mechanism.",
+        "example": "A snapshot of the café floor plan."
+      },
+      {
+        "id": "living-typed-model",
+        "name": "Typed model",
+        "meaning": "Defines admissible kinds, structures and values.",
+        "example": "A pastry batch record conforms to its schema."
+      },
+      {
+        "id": "living-semantic-model",
+        "name": "Semantic model",
+        "meaning": "Defines concepts and relationships with specified meaning.",
+        "example": "An espresso machine is a kind of machine."
+      },
+      {
+        "id": "living-living-model",
+        "name": "Living model",
+        "meaning": "Maintains a changing representation using observations, revisions and history.",
+        "example": "Stock and equipment availability update over time."
+      },
+      {
+        "id": "living-executable-model",
+        "name": "Executable model",
+        "meaning": "Has operational semantics or bindings allowing supported behaviors to run.",
+        "example": "A release action changes modeled state."
+      },
+      {
+        "id": "living-reflective-model",
+        "name": "Reflective model",
+        "meaning": "Represents and permits inspection of aspects of its own definitions.",
+        "example": "Discover the model's supported actions."
+      },
+      {
+        "id": "living-self-evolving-model",
+        "name": "Self-evolving model",
+        "meaning": "Supports controlled modification of its governing definitions.",
+        "example": "Revise display policy and migrate affected records."
+      },
+      {
+        "id": "living-model-at-runtime",
+        "name": "Model at runtime",
+        "meaning": "A representation used during system operation to guide decisions or actions.",
+        "example": "A live order and capacity model."
+      }
+    ],
+    "focus": [
+      "living-living-model",
+      "living-executable-model",
+      "living-self-evolving-model"
+    ]
+  },
+  "twins": {
+    "title": "Digital twins and reconciliation",
+    "question": "How does a model stay connected to reality?",
+    "intro": "A live representation of the coffee machine or fridge can help us understand how it is doing. Observations connect the model to a particular real subject. When actual conditions differ from a desired state, a controller or person may take an authorized corrective action and observe again.",
+    "terms": [
+      {
+        "id": "twins-digital-twin",
+        "name": "Digital twin",
+        "meaning": "A digital representation connected to a particular real-world or operational subject.",
+        "example": "A live model of espresso machine M-12 and its readings."
+      },
+      {
+        "id": "twins-digital-thread",
+        "name": "Digital thread",
+        "meaning": "Traceable information linking lifecycle stages and related artifacts.",
+        "example": "Link orders, recipes, batches, checks and maintenance records."
+      },
+      {
+        "id": "twins-observation",
+        "name": "Observation",
+        "meaning": "Information captured from the represented environment.",
+        "example": "Fridge temperature reading."
+      },
+      {
+        "id": "twins-state-estimation",
+        "name": "State estimation",
+        "meaning": "Infer relevant state from incomplete or noisy observations.",
+        "example": "Estimate filter condition from water flow."
+      },
+      {
+        "id": "twins-drift",
+        "name": "Drift",
+        "meaning": "Difference between expected and observed conditions.",
+        "example": "Recorded milk stock differs from counted stock."
+      },
+      {
+        "id": "twins-feedback-loop",
+        "name": "Feedback loop",
+        "meaning": "Cycle in which outcomes influence subsequent behavior.",
+        "example": "Measure coffee extraction, adjust, measure again."
+      },
+      {
+        "id": "twins-cybernetics",
+        "name": "Cybernetics",
+        "meaning": "Study of control, communication and feedback in systems.",
+        "example": "Analyze how a temperature controller maintains stability."
+      },
+      {
+        "id": "twins-desired-state-management",
+        "name": "Desired-state management",
+        "meaning": "Specify desired conditions and use mechanisms to maintain them.",
+        "example": "Maintain target milk stock through replenishment."
+      },
+      {
+        "id": "twins-reconciliation",
+        "name": "Reconciliation",
+        "meaning": "Compare desired and observed conditions and adjust where possible.",
+        "example": "Hold an improperly released tray pending review."
+      },
+      {
+        "id": "twins-control-action",
+        "name": "Control action",
+        "meaning": "A corrective operation issued to a system.",
+        "example": "Adjust espresso brewing parameters within safe limits."
+      }
+    ],
+    "focus": [
+      "twins-digital-twin",
+      "twins-drift",
+      "twins-reconciliation"
+    ]
+  },
+  "organizations": {
+    "title": "Model-centric organizations",
+    "question": "Can a system be defined independently of its operators and applications?",
+    "intro": "A café might use separate tools for sales, staffing and stock. A model-centric approach makes their shared concepts, intentions and rules explicit so people and tools can work from a common understanding. It does not mean every decision must be automated.",
+    "terms": [
+      {
+        "id": "organizations-model-centric-system",
+        "name": "Model-centric system",
+        "meaning": "A system whose shared representations explicitly guide understanding and operation.",
+        "example": "One shared café definition supports orders, stock and reporting."
+      },
+      {
+        "id": "organizations-application-centric-system",
+        "name": "Application-centric system",
+        "meaning": "A system in which much domain behavior is embedded in individual applications.",
+        "example": "The till and inventory tool follow separate undocumented rules."
+      },
+      {
+        "id": "organizations-business-as-code",
+        "name": "Business as code",
+        "meaning": "Version-controlled, machine-readable descriptions of selected organizational rules or capabilities.",
+        "example": "Review display-policy revisions as versioned text."
+      },
+      {
+        "id": "organizations-declarative-management",
+        "name": "Declarative management",
+        "meaning": "Specify desired outcomes or conditions rather than every procedural step.",
+        "example": "Maintain a minimum milk stock level."
+      },
+      {
+        "id": "organizations-spec-driven-development",
+        "name": "Spec-driven development",
+        "meaning": "Use explicit specifications to guide and check implementation.",
+        "example": "Generate and test a release contract."
+      },
+      {
+        "id": "organizations-operational-model",
+        "name": "Operational model",
+        "meaning": "A description used to guide actual work and decisions.",
+        "example": "An order-routing and responsibility model."
+      },
+      {
+        "id": "organizations-sociotechnical-system",
+        "name": "Sociotechnical system",
+        "meaning": "A system comprising human, organizational and technical components.",
+        "example": "Café staff, machines, policies and software together."
+      },
+      {
+        "id": "organizations-institutional-rule",
+        "name": "Institutional rule",
+        "meaning": "A rule giving social or organizational meaning to actions or status.",
+        "example": "A recorded approval counts only if the approver is qualified."
+      }
+    ],
+    "focus": [
+      "organizations-model-centric-system",
+      "organizations-application-centric-system",
+      "organizations-sociotechnical-system"
+    ]
+  },
+  "ai": {
+    "title": "AI-assisted modeling",
+    "question": "How can agents contribute without replacing the model?",
+    "intro": "An agent might read staff notes, find references to a broken espresso machine, suggest a new rule or propose a schedule. These are useful contributions, but a suggestion is not necessarily a fact or an authorized decision. Evidence, validation and review still matter.",
+    "terms": [
+      {
+        "id": "ai-knowledge-extraction",
+        "name": "Knowledge extraction",
+        "meaning": "Derive candidate structured facts from source material.",
+        "example": "Extract cleaning events from staff notes."
+      },
+      {
+        "id": "ai-concept-discovery",
+        "name": "Concept discovery",
+        "meaning": "Suggest useful new concepts or relations.",
+        "example": "Propose an EquipmentCleaning concept."
+      },
+      {
+        "id": "ai-grounding",
+        "name": "Grounding",
+        "meaning": "Connect an assertion or output to relevant evidence or referents.",
+        "example": "Link a reported fault to a signed maintenance record."
+      },
+      {
+        "id": "ai-entity-resolution",
+        "name": "Entity resolution",
+        "meaning": "Reconcile different identifiers or mentions.",
+        "example": "Match “Coffee machine 12” with M-12."
+      },
+      {
+        "id": "ai-semantic-retrieval",
+        "name": "Semantic retrieval",
+        "meaning": "Retrieve knowledge by meaning or relationships.",
+        "example": "Find orders affected by a faulty espresso machine."
+      },
+      {
+        "id": "ai-candidate-change",
+        "name": "Candidate change",
+        "meaning": "A proposed edit not yet accepted as authoritative.",
+        "example": "An assistant proposes a different display rule."
+      },
+      {
+        "id": "ai-agentic-planning",
+        "name": "Agentic planning",
+        "meaning": "An agent proposes actions toward a goal using context and capabilities.",
+        "example": "Find an alternative station for a delayed order."
+      },
+      {
+        "id": "ai-tool-binding",
+        "name": "Tool binding",
+        "meaning": "Connect an action description to a callable capability.",
+        "example": "Bind a stock query to the inventory service."
+      },
+      {
+        "id": "ai-human-oversight",
+        "name": "Human oversight",
+        "meaning": "People evaluate or authorize decisions within defined authority.",
+        "example": "The café manager reviews a proposed release."
+      },
+      {
+        "id": "ai-evidence-backed-review",
+        "name": "Evidence-backed review",
+        "meaning": "Evaluate a proposal against traceable sources and checks.",
+        "example": "Inspect provenance and test results before adoption."
+      }
+    ],
+    "focus": [
+      "ai-knowledge-extraction",
+      "ai-grounding",
+      "ai-candidate-change"
+    ]
+  },
+  "methodology": {
+    "title": "Modeling methodology",
+    "question": "How can we approach a real system?",
+    "intro": "There is no need to model the entire café at once. Start with a question or a useful capability, such as preparing an order reliably. Work from goals down toward details, or from observed work up toward the model. Refine the representation as you learn.",
+    "terms": [
+      {
+        "id": "methodology-top-down-modeling",
+        "name": "Top-down modeling",
+        "meaning": "Derive needed structure and behavior from intent.",
+        "example": "Start with shorter waits and identify the required capabilities."
+      },
+      {
+        "id": "methodology-bottom-up-modeling",
+        "name": "Bottom-up modeling",
+        "meaning": "Infer structure and purpose from observations or implementations.",
+        "example": "Trace actual order handoffs and reconstruct the capabilities."
+      },
+      {
+        "id": "methodology-domain-modeling",
+        "name": "Domain modeling",
+        "meaning": "Describe concepts and relationships in their domain context.",
+        "example": "Identify orders, drinks, batches and checks."
+      },
+      {
+        "id": "methodology-bounded-context",
+        "name": "Bounded context",
+        "meaning": "A scope within which a vocabulary and model have consistent meaning.",
+        "example": "Customer order and supplier order have different meanings."
+      },
+      {
+        "id": "methodology-domain-storytelling",
+        "name": "Domain storytelling",
+        "meaning": "Explore domain behavior through narratives of actors and activities.",
+        "example": "Walk through an actual pastry release with staff."
+      },
+      {
+        "id": "methodology-event-centered-modeling",
+        "name": "Event-centered modeling",
+        "meaning": "Describe behavior around commands, occurrences and resulting views.",
+        "example": "Trace OrderAccepted → BatchPrepared → BatchReleased."
+      },
+      {
+        "id": "methodology-capability-based-modeling",
+        "name": "Capability-based modeling",
+        "meaning": "Organize a system by the abilities it needs.",
+        "example": "Decompose café service into ordering, preparation and serving."
+      },
+      {
+        "id": "methodology-goal-oriented-modeling",
+        "name": "Goal-oriented modeling",
+        "meaning": "Connect requirements and alternatives to desired outcomes.",
+        "example": "Connect quality checks to safe service."
+      },
+      {
+        "id": "methodology-model-based-systems-engineering",
+        "name": "Model-based systems engineering",
+        "meaning": "Use linked system models to support requirements, design, analysis and verification.",
+        "example": "Connect café requirements to equipment choices and tests."
+      },
+      {
+        "id": "methodology-vertical-slice",
+        "name": "Vertical slice",
+        "meaning": "An end-to-end portion of a system described across relevant perspectives.",
+        "example": "Model pastry display release from rule to observed outcome."
+      },
+      {
+        "id": "methodology-progressive-refinement",
+        "name": "Progressive refinement",
+        "meaning": "Increase detail where the question or uncertainty warrants it.",
+        "example": "Add recipe-level preparation details only when necessary."
+      }
+    ],
+    "focus": [
+      "methodology-top-down-modeling",
+      "methodology-bottom-up-modeling",
+      "methodology-vertical-slice"
+    ]
+  },
+  "conceptual-map": {
+    "title": "Unified conceptual map",
+    "question": "The relationship between definitions, models, operations and reality.",
+    "intro": "All these concepts fit together. Definitions describe what a model can express; a model represents selected aspects of reality; operations let us understand and work with that representation. Observation and realization connect it back to the world."
+  },
+  "technology-atlas": {
+    "title": "Technology and standards atlas",
+    "question": "Established foundations and emerging model-centric approaches.",
+    "intro": "Many tools implement some of the concepts we have explored. This catalog groups standards, languages and projects by the parts of modeling they address. It is a reference for further exploration, not a ranking or a claim that every tool solves the same problem."
+  }
+}

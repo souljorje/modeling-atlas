@@ -1,0 +1,511 @@
+{
+  "Graph foundations": [
+    {
+      "id": "tech-gql",
+      "name": "GQL",
+      "meaning": "Graph query language standard for property graphs.",
+      "example": "Queries and updates graph data; not a general ontology or behavior language.",
+      "url": "https://www.gqlstandards.org/"
+    },
+    {
+      "id": "tech-rdf",
+      "name": "RDF",
+      "meaning": "Graph data model with globally identified resources and triples.",
+      "example": "Does not itself define application-specific constraints or actions.",
+      "url": "https://www.w3.org/TR/rdf11-concepts/"
+    },
+    {
+      "id": "tech-property-graphs",
+      "name": "Property graphs",
+      "meaning": "Graph representation with nodes, edges and their properties.",
+      "example": "A family of models, not one portable ontology schema; GQL is a standardized query language."
+    }
+  ],
+  "Semantic modeling": [
+    {
+      "id": "tech-rdfs",
+      "name": "RDFS",
+      "meaning": "Vocabulary definitions, domains, ranges and subsumption.",
+      "example": "Limited inference compared with more expressive ontology languages.",
+      "url": "https://www.w3.org/TR/rdf-schema/"
+    },
+    {
+      "id": "tech-owl",
+      "name": "OWL",
+      "meaning": "Formal ontologies and logical entailment.",
+      "example": "Open-world semantics; not ordinary closed-world data validation or action execution.",
+      "url": "https://www.w3.org/TR/owl-overview/"
+    },
+    {
+      "id": "tech-json-ld",
+      "name": "JSON-LD",
+      "meaning": "JSON representation of linked data.",
+      "example": "Serialization and context mapping, not a behavior engine.",
+      "url": "https://www.w3.org/TR/json-ld11/"
+    }
+  ],
+  "Metamodeling": [
+    {
+      "id": "tech-linkml",
+      "name": "LinkML",
+      "meaning": "Platform-independent schemas, semantic mappings and generators.",
+      "example": "Generators support different subsets of the source model; not a universal execution runtime.",
+      "url": "https://linkml.io/"
+    },
+    {
+      "id": "tech-mof",
+      "name": "MOF",
+      "meaning": "Standard foundation for metamodels and modeling languages.",
+      "example": "Requires tooling and domain-specific semantics.",
+      "url": "https://www.omg.org/spec/MOF/"
+    },
+    {
+      "id": "tech-ecore",
+      "name": "Ecore",
+      "meaning": "Metamodeling and model manipulation in an implementation ecosystem.",
+      "example": "Tooling is historically ecosystem-specific; portability requires transformations.",
+      "url": "https://eclipse.dev/modeling/emf/"
+    },
+    {
+      "id": "tech-kerml",
+      "name": "KerML",
+      "meaning": "Foundational semantic modeling language underlying SysML v2.",
+      "example": "Broad kernel language; implementations and analysis capabilities vary.",
+      "url": "https://www.omg.org/spec/KerML/"
+    }
+  ],
+  "Typed semantic data": [
+    {
+      "id": "tech-typedb-typeql",
+      "name": "TypeDB / TypeQL",
+      "meaning": "Typed entities, relations, attributes and expressive graph queries.",
+      "example": "Database-oriented; schema and query semantics are specific to the platform.",
+      "url": "https://typedb.com/docs/"
+    },
+    {
+      "id": "tech-neo4j-ontology-graph-specification",
+      "name": "Neo4j Ontology Graph Specification",
+      "meaning": "YAML/JSON graph ontology definitions, structural validation, migration and references.",
+      "example": "Neo4j-oriented; mappings to richer logical ontologies can lose semantics. Introduced November 2026.",
+      "url": "https://neo4j.com/docs/ontology-graph-spec/"
+    }
+  ],
+  "Constraints and provenance": [
+    {
+      "id": "tech-shacl",
+      "name": "SHACL",
+      "meaning": "Constraint and shape validation of graph data.",
+      "example": "Validation is distinct from full logical inference and business execution.",
+      "url": "https://www.w3.org/TR/shacl/"
+    },
+    {
+      "id": "tech-prov-o",
+      "name": "PROV-O",
+      "meaning": "Vocabulary for entities, activities, agents and provenance.",
+      "example": "Records origins; does not automatically establish truth.",
+      "url": "https://www.w3.org/TR/prov-o/"
+    }
+  ],
+  "Living knowledge and extraction": [
+    {
+      "id": "tech-graphiti",
+      "name": "Graphiti",
+      "meaning": "Incremental temporal knowledge graphs, entity and edge extraction.",
+      "example": "Extracted claims require evidence and review; not a general execution model.",
+      "url": "https://github.com/getzep/graphiti"
+    },
+    {
+      "id": "tech-graphify",
+      "name": "Graphify",
+      "meaning": "Extract relationships from source material for knowledge navigation.",
+      "example": "Extracted or inferred relations need validation; coverage depends on inputs.",
+      "url": "https://github.com/graphify-labs/graphify"
+    },
+    {
+      "id": "tech-github-projections",
+      "name": "GitHub Projections",
+      "meaning": "Custom extraction, comparison and rendering of structured system views.",
+      "example": "Research project; meaning and completeness depend on extractors and comparators.",
+      "url": "https://githubnext.com/projects/projections/"
+    }
+  ],
+  "Software and domain modeling": [
+    {
+      "id": "tech-kdm",
+      "name": "KDM",
+      "meaning": "Language-independent metamodel for recovering knowledge about existing software.",
+      "example": "Detailed standard; extraction fidelity depends on tooling.",
+      "url": "https://www.omg.org/spec/KDM/"
+    },
+    {
+      "id": "tech-famix",
+      "name": "FAMIX",
+      "meaning": "Language-independent software structure and analysis metamodels.",
+      "example": "Focused on code analysis rather than universal business semantics.",
+      "url": "https://modularmoose.org/"
+    },
+    {
+      "id": "tech-code-property-graph",
+      "name": "Code Property Graph",
+      "meaning": "Integrated syntax, control-flow and data-flow representation.",
+      "example": "Code-level analysis; does not inherently recover domain intent.",
+      "url": "https://cpg.joern.io/"
+    },
+    {
+      "id": "tech-context-mapper",
+      "name": "Context Mapper",
+      "meaning": "Textual strategic and tactical domain modeling.",
+      "example": "Domain-specific constructs; not an operational runtime for arbitrary actions.",
+      "url": "https://contextmapper.org/"
+    }
+  ],
+  "Systems and enterprise modeling": [
+    {
+      "id": "tech-sysml-v2",
+      "name": "SysML v2",
+      "meaning": "Integrated requirements, structure, behavior, analysis and verification views.",
+      "example": "Broad formalism; execution and verification depend on tools. Adopted June 2025.",
+      "url": "https://www.omg.org/sysml/"
+    },
+    {
+      "id": "tech-opm",
+      "name": "OPM",
+      "meaning": "Integrates objects, processes and states in system descriptions.",
+      "example": "Different modeling paradigm; interoperability needs mappings.",
+      "url": "https://www.opm.org.il/"
+    },
+    {
+      "id": "tech-arcadia-capella",
+      "name": "Arcadia / Capella",
+      "meaning": "Architecture method and modeling workbench for complex systems.",
+      "example": "Prescribes viewpoints and architecture method; not universal runtime execution.",
+      "url": "https://mbse-capella.org/"
+    },
+    {
+      "id": "tech-uaf",
+      "name": "UAF",
+      "meaning": "Enterprise and systems-of-systems architectural viewpoints.",
+      "example": "Broad framework, not a single execution engine.",
+      "url": "https://www.omg.org/uaf/"
+    },
+    {
+      "id": "tech-archimate",
+      "name": "ArchiMate",
+      "meaning": "Enterprise architecture language relating business, application and technology.",
+      "example": "Primarily architecture communication and analysis.",
+      "url": "https://www.opengroup.org/archimate-forum"
+    },
+    {
+      "id": "tech-kaos-formal-tropos",
+      "name": "KAOS / Formal Tropos",
+      "meaning": "Goal-oriented requirements and intentional modeling approaches.",
+      "example": "Distinct research methods; no single runtime or official documentation link supplied here."
+    }
+  ],
+  "Behavior and decision modeling": [
+    {
+      "id": "tech-bpmn",
+      "name": "BPMN",
+      "meaning": "Process structure, activities, events and coordination.",
+      "example": "Executable subset and integrations depend on engine.",
+      "url": "https://www.omg.org/spec/BPMN/"
+    },
+    {
+      "id": "tech-dmn",
+      "name": "DMN",
+      "meaning": "Decision models and decision tables.",
+      "example": "Decision evaluation, not full workflow or system behavior.",
+      "url": "https://www.omg.org/spec/DMN/"
+    },
+    {
+      "id": "tech-scxml",
+      "name": "SCXML",
+      "meaning": "State machines and executable transition semantics.",
+      "example": "Statechart-focused; effects require runtime bindings.",
+      "url": "https://www.w3.org/TR/scxml/"
+    },
+    {
+      "id": "tech-teml",
+      "name": "TEML",
+      "meaning": "Textual event models, behavior examples and model visualization/diffs.",
+      "example": "Alpha draft; official documentation explicitly says code and test generation are not yet supported.",
+      "url": "https://teml.org/"
+    },
+    {
+      "id": "tech-pddl",
+      "name": "PDDL",
+      "meaning": "Planning domains, predicates, preconditions, effects and goals.",
+      "example": "Plans modeled actions; actual environment execution is separate. Link is a community reference.",
+      "url": "https://planning.wiki/"
+    },
+    {
+      "id": "tech-modelica",
+      "name": "Modelica",
+      "meaning": "Equation-based multi-domain physical system simulation.",
+      "example": "Mathematical simulation, not an enterprise ontology.",
+      "url": "https://modelica.org/"
+    },
+    {
+      "id": "tech-aadl",
+      "name": "AADL",
+      "meaning": "Architecture and analysis of embedded real-time systems.",
+      "example": "Specialized for architecture and analysis of such systems.",
+      "url": "https://www.aadl.info/"
+    },
+    {
+      "id": "tech-web-of-things",
+      "name": "Web of Things",
+      "meaning": "Descriptions of device properties, actions and events for interoperability.",
+      "example": "Interface and integration vocabulary; actual behavior lives in devices.",
+      "url": "https://www.w3.org/WoT/"
+    }
+  ],
+  "Formal verification": [
+    {
+      "id": "tech-lean",
+      "name": "Lean",
+      "meaning": "Interactive theorem proving and formal mathematics.",
+      "example": "Proofs require formal definitions and proof development.",
+      "url": "https://lean-lang.org/"
+    },
+    {
+      "id": "tech-rocq",
+      "name": "Rocq",
+      "meaning": "Interactive theorem prover and proof assistant.",
+      "example": "Proofs concern the formalized model and assumptions.",
+      "url": "https://rocq-prover.org/"
+    },
+    {
+      "id": "tech-isabelle",
+      "name": "Isabelle",
+      "meaning": "Generic proof assistant and formal reasoning environment.",
+      "example": "Requires formalization and supported proof methods.",
+      "url": "https://isabelle.in.tum.de/"
+    },
+    {
+      "id": "tech-tla",
+      "name": "TLA+",
+      "meaning": "Specification of state transitions and temporal properties.",
+      "example": "Model checking and proofs concern modeled behavior, not automatic production code correctness.",
+      "url": "https://lamport.azurewebsites.net/tla/tla.html"
+    },
+    {
+      "id": "tech-quint",
+      "name": "Quint",
+      "meaning": "Executable specifications and state-machine analysis.",
+      "example": "Bounded checking does not establish every unbounded property.",
+      "url": "https://quint-lang.org/"
+    },
+    {
+      "id": "tech-p",
+      "name": "P",
+      "meaning": "Modeling and systematic testing of communicating state machines.",
+      "example": "Focus on distributed and event-driven behavior.",
+      "url": "https://github.com/p-org/P"
+    },
+    {
+      "id": "tech-alloy",
+      "name": "Alloy",
+      "meaning": "Relational specification and bounded instance/counterexample analysis.",
+      "example": "Bounded exploration is not an unrestricted proof.",
+      "url": "https://alloytools.org/"
+    },
+    {
+      "id": "tech-dafny",
+      "name": "Dafny",
+      "meaning": "Verification-aware programming language with contracts.",
+      "example": "Requires code and specifications in its supported verification framework.",
+      "url": "https://dafny.org/"
+    },
+    {
+      "id": "tech-z3",
+      "name": "Z3",
+      "meaning": "SMT solver for logical constraints.",
+      "example": "A solver component; the problem must be encoded correctly.",
+      "url": "https://github.com/Z3Prover/z3"
+    },
+    {
+      "id": "tech-cvc5",
+      "name": "cvc5",
+      "meaning": "SMT solving across supported theories.",
+      "example": "Not a complete domain-modeling environment.",
+      "url": "https://cvc5.github.io/"
+    },
+    {
+      "id": "tech-uppaal",
+      "name": "UPPAAL",
+      "meaning": "Modeling and verification of timed automata.",
+      "example": "Specialized model and analysis assumptions.",
+      "url": "https://uppaal.org/"
+    },
+    {
+      "id": "tech-nasa-fret",
+      "name": "NASA FRET",
+      "meaning": "Structured natural language requirements with formal interpretation.",
+      "example": "Requirements formalization does not automatically verify implementation.",
+      "url": "https://software.nasa.gov/software/ARC-18066-1"
+    }
+  ],
+  "Model transformation and realization": [
+    {
+      "id": "tech-qvt",
+      "name": "QVT",
+      "meaning": "Standard for model-to-model transformations.",
+      "example": "Requires mappings and compatible metamodels.",
+      "url": "https://www.omg.org/spec/QVT/"
+    },
+    {
+      "id": "tech-linkml-generators",
+      "name": "LinkML generators",
+      "meaning": "Generate schemas, types, ontology representations and other outputs.",
+      "example": "Not every target preserves every source feature.",
+      "url": "https://linkml.io/linkml/generators/"
+    },
+    {
+      "id": "tech-camunda",
+      "name": "Camunda",
+      "meaning": "Process orchestration and decision execution.",
+      "example": "Operational capabilities require integrations and deployment.",
+      "url": "https://camunda.com/"
+    },
+    {
+      "id": "tech-kestra",
+      "name": "Kestra",
+      "meaning": "Declarative workflows and task orchestration.",
+      "example": "Workflow runtime, not general semantic modeling.",
+      "url": "https://kestra.io/"
+    },
+    {
+      "id": "tech-sinelabore",
+      "name": "Sinelabore",
+      "meaning": "State-machine-oriented code generation.",
+      "example": "Targets supported behavior notation and languages.",
+      "url": "https://www.sinelabore.de/"
+    },
+    {
+      "id": "tech-besser",
+      "name": "BESSER",
+      "meaning": "Model-based software engineering and low-code generation.",
+      "example": "Generated functionality depends on supported models and generators.",
+      "url": "https://besser-pearl.github.io/"
+    }
+  ],
+  "Operational ontologies and AI": [
+    {
+      "id": "tech-palantir-foundry-aip",
+      "name": "Palantir Foundry / AIP",
+      "meaning": "Operational ontology connecting domain objects, relationships and actions to data and applications.",
+      "example": "Platform-specific runtime and integration model.",
+      "url": "https://www.palantir.com/docs/foundry/ontology/overview/"
+    },
+    {
+      "id": "tech-microsoft-fabric-iq",
+      "name": "Microsoft Fabric IQ",
+      "meaning": "Business context and semantic relationships for data and AI experiences.",
+      "example": "Platform-dependent; not an open universal executable ontology.",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/"
+    },
+    {
+      "id": "tech-nvidia-auto-ontology",
+      "name": "NVIDIA Auto Ontology",
+      "meaning": "Emerging ontology discovery topic from the exploration brief.",
+      "example": "Specific product scope and primary documentation not independently established in this edition."
+    }
+  ],
+  "Declarative operations and digital twins": [
+    {
+      "id": "tech-gitops",
+      "name": "GitOps",
+      "meaning": "Versioned declarative desired state and automatic reconciliation principles.",
+      "example": "Scope is declared operational resources and supported controllers.",
+      "url": "https://opengitops.dev/"
+    },
+    {
+      "id": "tech-argo-cd",
+      "name": "Argo CD",
+      "meaning": "Reconciles declared application deployment state.",
+      "example": "Specialized operational domain.",
+      "url": "https://argo-cd.readthedocs.io/"
+    },
+    {
+      "id": "tech-flux",
+      "name": "Flux",
+      "meaning": "Continuous delivery and reconciliation using declarative resources.",
+      "example": "Specialized operational domain.",
+      "url": "https://fluxcd.io/"
+    },
+    {
+      "id": "tech-crossplane",
+      "name": "Crossplane",
+      "meaning": "Declarative infrastructure and composed resources.",
+      "example": "External effects depend on providers and permissions.",
+      "url": "https://www.crossplane.io/"
+    },
+    {
+      "id": "tech-eclipse-ditto",
+      "name": "Eclipse Ditto",
+      "meaning": "Digital twin framework for connected devices and their state.",
+      "example": "Does not automatically provide a complete physical simulation.",
+      "url": "https://eclipse.dev/ditto/"
+    }
+  ],
+  "Agentic organizations and specification-driven engineering": [
+    {
+      "id": "tech-paperclip",
+      "name": "Paperclip",
+      "meaning": "Organization and coordination of agent work, goals and governance.",
+      "example": "Operational agent coordination, not a general-purpose formal system language.",
+      "url": "https://github.com/paperclipai/paperclip"
+    },
+    {
+      "id": "tech-kortix-companyos",
+      "name": "Kortix CompanyOS",
+      "meaning": "Repository-defined agents, rules, permissions, triggers and connectors.",
+      "example": "Executes supported agent configurations; not a complete formal company model.",
+      "url": "https://github.com/kortix-ai/CompanyOS"
+    },
+    {
+      "id": "tech-spec-kit",
+      "name": "Spec Kit",
+      "meaning": "Specification-guided software development workflow.",
+      "example": "Specifications and generated implementation still require review and verification.",
+      "url": "https://github.com/github/spec-kit"
+    },
+    {
+      "id": "tech-kiro",
+      "name": "Kiro",
+      "meaning": "Specification-oriented development and agent tooling.",
+      "example": "Development workflow rather than formal modeling semantics.",
+      "url": "https://kiro.dev/"
+    },
+    {
+      "id": "tech-tessl",
+      "name": "Tessl",
+      "meaning": "Specification and context-oriented agentic software engineering.",
+      "example": "Scope and execution depend on its tooling; not a general modeling language.",
+      "url": "https://tessl.io/"
+    }
+  ],
+  "Modern systems-modeling tooling": [
+    {
+      "id": "tech-syside-sysand",
+      "name": "Syside / Sysand",
+      "meaning": "Modern modeling, automation and package management in the SysML v2 ecosystem.",
+      "example": "Tool-specific features and analysis support vary; official ecosystem directory.",
+      "url": "https://www.omg.org/sysml/sysmlv2/sysml-tool/"
+    },
+    {
+      "id": "tech-eclipse-syson",
+      "name": "Eclipse SysON",
+      "meaning": "Web-based systems modeling tooling.",
+      "example": "Supports a particular modeling ecosystem.",
+      "url": "https://eclipse.dev/syson/"
+    },
+    {
+      "id": "tech-verified-mbse-imandra-gamma-opensysml-spec42",
+      "name": "Verified MBSE / Imandra / Gamma / OpenSysML / Spec42",
+      "meaning": "Additional names from the exploration brief, spanning verification, execution or systems-modeling tooling.",
+      "example": "Identity, feature scope and primary documentation of this group not fully verified; retained as follow-up research rather than asserting specific capabilities."
+    }
+  ]
+}
