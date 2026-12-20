@@ -1,6 +1,7 @@
 ---
 import { metadata } from '../metadata.mjs';
 const {page} = Astro.props;
+const video = page === 'atlas' ? new URL('/social/atlas.mp4', Astro.site).href : null;
 const {title, description, url, image, alt, linkedData} = metadata(page, Astro.site);
 ---
 <meta charset="utf-8"/>
@@ -25,6 +26,13 @@ const {title, description, url, image, alt, linkedData} = metadata(page, Astro.s
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content={alt}/>
+{video && <>
+    <meta property="og:video" content={video}/>
+    {video.startsWith('https:') && <meta property="og:video:secure_url" content={video}/>}
+    <meta property="og:video:type" content="video/mp4"/>
+    <meta property="og:video:width" content="1280"/>
+    <meta property="og:video:height" content="720"/>
+</>}
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content={title}/>
 <meta name="twitter:description" content={description}/>
