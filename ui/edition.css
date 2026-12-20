@@ -66,6 +66,26 @@
     margin-left: 6px;
     max-width: 100%;
 }
+/* Center the same Iconoir chevron over each native select. */
+.preferences > label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.preferences select {
+    appearance: none;
+    padding-right: 40px;
+}
+.preferences > label > .ui-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%) rotate(90deg);
+    pointer-events: none;
+}
 #itinerary {
     width: 100%;
     padding-top: 16px;
