@@ -7,11 +7,16 @@ export function illustration(key) {
     if (!Object.hasOwn(objects, key)) throw Error('Missing illustration ' + key);
     return `<svg data-object="${key}" viewBox="0 0 120 114" aria-hidden="true" stroke="currentColor" fill="var(--face)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65">${objects[key]}</svg>`;
 }
+// Editions draw each illustration once and reuse it. See src/sprite.mjs.
+function reference(key) {
+    if (!Object.hasOwn(objects, key)) throw Error('Missing illustration ' + key);
+    return `<svg viewBox="0 0 120 114" aria-hidden="true"><use href="#art-${key}"/></svg>`;
+}
 export function plate(id) {
     if (plates[id]?.length !== 3) throw Error('Expected three illustrations for ' + id);
     const parts = plates[id].map(
         ([key, label]) =>
-            `<div>${illustration(key)}<span>${label.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</span></div>`,
+            `<div>${reference(key)}<span>${label.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</span></div>`,
     );
     return (
         '<figure class="plate" data-plate="' +

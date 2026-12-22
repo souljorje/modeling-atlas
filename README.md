@@ -4,7 +4,7 @@ Explore the building blocks of modeling through one neighborhood café. The refe
 
 ## Read it
 
-With Bun 1.5.0, run `bun install --frozen-lockfile` and then `bun run preview`, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `bun run build` and open `dist/index.html`. Keep the generated files and illustrations directory together. Any static host can serve the contents of `dist`.
+With Bun 1.5.0, run `bun install --frozen-lockfile` and then `bun run preview`, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `bun run build` and open `dist/index.html`. Keep the generated files, assets and illustrations directories together. Any static host can serve the contents of `dist`.
 
 Use `bun run dev` for editing with Astro live reload. `bun start` serves an existing build using Bun.serve. Set `HOST` and `PORT` to override the local preview address.
 
@@ -18,7 +18,7 @@ Run `bun run deploy` from the repository root with Bun 1.5.0 installed. This ins
 
 ## Motion sources
 
-Run `bun run motion:preview` and open [the local player](http://127.0.0.1:8080/preview.html). Edit [the OG loop](motion/og/index.html) or [the project film](motion/motion.js). See [rendering instructions and soundtrack](motion/README.md) for dependencies. Use `bun run motion:og`, `bun run motion:film` or `bun run motion:all`. Rendering is independent of deployment. Only approved exports in public/social ship with the site.
+`motion/` is one [HyperFrames](https://hyperframes.heygen.com) project. Run `bun run motion:preview` to open it in HyperFrames Studio. Edit [the OG loop](motion/index.html) or [the project film](motion/assets/film.js), then render with `bun run motion:og` or `bun run motion:film`. See [the motion notes](motion/README.md) for exports and music. Rendering is independent of deployment. Only approved exports in public/social ship with the site.
 
 Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
 
@@ -62,13 +62,13 @@ Run `bun run build` to generate the site. CI installs from the frozen lockfile, 
 
 Set `SITE_URL` to the deployment origin before building for another host. Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use this origin. The default for local builds is the existing ChatGPT Site. GitHub Actions derives the origin from `SURGE_DOMAIN` in the workflow. Social previews require public access to the pages and their PNGs.
 
-Edit page descriptions and social card text in `src/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time.
+Edit page descriptions and social card text in `src/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time. It also renders favicon.ico, the PNG icons and site.webmanifest from `public/favicon.svg`.
 
 - The shared shift is a deterministic teaching simulation. History can branch after stepping back. Reset clears only this shift. The stock-transfer, approval and other focused experiments use independent scenarios.
 
 ## Visual assets
 
-The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Google Fonts supplies Instrument Sans and IBM Plex Mono. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](ui/ICONOIR-LICENSE).
+The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Repeated icons and illustrations are defined once per page and reused through `src/sprite.mjs`. Each page loads one stylesheet and one deferred script from `assets/`, named by content hash in `src/assets.mjs`. Google Fonts supplies Instrument Sans and IBM Plex Mono. Their font-face rules live in `ui/fonts.css`. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](ui/ICONOIR-LICENSE).
 
 Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared viewBox, outline and grayscale tokens in plates.mjs. Keep the ground transparent. Use silhouettes and shading. Keep words and values in captions so they can change with the café. Inspect new drawings in both themes at the 390px mobile width. The [gallery](src/pages/illustrations.astro) and its standalone SVG downloads use the same [drawing library](ui/illustrations) as both editions.
 

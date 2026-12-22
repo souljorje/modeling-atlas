@@ -1,12 +1,17 @@
-<!doctype html><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modeling Atlas / Open Graph loop</title>
 <style>
-@font-face{font-family:Instrument;src:url(sans.woff2);font-weight:100 900}
+@font-face{font-family:Instrument;src:url('assets/sans.woff2');font-weight:100 900}
 body{margin:0;background:#fafaf8;color:#101010;font-family:Instrument,sans-serif}
 main{overflow:hidden;width:1200px;height:630px}
-svg{display:block;fill:currentColor;letter-spacing:-.064em;font-weight:500}
+canvas{display:block}
 </style>
-<script src="gsap.min.js"></script>
-<main id="words" data-composition-id="words" data-width="1200" data-height="630" data-start="0" data-duration="5" data-fps="60">
+</head>
+<body>
+<main id="words" data-composition-id="words" data-width="1200" data-height="630" data-start="0" data-duration="5" data-fps="60" data-no-timeline>
 <canvas width="1200" height="630"></canvas></main>
 <script>
 const $=s=>document.querySelector(s),words=['products','software','systems','anything'],span=63,total=300;
@@ -54,7 +59,7 @@ function morph(a,b,k,col){
  c.save();c.globalAlpha=Math.min(1,Math.min(k,1-k)*5);c.fillStyle=col;
  for(let j=0;j<count;j++){
   const u=A[Math.floor(j*A.length/count)],v=B[Math.floor(j*B.length/count)];
-  c.fillRect(lerp(u[0],v[0],k),lerp(u[1],v[1],k),6.2,6.2)
+  c.fillRect(Math.round(lerp(u[0],v[0],k)/2)*2,Math.round(lerp(u[1],v[1],k)/2)*2,6,6)
  }
  c.globalAlpha=1-c.globalAlpha;print(k<.5?a:b,col);c.restore()
 }
@@ -68,10 +73,10 @@ function drawPair(i,j,t){
 // All motion is periodic in the normalized loop time, including when scrubbing.
 function ambient(u){
  const a=Math.PI*2*u;
- c.save();c.fillStyle=black;
+ c.save();c.fillStyle='#808080';
  for(let y=15;y<650;y+=48)for(let x=24;x<1220;x+=48){
   const v=(1+Math.cos(a-2*Math.PI*(x+y*.6)/1250))/2;
-  c.globalAlpha=.13+.23*v;c.beginPath();c.arc(x,y,1.45+1.45*v*v,0,2*Math.PI);c.fill()
+  c.beginPath();c.arc(x,y,Math.round(5.4*v)/2,0,2*Math.PI);c.fill()
  }
  c.restore()
 }
@@ -81,7 +86,7 @@ function invert(y,h){
 
 function draw(){
  const f=Math.floor(frame)%total,end=words.length-1,i=Math.min(end,Math.floor(f/span));
- c.clearRect(0,0,1200,630);box(0,0,1200,630,white);ambient(f/total);
+ c.clearRect(0,0,1200,630);box(0,0,1200,630,white);ambient((f-f%4)/total);
  if(i<0){brand(black);print(layout('Model',true),black)}
  else if(i<end)drawPair(i,i+1,clamp((f-(i+1)*span+24)/24));
  else{
@@ -93,8 +98,8 @@ function draw(){
  }
 
 }
-const clock={frame:0};
-function paint(){frame=Math.round(clock.frame);draw()}
-paint();document.fonts.ready.then(()=>{clouds.clear();paint()});
-window.__timelines={words:gsap.timeline({paused:true}).to(clock,{frame:300,duration:5,ease:'none',onUpdate:paint})};
+window.addEventListener('hf-seek',e=>{frame=Math.round(e.detail.time*60);draw()});
+draw();document.fonts.ready.then(()=>{clouds.clear();draw()});
 </script>
+</body>
+</html>

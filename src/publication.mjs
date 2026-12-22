@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import { scene } from '../ui/scene.mjs';
 import { marked } from 'marked';
 import { plate } from '../ui/plates.mjs';
+import { icon, sprite } from './sprite.mjs';
 import { pathsFor } from '../model/routes.mjs';
 const read = (p) => readFileSync(p, 'utf8');
 const data = (p) => JSON.parse(read(p + '.json'));
 const topics = data('content/topics'),
     path = data('content/path'),
     tech = data('content/technologies'),
-    comparisons = data('content/comparisons'),
-    icons = data('ui/icons');
+    comparisons = data('content/comparisons');
 const pages = import.meta.glob('../content/topics/*.md', {
     eager: true,
     query: '?raw',
@@ -36,8 +36,6 @@ const records = [...terms, ...Object.values(tech).flat()];
 const lookup = new Map(records.map((r) => [r.id, r]));
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const num = (k) => String(order.indexOf(k) + 1).padStart(2, '0');
-const icon = (k) =>
-    `<span class="ui-icon icon" aria-hidden="true">${icons[k] ?? assert.fail(k)}</span>`;
 const link = (k) => `<a href="#${k}">${esc(lookup.get(k).name)}</a>`;
 const labs = {
     structure: 'What goes into an order?',
@@ -68,14 +66,14 @@ function table(rows, external = false) {
     const cols = external
         ? ['Technology', 'Primary modeling scope', 'Scope and limits']
         : ['Term', 'Meaning', 'Café example'];
-    return `<table class="terms${external ? ' tech-table' : ''}" role="table"><thead role="rowgroup"><tr role="row">${cols.map((c) => `<th scope="col" role="columnheader">${c}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows
+    return `<table class="terms${external ? ' tech-table' : ''}"><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows
         .map((r) => {
             const title = external
                 ? r.url
                     ? `<a class="tech-link" target="_blank" rel="noopener noreferrer" href="${esc(r.url)}">${esc(r.name)}${icon('arrow-up-right')}</a>`
                     : esc(r.name)
-                : `<button type="button" class="inspect" aria-haspopup="dialog" data-inspect="${r.id}">${esc(r.name)}${icon('plus')}</button>`;
-            return `<tr data-entry id="${r.id}" role="row">${[title, esc(r.meaning), esc(r.example)].map((v, i) => `<td role="cell" data-label="${cols[i]}">${v}</td>`).join('')}</tr>`;
+                : `<button class="inspect">${esc(r.name)}${icon('plus')}</button>`;
+            return `<tr data-entry id="${r.id}">${[title, esc(r.meaning), esc(r.example)].map((v) => `<td>${v}</td>`).join('')}</tr>`;
         })
         .join('')}</tbody></table>`;
 }
@@ -146,6 +144,24 @@ export const dataset = {
     depth,
     technologies: tech,
 };
+export const stylesheet = (guide) =>
+    ['fonts', 'base', 'guide', 'shared', 'edition', 'swiss']
+        .filter((k) => guide || k !== 'guide')
+        .map((k) => read('ui/' + k + '.css'))
+        .join('\n');
+export function script(guide) {
+    const model =
+        'const Cafe=(()=>{' +
+        read('model/cafe.mjs').replaceAll('export ', '') +
+        ';return {fresh,recipes,inspect,change,transferAllowed,forecast}})()';
+    return [
+        model,
+        'const Atlas=' + JSON.stringify({ relations, paths, depth, diagrams: variants(guide) }),
+        ...['tables', 'examples', ...(guide ? ['guide'] : []), 'reader', 'lab', 'concepts', 'edition'].map(
+            (k) => read('ui/' + k + '.js'),
+        ),
+    ].join(';\n');
+}
 export function render(guide) {
     chapterArt.clear();
     const page = read(guide ? 'ui/guide.html' : 'ui/atlas.html');
@@ -196,30 +212,16 @@ export function render(guide) {
         .replace(/\d+ concepts/g, terms.length + ' concepts')
         .replace(/\d+ topics/g, order.length + ' topics');
     assert.equal((html.match(/class="section(?: lesson-topic)?" /g) || []).length, order.length);
-    const styles = ['base', 'guide', 'shared', 'edition', 'swiss']
-        .filter((k) => guide || k !== 'guide')
-        .map((k) => read('ui/' + k + '.css'))
-        .join('\n');
-    const model =
-        'const Cafe=(()=>{' +
-        read('model/cafe.mjs').replaceAll('export ', '') +
-        ';return {fresh,recipes,inspect,change,transferAllowed,forecast}})()';
-    const scripts = [
-        model,
-        'const Atlas=' + JSON.stringify({ relations, paths, depth, diagrams:variants(guide) }).replaceAll('<', '\\u003c'),
-        ...['examples', ...(guide ? ['guide'] : []), 'reader', 'lab', 'concepts', 'edition'].map(
-            (k) => read('ui/' + k + '.js'),
-        ),
-    ];
+    html = sprite(html) + html;
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     const seen = new Set();
     for (const id of ids) {
         assert(!seen.has(id), 'Duplicate anchor ' + id);
         seen.add(id);
     }
-    for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
+    for (const [, id] of html.matchAll(/\shref="#([^"]+)"/g))
         assert(seen.has(id), 'Missing anchor ' + id);
     for (const r of records) assert(seen.has(r.id), 'Missing record ' + r.id);
     assert(!html.includes('<slot'));
-    return { body: html, styles, scripts };
+    return html;
 }

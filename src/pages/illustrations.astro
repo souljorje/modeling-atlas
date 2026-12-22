@@ -1,14 +1,14 @@
 ---
 import Head from '../layouts/Head.astro';
 import { collections, illustration, nameOf } from '../../ui/plates.mjs'
-import base from '../../ui/base.css?raw'
+import { assets } from '../assets.mjs'
 import icons from '../../ui/icons.json'
 ---
 <!doctype html>
 <html lang="en" data-theme="system">
 <head>
     <Head page="illustrations"/>
-    <style is:inline set:html={base}></style>
+    <link rel="stylesheet" href={'./assets/' + assets.illustrations.css.file}/>
 <style is:inline>
 main{--front:var(--scene-224);--side:var(--scene-160);--face:var(--scene-255);padding-bottom:80px}
 header,header a,header button{display:flex;align-items:center;gap:8px;text-decoration:none}

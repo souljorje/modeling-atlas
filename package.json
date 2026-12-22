@@ -12,10 +12,10 @@
     "preview": "bun run build && bun run server.mjs",
     "start": "bun run server.mjs",
     "deploy": "bun scripts/deploy.mjs",
-    "motion:preview": "python3 -m http.server 8080 --directory motion --bind 127.0.0.1",
-    "motion:film": "bash motion/render.sh film",
-    "motion:og": "bash motion/render.sh og",
-    "motion:all": "bun run motion:og && bun run motion:film"
+    "hyperframes": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.61",
+    "motion:preview": "bun run hyperframes preview motion",
+    "motion:og": "bun run hyperframes render motion -o motion/out/atlas.mp4 --crf 28 --no-browser-gpu && bun run hyperframes render motion -o motion/out/atlas.gif --format gif --fps 30 --no-browser-gpu && npx --yes gifsicle@7.0.1 -O3 --use-colormap motion/assets/palette.txt motion/out/atlas.gif -o motion/out/atlas.gif && ffmpeg -loglevel error -y -i motion/out/atlas.mp4 -c:v libx265 -crf 32 -tag:v hvc1 -movflags +faststart motion/out/atlas-hevc.mp4",
+    "motion:film": "bun run hyperframes render motion -c compositions/film-portrait.html -o motion/out/film-portrait.mp4 --no-browser-gpu && bun run hyperframes render motion -c compositions/film-wide.html -o motion/out/film-wide.mp4 --no-browser-gpu"
   },
   "dependencies": {
     "astro": "7.5.2",

@@ -1,4 +1,5 @@
 ---
+import preferences from '../../ui/preferences.js?raw';
 import { metadata } from '../metadata.mjs';
 const {page} = Astro.props;
 const videos = page === 'atlas' ? [
@@ -7,8 +8,8 @@ const videos = page === 'atlas' ? [
 ].map(path => new URL(path, Astro.site).href) : [];
 const {title, description, url, image, alt, linkedData} = metadata(page, Astro.site);
 const png = { src: image, type: 'image/png', width: 1200, height: 630, alt };
-const gif = { src: new URL('/social/atlas.gif?v=9faf0c4b', Astro.site).href, type: 'image/gif',
-    width: 800, height: 420, alt: 'Model products, software, systems and anything' };
+const gif = { src: new URL('/social/atlas.gif?v=a56f8377', Astro.site).href, type: 'image/gif',
+    width: 1200, height: 630, alt: 'Model products, software, systems and anything' };
 const cards = page === 'atlas' ? [gif, png] : [png];
 ---
 <meta charset="utf-8"/>
@@ -21,10 +22,16 @@ const cards = page === 'atlas' ? [gif, png] : [png];
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfb"/>
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515"/>
+<script is:inline set:html={preferences}></script>
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" href="./icon-32.png" type="image/png" sizes="32x32"/>
+<link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192"/>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any"/>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180"/>
+<link rel="manifest" href="./site.webmanifest"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Modeling Atlas"/>
+<meta property="og:locale" content="en_US"/>
 <meta property="og:title" content={title}/>
 <meta property="og:description" content={description}/>
 <meta property="og:url" content={url}/>
@@ -48,6 +55,4 @@ const cards = page === 'atlas' ? [gif, png] : [png];
 <meta name="twitter:image" content={image}/>
 <meta name="twitter:image:alt" content={alt}/>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(linkedData).replaceAll('<','\\u003c')}></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet"/>

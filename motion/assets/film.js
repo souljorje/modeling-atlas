@@ -1,12 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
- @font-face{font-family:Instrument;src:url(sans.woff2);font-weight:100 900}
- @font-face{font-family:Plex;src:url(mono.woff2)}
- body{margin:0;background:#090909;font-family:Instrument}
- main{width:1080px;height:1350px;overflow:hidden}
- canvas{display:block}
- </style><script src="gsap.min.js"></script></head><body>
- <main data-composition-id="atlas" id="atlas" data-start="0" data-width="1080" data-height="1350" data-duration="34.733333333" data-fps="30"><canvas id="film" width="1080" height="1350"></canvas></main>
- <script>// Downbeats and offbeats sampled from Sweet September, starting at 00:31.556.
+// Downbeats and offbeats sampled from Sweet September, starting at 00:31.556.
 const hits=[[0,12,24,42,53,60,72],[95,107,119,136,148,154,167],[190,202,214,231,243,249,261],[285,296,308,326,338,344,356],[379,391,403,421,433,438,450],[474,486,498,515,527,533,545],[569,581,593,610,622,628,640],[663,675,687,705,717,723,735],[758,770,782,800,811,817,829],[853,865,877,894,906,911,924],[948,960,972,989,1002,1007,1019]];
 const c=document.querySelector('#film'),g=c.getContext('2d'),W=c.width,H=c.height,wide=W>H,L=wide?100:67,C=W/2;
 const pi=Math.PI,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-cl(x))**3;
@@ -193,8 +185,6 @@ function shoot(frame){
   if(beat[2]>=0)small('modeling-atlas.surge.sh',C,H*.765,'center',ice,wide?35:32)
  }
 }
-const time={f:0};const tl=gsap.timeline({paused:true});
-tl.to(time,{f:1042,duration:1042/30,ease:'none',onUpdate:()=>shoot(Math.round(time.f))});
-window.__timelines={atlas:tl};
-Promise.all([document.fonts.load('450 50px Instrument'),document.fonts.load('700 70px Instrument'),document.fonts.load('24px Plex')]).then(()=>shoot(Math.round(time.f)));
-</script></body></html>
+let now=0;
+window.addEventListener('hf-seek',e=>{now=Math.min(1042,Math.round(e.detail.time*30));shoot(now)});
+Promise.all([document.fonts.load('450 50px Instrument'),document.fonts.load('700 70px Instrument'),document.fonts.load('24px Plex')]).then(()=>shoot(now));

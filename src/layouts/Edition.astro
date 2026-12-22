@@ -1,17 +1,19 @@
 ---
 import Head from '../layouts/Head.astro';
 import { render } from '../publication.mjs';
+import { assets } from '../assets.mjs';
 const { guide } = Astro.props;
-const {body, styles, scripts} = render(guide);
+const page = guide ? 'guide' : 'atlas';
+const { css, js } = assets[page];
 ---
 <!DOCTYPE html>
-<html lang="en" data-edition={guide ? 'guide':'atlas'} data-theme="system">
+<html lang="en" data-edition={page} data-theme="system">
 <head>
-    <Head page={guide ? "guide" : "atlas"}/>
-    <style is:inline set:html={styles}></style>
+    <Head page={page}/>
+    <link rel="stylesheet" href={'./assets/' + css.file}/>
+    <script is:inline defer src={'./assets/' + js.file}></script>
 </head>
 <body>
-    <Fragment set:html={body}/>
-    {scripts.map(source => <script is:inline set:html={source}></script>)}
+    <Fragment set:html={render(guide)}/>
 </body>
 </html>
