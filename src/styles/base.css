@@ -196,11 +196,7 @@ kbd,
 .icon {
     height: 20px;
     width: 20px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
     flex-shrink: 0;
     vertical-align: middle;
 }

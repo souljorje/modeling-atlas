@@ -11,6 +11,8 @@
 .edition-switch a:after {content:'';position:absolute;bottom:4px;left:0;right:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s}
 .edition-switch a[aria-current]:after,.edition-switch a:hover:after {transform:scaleX(1)}
 .top-actions {margin-left:auto}
+#settings-toggle {color:var(--secondary)}
+#settings-toggle:hover,#settings-toggle[aria-expanded=true] {color:var(--ink)}
 #search-open {min-width:0;background:transparent;border:none;gap:8px;font-size:15px}
 .site-header:not(.reading) .reading-bar {display:none}
 .site-header.reading {margin-bottom:-42px}
@@ -110,7 +112,7 @@
 .drawing button {border:none;margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;color:var(--ink);transition:color .24s}
 .drawing button[aria-pressed=true] {color:var(--canvas)}
 .drawing button[aria-pressed=false]:hover {background:var(--soft)}
-.drawing button svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.drawing button .icon {width:19px;height:19px}
 .drawing .entity {transition:transform .5s cubic-bezier(.2,.85,.3,1),opacity .32s}
 [data-view=cafe] .entity {transform:scale(.56);opacity:0}
 [data-view=model] .relation {animation:trace .42s .14s both}
@@ -118,14 +120,14 @@
 @media(max-width:980px){
     .drawing figcaption {width:100%}
     .drawing button {font-size:14px;gap:6px;padding:9px}
-    .drawing button svg {width:16px}
+    .drawing button .icon {width:16px;height:16px}
 }
 @media(max-width:760px){
     .welcome .drawing {max-width:470px;margin-top:6px}
     .drawing figcaption {margin-top:10px}
 }
 @media(max-width:360px){
-    .drawing button svg {display:none}
+    .drawing button .icon {display:none}
     .figure-name {font-size:10px}
 }
 

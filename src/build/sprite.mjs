@@ -14,8 +14,7 @@ export function sprite(html) {
     const defs = used.map((id) => {
         const key = id.slice(id.indexOf('-') + 1);
         if (id.startsWith('icon-')) {
-            const body = icons[key].replace(/^<svg[^>]*>\s*|\s*<\/svg>\s*$/g, '').replace(/>\s+</g, '><');
-            return `<g id="${id}">${body}</g>`;
+            return `<path id="${id}" d="${icons[key]}"/>`;
         }
         return `<g id="${id}" stroke="currentColor" fill="var(--face)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65">${objects[key]}</g>`;
     });
