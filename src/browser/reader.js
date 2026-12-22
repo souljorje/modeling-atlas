@@ -17,7 +17,7 @@
     const header = document.querySelector('.site-header');
     const headerOffset = () => (header?.getBoundingClientRect().height || 90) + 20 + (header?.classList.contains('reading') ? 0 : 42);
     const isGuide = !!document.querySelector('.chapter');
-    const dialogs = all('#search-panel, #jump, #diagram-dialog');
+    const dialogs = all('#search-panel, #diagram-dialog');
     const dialogState = new WeakMap();
     let priorOverflow = null;
     let toastTimer;
@@ -32,33 +32,6 @@
             node.hidden = true;
         }, 5000);
     }
-
-    const settingsButton = byId('settings-toggle');
-    const settings = byId('reading-options');
-    function closeSettings(restoreFocus = false) {
-        if (settings.hidden) return;
-        settings.hidden = true;
-        settingsButton.setAttribute('aria-expanded', 'false');
-        if (restoreFocus) settingsButton.focus({ preventScroll: true });
-    }
-    settingsButton.addEventListener('click', () => {
-        if (!settings.hidden) return closeSettings(true);
-        settings.hidden = false;
-        settingsButton.setAttribute('aria-expanded', 'true');
-        settings.scrollTop = 0;
-    });
-    byId('settings-close').addEventListener('click', () => closeSettings(true));
-    for (const type of ['click', 'focusin']) {
-        document.addEventListener(type, event => {
-            if (!event.target.closest('.reading-settings')) closeSettings();
-        });
-    }
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !settings.hidden) {
-            event.preventDefault();
-            closeSettings(true);
-        }
-    });
 
     function openDialog(dialog, focusTarget, opener = document.activeElement) {
         if (!dialog) return;
@@ -119,7 +92,6 @@
     }
     [
         ['search-close', 'search-panel'],
-        ['jump-close', 'jump'],
         ['diagram-close', 'diagram-dialog'],
     ].forEach(([button, dialog]) => {
         byId(button)?.addEventListener('click', () => closeDialog(byId(dialog)));
@@ -438,90 +410,7 @@
         node.dataset.searchTitle || textOf(node, '.chapter-heading h2') || textOf(node, 'h2');
     let readingIndex = -2;
     let currentSection = '';
-    let jumpTab = 'topics';
     const initialHere = byId('here')?.textContent || 'Explore the models';
-    const jumpList = byId('jump-list');
-    function jumpHeading(label) {
-        const title = document.createElement('p');
-        title.className = 'jump-group';
-        title.textContent = label;
-        jumpList.append(title);
-    }
-    function jumpLink(id, title, number = '', note = '') {
-        const link = document.createElement('a');
-        link.href = '#' + encodeURIComponent(id);
-        if (number) {
-            const meta = document.createElement('span');
-            meta.className = 'jump-number';
-            meta.textContent = number;
-            link.append(meta);
-        }
-        const label = document.createElement('span');
-        label.textContent = title;
-        link.append(label);
-        if (note) {
-            const meta = document.createElement('span');
-            meta.className = 'meta';
-            meta.style.marginLeft = 'auto';
-            meta.textContent = note;
-            link.append(meta);
-        }
-        if (id === currentSection) link.setAttribute('aria-current', 'location');
-        jumpList.append(link);
-    }
-    function renderJump(tab = jumpTab) {
-        if (!jumpList) return;
-        jumpTab = tab;
-        all('.jump-tabs [data-tab]').forEach((button) =>
-            button.setAttribute('aria-pressed', String(button.dataset.tab === tab)),
-        );
-        jumpList.replaceChildren();
-        if (tab === 'examples') {
-            jumpHeading('Change a value. See what follows.');
-            index
-                .filter((entry) => entry.kind === 'example')
-                .forEach((entry, i) =>
-                    jumpLink(entry.id, entry.title, String(i + 1).padStart(2, '0')),
-                );
-        } else if (isGuide) {
-            jumpHeading('At your own pace');
-            all('.chapter').forEach((node, i) =>
-                jumpLink(node.id, sectionTitle(node), String(i + 1).padStart(2, '0')),
-            );
-            if (byId('technology-atlas')) {
-                jumpHeading('Reference');
-                jumpLink('technology-atlas', 'Technology and standards atlas');
-            }
-        } else {
-            const seen = new Set();
-            all('.index-group').forEach((group) => {
-                jumpHeading(textOf(group, 'h3'));
-                all('a[href^="#"]', group).forEach((link) => {
-                    const id = hashId(link.getAttribute('href'));
-                    const node = byId(id);
-                    if (!node || seen.has(id)) return;
-                    seen.add(id);
-                    jumpLink(id, sectionTitle(node), textOf(link, '.meta'));
-                });
-            });
-            readingSections
-                .filter((node) => !seen.has(node.id))
-                .forEach((node) => {
-                    if (node.id === 'technology-atlas') jumpHeading('Reference');
-                    jumpLink(node.id, sectionTitle(node));
-                });
-        }
-        jumpList.scrollTop = 0;
-    }
-    function openJump(tab) {
-        renderJump(tab);
-        openDialog(byId('jump'), byId('jump-close'));
-    }
-    byId('browse')?.addEventListener('click', () => openJump('topics'));
-    byId('examples')?.addEventListener('click', () => openJump('examples'));
-    all('.jump-tabs [data-tab]').forEach((button) =>
-        button.addEventListener('click', () => renderJump(button.dataset.tab)),
-    );
 
     function setReaderLink(id, target, label) {
         const link = byId(id);
@@ -554,11 +443,6 @@
                 next?.id || 'top',
                 next ? 'Next: ' + sectionTitle(next) : 'Back to top',
             );
-            all('a[href]', jumpList || document.createElement('div')).forEach((link) => {
-                if (hashId(link.getAttribute('href')) === currentSection)
-                    link.setAttribute('aria-current', 'location');
-                else link.removeAttribute('aria-current');
-            });
         }
         const distance = document.documentElement.scrollHeight - window.innerHeight;
         const progress =
@@ -578,20 +462,6 @@
     window.addEventListener('resize', scheduleReading, { passive: true });
     document.addEventListener('toggle', scheduleReading, true);
     document.addEventListener('guide-progress-change', scheduleReading);
-
-    const themeSelect = byId('theme');
-    window.addEventListener('storage', (event) => {
-        if (
-            event.key === 'modeling-atlas-theme' &&
-            themeSelect &&
-            ['system', 'light', 'dark'].includes(event.newValue)
-        ) {
-            themeSelect.value = event.newValue;
-            document.documentElement.dataset.theme = event.newValue;
-            themeSelect.dispatchEvent(new Event('change'));
-        }
-    });
-
 
     document.addEventListener('keydown', (event) => {
         const editable = event.target.closest(
@@ -891,7 +761,6 @@
     });
 
     renderSearch();
-    renderJump();
     updateReading();
     updateScrollHints();
     const initialHash = location.hash;

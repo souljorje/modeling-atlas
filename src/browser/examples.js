@@ -31,21 +31,6 @@ function selectChoice(id, callback) {
         callback(button.dataset.value);
     });
 }
-// Theme is stored locally when the browser allows it; no application data is transmitted.
-let theme = 'system';
-try {
-    const saved = localStorage.getItem('modeling-atlas-theme');
-    if (['light', 'dark', 'system'].includes(saved)) theme = saved;
-} catch {}
-document.documentElement.dataset.theme = theme;
-$('theme').value = theme;
-$('theme').addEventListener('change', () => {
-    theme = $('theme').value;
-    document.documentElement.dataset.theme = theme;
-    try {
-        localStorage.setItem('modeling-atlas-theme', theme);
-    } catch {}
-});
 // Search and navigation are initialized by the shared interface script.
 // Warehouse transfer: one deterministic action, atomic update of two stock levels.
 const fridgeCapacity = Number($('fridge-capacity').textContent);

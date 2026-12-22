@@ -1,3 +1,7 @@
+// The Learn page is hidden while it is being improved. It still opens in bun run dev.
+// Set this to true to publish the page with the Reference and Learn links, sitemap entry and social card.
+const showGuide = import.meta.env.DEV;
+
 export const pages = {
     atlas: {
         path: '/',
@@ -21,6 +25,7 @@ export const pages = {
         label: 'Modeling Atlas · SVG library',
     },
 };
+if (!showGuide) delete pages.guide;
 
 export function metadata(key, site) {
     const page = pages[key];

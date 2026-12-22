@@ -371,17 +371,6 @@ kbd {
     gap: 18px;
     border-top: 1px solid var(--line);
 }
-.browse {
-    padding: 4px 0;
-    min-height: 40px;
-    border-radius: 0;
-    font-size: 13px;
-    gap: 7px;
-}
-.browse:hover {
-    background: transparent;
-    text-decoration: underline;
-}
 #here {
     white-space: nowrap;
     overflow: hidden;
@@ -2021,63 +2010,6 @@ dialog[open] {
     justify-content: space-between;
     gap: 16px;
 }
-.jump-panel {
-    width: 630px;
-}
-.jump-tabs {
-    display: flex;
-    gap: 24px;
-    padding: 0 24px;
-    border-bottom: 1px solid var(--line);
-    flex-shrink: 0;
-}
-.jump-tabs button {
-    background: none;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    min-height: 46px;
-    padding: 12px 0;
-    font-size: 14px;
-    color: var(--secondary);
-}
-.jump-tabs button[aria-pressed='true'] {
-    color: var(--ink);
-    border-color: var(--ink);
-}
-.jump-list {
-    padding: 10px 14px 22px;
-    overflow: auto;
-    overscroll-behavior: contain;
-}
-.jump-group {
-    font: 11px var(--font-mono);
-    color: var(--secondary);
-    padding: 16px 10px 8px;
-}
-.jump-list a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 11px 10px;
-    min-height: 46px;
-    text-decoration: none;
-    font-size: 16px;
-    line-height: 1.35;
-    border-radius: 4px;
-}
-.jump-list a:hover,
-.jump-list a[aria-current='location'] {
-    background: var(--soft);
-}
-.jump-list .jump-number {
-    font: 11px var(--font-mono);
-    color: var(--secondary);
-    min-width: 24px;
-}
-.jump-list .jump-status {
-    font-size: 13px;
-    margin-left: auto;
-}
 .diagram-dialog {
     width: 1100px;
     max-height: 92dvh;
@@ -2306,13 +2238,6 @@ dialog[open] {
     #here {
         font-size: 12px;
         padding-left: 12px;
-    }
-    .browse {
-        font-size: 12px;
-    }
-    .browse > .icon {
-        width: 16px;
-        height: 16px;
     }
     .reader-actions .icon-button {
         width: 44px;
@@ -2695,12 +2620,6 @@ dialog[open] {
     }
     .dialog-foot {
         display: none;
-    }
-    .jump-tabs {
-        padding-inline: 18px;
-    }
-    .jump-list {
-        padding-inline: 8px;
     }
     .toast {
         bottom: 18px;

@@ -5,6 +5,7 @@ import { scene } from '../illustrations/scene.mjs';
 import { marked } from 'marked';
 import { plate } from '../illustrations/plates.mjs';
 import { icon, sprite } from './sprite.mjs';
+import { header } from './header.mjs';
 import { pathsFor } from './routes.mjs';
 const read = (p) => readFileSync(p, 'utf8');
 const data = (p) => JSON.parse(read(p + '.json'));
@@ -157,7 +158,7 @@ export function script(guide) {
     return [
         model,
         'const Atlas=' + JSON.stringify({ relations, paths, depth, diagrams: variants(guide) }),
-        ...['tables', 'examples', ...(guide ? ['guide'] : []), 'reader', 'lab', 'concepts', 'edition'].map(
+        ...['header', 'tables', 'examples', ...(guide ? ['guide'] : []), 'reader', 'lab', 'concepts', 'edition'].map(
             (k) => read('src/browser/' + k + '.js'),
         ),
     ].join(';\n');
@@ -166,7 +167,7 @@ export function render(guide) {
     chapterArt.clear();
     const page = read(guide ? 'src/templates/guide.html' : 'src/templates/atlas.html');
     const slots = {
-        settings: read('src/templates/settings.html'),
+        header: header(guide ? 'guide' : 'atlas'),
         exports: read('src/templates/exports.html'),
         overview: read('content/overview.html'),
         scene: scene(),

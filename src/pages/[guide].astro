@@ -1,0 +1,7 @@
+---
+import Edition from '../layouts/Edition.astro';
+import { pages } from '../build/metadata.mjs';
+// Built only while the guide is published. See metadata.mjs.
+export const getStaticPaths = () => (pages.guide ? [{ params: { guide: 'guide' } }] : []);
+---
+<Edition guide={true}/>

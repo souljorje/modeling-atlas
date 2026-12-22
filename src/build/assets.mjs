@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { pages } from './metadata.mjs';
 import { stylesheet, script } from './publication.mjs';
 
 // File names carry a content hash, so a page never pairs with an older stylesheet or script.
@@ -9,6 +10,8 @@ function asset(name, extension, source) {
 }
 export const assets = {
     atlas: { css: asset('atlas', 'css', stylesheet(false)), js: asset('atlas', 'js', script(false)) },
-    guide: { css: asset('guide', 'css', stylesheet(true)), js: asset('guide', 'js', script(true)) },
-    illustrations: { css: asset('base', 'css', ['fonts', 'base'].map((k) => readFileSync(`src/styles/${k}.css`, 'utf8')).join('\n')) },
+    ...(pages.guide && {
+        guide: { css: asset('guide', 'css', stylesheet(true)), js: asset('guide', 'js', script(true)) },
+    }),
+    illustrations: { css: asset('atlas', 'css', stylesheet(false)), js: asset('header', 'js', readFileSync('src/browser/header.js', 'utf8')) },
 };

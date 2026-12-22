@@ -1,20 +1,20 @@
 # Modeling Atlas
 
-Explore the building blocks of modeling through one neighborhood café. The reference and the ten-chapter learning guide share definitions, examples, illustrations and one small executable café.
+Explore the building blocks of modeling through one neighborhood café. One small executable café runs through its definitions, examples and illustrations.
+
+The ten-chapter Learn page is hidden while it is being improved. It still opens at `/guide.html` in `bun run dev`. To publish it, set `showGuide` to `true` in `src/build/metadata.mjs`.
 
 ## Read it
 
-With Bun 1.5.0, run `bun install --frozen-lockfile` and then `bun run preview`, then visit [the Atlas](http://127.0.0.1:4173/) or [the Guide](http://127.0.0.1:4173/guide.html). Astro builds both pages and four exports. Alternatively run `bun run build` and open `dist/index.html`. Keep the generated files, assets and illustrations directories together. Any static host can serve the contents of `dist`.
+With Bun 1.5.0, run `bun install --frozen-lockfile`, `bun run build` and `bun run preview`, then visit [the Atlas](http://localhost:4321/). Astro builds the pages and four exports. Alternatively run `bun run build` and open `dist/index.html`. Keep the generated files, assets and illustrations directories together. Any static host can serve the contents of `dist`.
 
-Use `bun run dev` for editing with Astro live reload. `bun start` serves an existing build using Bun.serve. Set `HOST` and `PORT` to override the local preview address.
+Use `bun run dev` for editing with Astro live reload. To opt out of Astro telemetry on your machine, run `bun astro telemetry disable` once.
 
 ## Publish to Surge
 
-Run `bun run deploy` from the repository root with Bun 1.5.0 installed. This installs locked dependencies, builds the entire static site for https://modeling-atlas.surge.sh, checks the homepage metadata and assets, then publishes only `dist/`. Sign in to Surge when prompted on your first local publish. Keep tokens out of Git.
+Run `bun run deploy`. It builds the site and uploads `dist/` to https://modeling-atlas.surge.sh. Surge asks you to sign in the first time. Pushes to `main` deploy the same way through GitHub Actions.
 
-- Run `bun run deploy --dry-run` to check the same build without uploading.
-- Use `SURGE_DOMAIN=example.surge.sh bun run deploy` to publish to another hostname.
-- The existing GitHub Actions workflow also publishes pushes to main when SURGE_TOKEN is configured.
+To use another domain, change it in `astro.config.mjs` and in the `deploy` command in `package.json`.
 
 ## Motion sources
 
@@ -30,7 +30,6 @@ Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Be
 | src | How the site works. pages has one file per URL, build assembles them, and browser holds the scripts that visitors run |
 | motion | The HyperFrames project for the preview GIF and films |
 | public | Files copied to the site unchanged |
-| scripts | Deployment and the local server |
 
 ## Edit once
 
@@ -44,6 +43,7 @@ Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Be
 | Add a comparison | [Comparisons](content/comparisons.json) uses title, explanation and term IDs |
 | Technology mapping | [Appendix](content/technologies.json) |
 | Chapter prose and topic placement | [Chapters](content/chapters), [Guide shell](src/templates/guide.html) |
+| Header on every page | [Markup](src/build/header.mjs), [behavior](src/browser/header.js) |
 | Chapter quizzes and saved progress | [Guide behavior](src/browser/guide.js) |
 | Illustrations and supporting notes | [Illustrations](content/plates.json), [Notes](content/notes) |
 | Recipe, rules or action | [Café model](src/cafe/cafe.mjs) |
@@ -59,7 +59,7 @@ The HTML fragments are trusted editorial source. The static renderer escapes tex
 
 ## Automatic deployment
 
-Pushes to `main` and manual runs on `main` publish the completed build to [Modeling Atlas](https://modeling-atlas.surge.sh/). Pull requests only build and upload the artifact. If the token is absent the workflow reports a skipped deployment.
+Pushes to `main` and manual runs on `main` publish the completed build to [Modeling Atlas](https://modeling-atlas.surge.sh/). Pull requests only build and upload the artifact. The deployment fails if the token is missing.
 
 1. Sign in locally with `bun x --bun surge@0.59.0 login` using the account that manages this domain.
 2. Run `bun x --bun surge@0.59.0 tokens add --domain modeling-atlas.surge.sh -m "Modeling Atlas GitHub Actions"`.
@@ -70,7 +70,7 @@ Pushes to `main` and manual runs on `main` publish the completed build to [Model
 
 Run `bun run build` to generate the site. CI installs from the frozen lockfile, builds and uploads `dist/`. The build retains content and link checks.
 
-Set `SITE_URL` to the deployment origin before building for another host. Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use this origin. The default for local builds is the existing ChatGPT Site. GitHub Actions derives the origin from `SURGE_DOMAIN` in the workflow. Social previews require public access to the pages and their PNGs.
+Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use the `site` address in `astro.config.mjs`. Social previews require public access to the pages and their PNGs.
 
 Edit page descriptions and social card text in `src/build/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time. It also renders favicon.ico, the PNG icons and site.webmanifest from `public/favicon.svg`.
 
