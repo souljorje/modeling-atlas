@@ -1,6 +1,6 @@
 // Resolve only files present in the static build. Never expose the source tree.
 export function serve({ port = 4173, hostname = '127.0.0.1' } = {}) {
-    const root = import.meta.dir + '/dist';
+    const root = import.meta.dir + '/../dist';
     const files = new Map();
     for (const path of new Bun.Glob('**/*').scanSync({ cwd: root, onlyFiles: true })) {
         files.set('/' + path, Bun.file(root + '/' + path));

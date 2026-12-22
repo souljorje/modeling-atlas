@@ -1,4 +1,4 @@
-import { dataset } from '../publication.mjs';
+import { dataset } from '../build/publication.mjs';
 export function GET() {
     const nodes = [],
         edges = [];

@@ -1,4 +1,4 @@
-import { assets } from '../../assets.mjs';
+import { assets } from '../../build/assets.mjs';
 const files = Object.values(assets).flatMap((page) => Object.values(page));
 
 export const getStaticPaths = () => files.map(({ file, source }) => ({ params: { file }, props: { source } }));

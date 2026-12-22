@@ -1,5 +1,5 @@
 // Isometric coordinates keep the floor, furniture and walls on a common grid.
-import { recipes } from '../model/cafe.mjs';
+import { recipes } from '../cafe/cafe.mjs';
 export function scene() {
     let svg = `<svg class="plant" viewBox="0 0 540 395" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <defs>

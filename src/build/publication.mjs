@@ -1,24 +1,24 @@
 import { diagram, variants } from './diagrams.mjs';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { scene } from '../ui/scene.mjs';
+import { scene } from '../illustrations/scene.mjs';
 import { marked } from 'marked';
-import { plate } from '../ui/plates.mjs';
+import { plate } from '../illustrations/plates.mjs';
 import { icon, sprite } from './sprite.mjs';
-import { pathsFor } from '../model/routes.mjs';
+import { pathsFor } from './routes.mjs';
 const read = (p) => readFileSync(p, 'utf8');
 const data = (p) => JSON.parse(read(p + '.json'));
 const topics = data('content/topics'),
     path = data('content/path'),
     tech = data('content/technologies'),
     comparisons = data('content/comparisons');
-const pages = import.meta.glob('../content/topics/*.md', {
+const pages = import.meta.glob('../../content/topics/*.md', {
     eager: true,
     query: '?raw',
     import: 'default',
 });
 for (const [key, t] of Object.entries(topics)) {
-    const source = pages['../content/topics/' + key + '.md'];
+    const source = pages['../../content/topics/' + key + '.md'];
     const [, title, question, body] =
         source.match(/^# (.+)\n+## (.+)\n+([\s\S]+)/) ?? assert.fail(key);
     Object.assign(t, { title, question, intro: body.trim() });
@@ -147,30 +147,30 @@ export const dataset = {
 export const stylesheet = (guide) =>
     ['fonts', 'base', 'guide', 'shared', 'edition', 'swiss']
         .filter((k) => guide || k !== 'guide')
-        .map((k) => read('ui/' + k + '.css'))
+        .map((k) => read('src/styles/' + k + '.css'))
         .join('\n');
 export function script(guide) {
     const model =
         'const Cafe=(()=>{' +
-        read('model/cafe.mjs').replaceAll('export ', '') +
+        read('src/cafe/cafe.mjs').replaceAll('export ', '') +
         ';return {fresh,recipes,inspect,change,transferAllowed,forecast}})()';
     return [
         model,
         'const Atlas=' + JSON.stringify({ relations, paths, depth, diagrams: variants(guide) }),
         ...['tables', 'examples', ...(guide ? ['guide'] : []), 'reader', 'lab', 'concepts', 'edition'].map(
-            (k) => read('ui/' + k + '.js'),
+            (k) => read('src/browser/' + k + '.js'),
         ),
     ].join(';\n');
 }
 export function render(guide) {
     chapterArt.clear();
-    const page = read(guide ? 'ui/guide.html' : 'ui/atlas.html');
+    const page = read(guide ? 'src/templates/guide.html' : 'src/templates/atlas.html');
     const slots = {
-        settings: read('ui/settings.html'),
-        exports: read('ui/exports.html'),
+        settings: read('src/templates/settings.html'),
+        exports: read('src/templates/exports.html'),
         overview: read('content/overview.html'),
         scene: scene(),
-        hero: read('ui/hero.html'),
+        hero: read('src/templates/hero.html'),
     };
     for (const [, k] of page.matchAll(/name="chapter-([^"]+)"/g)) {
         const html = read('content/chapters/' + k + '.html');
@@ -202,7 +202,7 @@ export function render(guide) {
         s.replace(/<slot name="([^"]+)"><\/slot>/g, (_, k) =>
             k.startsWith('icon-') ? icon(k.slice(5)) : expand(slots[k] ?? assert.fail(k)),
         );
-    let html = expand(page + read('ui/dialogs.html'));
+    let html = expand(page + read('src/templates/dialogs.html'));
     const examples = (html.match(/class="[^"]*\bdemo(?: |")/g) || []).length;
     html = html
         .replace(/<b>\d+<\/b> <span>interactive examples/, `<b>${examples}</b> <span>interactive examples`)

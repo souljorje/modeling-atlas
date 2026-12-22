@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro build",
-    "preview": "bun run build && bun run server.mjs",
-    "start": "bun run server.mjs",
+    "preview": "bun run build && bun run scripts/server.mjs",
+    "start": "bun run scripts/server.mjs",
     "deploy": "bun scripts/deploy.mjs",
     "hyperframes": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.61",
     "motion:preview": "bun run hyperframes preview motion",

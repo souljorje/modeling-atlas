@@ -1,4 +1,4 @@
-import { pages } from '../metadata.mjs';
+import { pages } from '../build/metadata.mjs';
 export function GET({ site }) {
     const entries = Object.values(pages).map(({path}) =>
         '<url><loc>' + new URL(path, site) + '</loc></url>');

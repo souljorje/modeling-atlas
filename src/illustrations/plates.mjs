@@ -1,13 +1,13 @@
-import plates from '../content/plates.json' with {type:'json'};
-import { cafe } from './illustrations/cafe.mjs';
-import { paper } from './illustrations/paper.mjs';
-import { status } from './illustrations/status.mjs';
+import plates from '../../content/plates.json' with {type:'json'};
+import { cafe } from './cafe.mjs';
+import { paper } from './paper.mjs';
+import { status } from './status.mjs';
 export const objects = { ...cafe, ...paper, ...status };
 export function illustration(key) {
     if (!Object.hasOwn(objects, key)) throw Error('Missing illustration ' + key);
     return `<svg data-object="${key}" viewBox="0 0 120 114" aria-hidden="true" stroke="currentColor" fill="var(--face)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65">${objects[key]}</svg>`;
 }
-// Editions draw each illustration once and reuse it. See src/sprite.mjs.
+// Editions draw each illustration once and reuse it. See src/build/sprite.mjs.
 function reference(key) {
     if (!Object.hasOwn(objects, key)) throw Error('Missing illustration ' + key);
     return `<svg viewBox="0 0 120 114" aria-hidden="true"><use href="#art-${key}"/></svg>`;

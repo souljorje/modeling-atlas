@@ -1,4 +1,4 @@
-import { dataset as d } from '../publication.mjs';
+import { dataset as d } from '../build/publication.mjs';
 export function GET() {
     const lines = ['# Modeling Atlas'];
     for (const part of d.path)

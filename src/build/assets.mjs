@@ -10,5 +10,5 @@ function asset(name, extension, source) {
 export const assets = {
     atlas: { css: asset('atlas', 'css', stylesheet(false)), js: asset('atlas', 'js', script(false)) },
     guide: { css: asset('guide', 'css', stylesheet(true)), js: asset('guide', 'js', script(true)) },
-    illustrations: { css: asset('base', 'css', ['fonts', 'base'].map((k) => readFileSync(`ui/${k}.css`, 'utf8')).join('\n')) },
+    illustrations: { css: asset('base', 'css', ['fonts', 'base'].map((k) => readFileSync(`src/styles/${k}.css`, 'utf8')).join('\n')) },
 };

@@ -1,7 +1,7 @@
 ---
 import Head from '../layouts/Head.astro';
-import { render } from '../publication.mjs';
-import { assets } from '../assets.mjs';
+import { render } from '../build/publication.mjs';
+import { assets } from '../build/assets.mjs';
 const { guide } = Astro.props;
 const page = guide ? 'guide' : 'atlas';
 const { css, js } = assets[page];

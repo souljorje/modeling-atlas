@@ -22,6 +22,16 @@ Run `bun run deploy` from the repository root with Bun 1.5.0 installed. This ins
 
 Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
 
+## Folders
+
+| Folder | Holds |
+| --- | --- |
+| content | What the site says: topics, chapters, notes and diagrams |
+| src | How the site works. pages has one file per URL, build assembles them, and browser holds the scripts that visitors run |
+| motion | The HyperFrames project for the preview GIF and films |
+| public | Files copied to the site unchanged |
+| scripts | Deployment and the local server |
+
 ## Edit once
 
 | Change | Source |
@@ -33,12 +43,12 @@ Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Be
 | Classify a topic under several dimensions | [Axes](content/axes.json) |
 | Add a comparison | [Comparisons](content/comparisons.json) uses title, explanation and term IDs |
 | Technology mapping | [Appendix](content/technologies.json) |
-| Chapter prose and topic placement | [Chapters](content/chapters), [Guide shell](ui/guide.html) |
-| Chapter quizzes and saved progress | [Guide behavior](ui/guide.js) |
+| Chapter prose and topic placement | [Chapters](content/chapters), [Guide shell](src/templates/guide.html) |
+| Chapter quizzes and saved progress | [Guide behavior](src/browser/guide.js) |
 | Illustrations and supporting notes | [Illustrations](content/plates.json), [Notes](content/notes) |
-| Recipe, rules or action | [Café model](model/cafe.mjs) |
-| Another view of a café shift | [Lab](ui/lab.js) and the labs mapping in [publisher](src/publication.mjs) |
-| Isometric cover and chapter illustrations | [Scene](ui/scene.mjs), [Illustration components](ui/plates.mjs) |
+| Recipe, rules or action | [Café model](src/cafe/cafe.mjs) |
+| Another view of a café shift | [Lab](src/browser/lab.js) and the labs mapping in [publisher](src/build/publication.mjs) |
+| Isometric cover and chapter illustrations | [Scene](src/illustrations/scene.mjs), [Illustration components](src/illustrations/plates.mjs) |
 | Simple and formal explanations | [Depth](content/depth.json) |
 | Labeled concept edges | [Relations](content/relations.json) |
 | Goals and prerequisites | [Routes](content/routes.json) |
@@ -62,15 +72,15 @@ Run `bun run build` to generate the site. CI installs from the frozen lockfile, 
 
 Set `SITE_URL` to the deployment origin before building for another host. Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use this origin. The default for local builds is the existing ChatGPT Site. GitHub Actions derives the origin from `SURGE_DOMAIN` in the workflow. Social previews require public access to the pages and their PNGs.
 
-Edit page descriptions and social card text in `src/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time. It also renders favicon.ico, the PNG icons and site.webmanifest from `public/favicon.svg`.
+Edit page descriptions and social card text in `src/build/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time. It also renders favicon.ico, the PNG icons and site.webmanifest from `public/favicon.svg`.
 
 - The shared shift is a deterministic teaching simulation. History can branch after stepping back. Reset clears only this shift. The stock-transfer, approval and other focused experiments use independent scenarios.
 
 ## Visual assets
 
-The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Repeated icons and illustrations are defined once per page and reused through `src/sprite.mjs`. Each page loads one stylesheet and one deferred script from `assets/`, named by content hash in `src/assets.mjs`. Google Fonts supplies Instrument Sans and IBM Plex Mono. Their font-face rules live in `ui/fonts.css`. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](ui/ICONOIR-LICENSE).
+The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Repeated icons and illustrations are defined once per page and reused through `src/build/sprite.mjs`. Each page loads one stylesheet and one deferred script from `assets/`, named by content hash in `src/build/assets.mjs`. Google Fonts supplies Instrument Sans and IBM Plex Mono. Their font-face rules live in `src/styles/fonts.css`. [Iconoir](https://iconoir.com/) icons are included under the [MIT license](src/illustrations/ICONOIR-LICENSE).
 
-Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared viewBox, outline and grayscale tokens in plates.mjs. Keep the ground transparent. Use silhouettes and shading. Keep words and values in captions so they can change with the café. Inspect new drawings in both themes at the 390px mobile width. The [gallery](src/pages/illustrations.astro) and its standalone SVG downloads use the same [drawing library](ui/illustrations) as both editions.
+Use Iconoir for interface actions. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared viewBox, outline and grayscale tokens in plates.mjs. Keep the ground transparent. Use silhouettes and shading. Keep words and values in captions so they can change with the café. Inspect new drawings in both themes at the 390px mobile width. The [gallery](src/pages/illustrations.astro) and its standalone SVG downloads use the same [drawing library](src/illustrations) as both editions.
 
 Edit diagrams in [content/diagrams](content/diagrams) using Mermaid flowchart LR syntax. [Pele](https://github.com/obsidianmd/pele) renders both LR and TB layouts during the Astro build. The layout with the smaller width is selected below 721px and the zoom dialog copies the visible variant. Keep precise diagrams separate when the shape of a relationship matters. The opening scene and illustrations need no external assets.
 

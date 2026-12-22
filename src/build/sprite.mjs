@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { objects } from '../ui/plates.mjs';
-const icons = JSON.parse(readFileSync('ui/icons.json', 'utf8'));
+import { objects } from '../illustrations/plates.mjs';
+const icons = JSON.parse(readFileSync('src/illustrations/icons.json', 'utf8'));
 
 // Icons and illustrations repeat hundreds of times. Each page defines the ones it uses once.
 export const icon = (k) => {

@@ -1,4 +1,4 @@
-import { dataset } from '../publication.mjs';
+import { dataset } from '../build/publication.mjs';
 export function GET() {
     const rows = [['id', 'topic', 'name', 'meaning', 'example']];
     for (const [topic, t] of Object.entries(dataset.topics))

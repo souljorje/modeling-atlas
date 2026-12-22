@@ -1,6 +1,6 @@
 import sharp from 'sharp';
-import { pages } from '../../metadata.mjs';
-import { scene } from '../../../ui/scene.mjs';
+import { pages } from '../../build/metadata.mjs';
+import { scene } from '../../illustrations/scene.mjs';
 
 export const getStaticPaths = () => Object.keys(pages).filter(key => key !== 'atlas').map(key => ({params: {key}}));
 export async function GET({ params }) {

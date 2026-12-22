@@ -1,4 +1,4 @@
-import { pages } from '../metadata.mjs';
+import { pages } from '../build/metadata.mjs';
 export function GET() {
     const icon = (name, size, purpose) => ({ src: `icon-${name}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose });
     return new Response(JSON.stringify({

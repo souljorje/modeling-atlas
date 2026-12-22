@@ -1,11 +1,11 @@
 import { render } from 'pele';
-const sources = import.meta.glob('../content/diagrams/*.mmd', {
+const sources = import.meta.glob('../../content/diagrams/*.mmd', {
     eager: true,
     query: '?raw',
     import: 'default',
 });
 export function diagram(name, label) {
-    const input = sources['../content/diagrams/' + name + '.mmd'];
+    const input = sources['../../content/diagrams/' + name + '.mmd'];
     function draw({ svg, width }, variant) {
         if (!svg || !width) throw Error('Failed to render ' + name);
         return svg

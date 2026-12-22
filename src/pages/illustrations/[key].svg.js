@@ -1,4 +1,4 @@
-import { objects, standalone } from '../../../ui/plates.mjs';
+import { objects, standalone } from '../../illustrations/plates.mjs';
 export function getStaticPaths() {
     return Object.keys(objects).map((key) => ({ params: { key } }));
 }
