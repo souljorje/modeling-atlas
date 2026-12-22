@@ -145,14 +145,17 @@ export function scene() {
     for (const z of [9, 12, 17]) box(38, 174, z, 10, 1, 1);
     tree(189, 188, 37);
     svg += '</g><g class="abstract">';
+    const use = (k) => `<use href="#icon-${k}"/>`;
+    // Iconoteka has no coffee bean, so this one is drawn on the same 24px grid with the same line.
+    const bean = '<g transform="rotate(45 12 12)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt"><ellipse cx="12" cy="12" rx="6.75" ry="9.5"/><path d="M12 2.5C7.5 8 16.5 16 12 21.5"/></g>';
     // The diagram and the shared café shift display the same order and recipe.
     const nodes = [
-        [66, 61, 'Customer', '', 'M-16 14a16 12 0 0 1 32 0Z M-8-8a8 8 0 1 0 16 0 8 8 0 1 0-16 0'],
-        [270, 61, 'Order', '#42', 'M-12-16h24v33l-6-4-6 4-6-4-6 4Z M-6-8h12M-6-2h12M-6 4h7'],
-        [474, 61, 'Barista', '', 'M-16 16v-4q0-8 16-8t16 8v4Z M-8-8a8 8 0 0 0 16 0 M-12-9h24 M-8-9q0-9 8-9t8 9 M-8 6v5h16V6 M-8 11v5M8 11v5'],
-        [270, 211, 'Drink', 'Cappuccino', 'M-16-6h27v5a13.5 13.5 0 0 1-27 0Z M11-5h3a6 6 0 0 1-6 10 M-18 16h32M-7-12v-5M1-12v-5'],
-        [102, 321, 'Milk', recipes.Cappuccino.milk + ' ml', 'M-6-17h12v8l5 8v17h-22V-1l5-8Z M-6-12H6M-11 3h22'],
-        [438, 321, 'Beans', recipes.Cappuccino.beans + ' g', 'M-12 12C-25 0 0-26 12-12S0 25-12 12Z M-12 12C-12-3 11 3 12-12'],
+        [66, 61, 'Customer', '', use('user')],
+        [270, 61, 'Order', '#42', use('receipt')],
+        [474, 61, 'Barista', '', use('staff')],
+        [270, 211, 'Drink', 'Cappuccino', use('cup')],
+        [102, 321, 'Milk', recipes.Cappuccino.milk + ' ml', use('milk')],
+        [438, 321, 'Beans', recipes.Cappuccino.beans + ' g', bean],
     ];
     const edges = [
         [102,61,233,61,'places'], [438,61,307,61,'takes'],
@@ -165,11 +168,11 @@ export function scene() {
         svg += `<g class="relation"${u === 136 ? ' data-milk=""' : ''}><path d="M${x} ${y}L${u} ${v}"/><path transform="translate(${u} ${v}) rotate(${angle})" d="M-8-4 0 0-8 4"/><text text-anchor="middle" x="${(x+u)/2+dx}" y="${(y+v)/2+(x===u?5:-11)}" font-size="16" stroke="none" fill="currentColor">${verb}</text></g>`;
     }
     svg += '</g>';
-    for (const [x,y,label,detail,path] of nodes) {
+    for (const [x,y,label,detail,art] of nodes) {
         const focus = label === 'Drink';
         svg += `<g transform="translate(${x} ${y})"${label === 'Milk' ? ' data-milk=""' : ''}><g class="entity">
             <circle r="28" stroke-width="1.6" fill="${focus?'currentColor':'var(--canvas)'}"/>
-            <path d="${path}" stroke="${focus?'var(--canvas)':'currentColor'}" stroke-width="2"/>
+            <g transform="translate(-16.8 -16.8) scale(1.4)" fill="currentColor" stroke="none"${focus?' color="var(--canvas)"':''}>${art}</g>
             <text text-anchor="middle" y="51" font-size="21" stroke="none" fill="currentColor">${label === 'Drink' ? '' : label}</text>`;
         if (detail) svg += `<text data-fact="${label}" text-anchor="middle" y="${focus?53:71}" font-size="${focus?21:18}" stroke="none" fill="currentColor">${detail}</text>`;
         svg += '</g></g>';

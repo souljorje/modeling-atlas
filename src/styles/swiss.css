@@ -11,6 +11,8 @@
 .edition-switch a:after {content:'';position:absolute;bottom:4px;left:0;right:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s}
 .edition-switch a[aria-current]:after,.edition-switch a:hover:after {transform:scaleX(1)}
 .top-actions {margin-left:auto}
+#settings-toggle {color:var(--secondary)}
+#settings-toggle:hover,#settings-toggle[aria-expanded=true] {color:var(--ink)}
 #search-open {min-width:0;background:transparent;border:none;gap:8px;font-size:15px}
 .site-header:not(.reading) .reading-bar {display:none}
 .site-header.reading {margin-bottom:-42px}
@@ -36,7 +38,10 @@
 .folio b {font-size:clamp(48px,5vw,76px);font-weight:450;letter-spacing:-.065em;line-height:1}
 .preferences {border-top:none}
 .preferences select,.whatif select,.demo,.term-card,.formal,.index-group,.chapter-card {border-radius:0}
-.opening {display:grid;grid-template-columns:1fr 1fr;align-items:start;column-gap:2%;margin-bottom:32px}
+/* Same columns as .dimension, so the text starts where the questions below it do. */
+.opening {display:grid;grid-template-columns:42px minmax(160px,1fr) minmax(220px,1.5fr) 20px;align-items:start;column-gap:15px;margin-bottom:32px}
+.opening h2 {grid-column:1/3}
+.opening .intro {grid-column:3/5}
 .opening .intro {font-size:clamp(18px,1.6vw,23px);line-height:1.48;letter-spacing:-.025em;max-width:40ch;margin:0}
 .opening h2,.group-title h2,.index-heading h2,.index-top h2 {font-size:clamp(42px,5.2vw,76px);letter-spacing:-.06em;font-weight:450;line-height:1}
 .dimension-arrow {transition:transform .22s}
@@ -70,6 +75,7 @@
     .folio div+div {padding-left:4vw}
     .folio b {font-size:42px}
     .opening {grid-template-columns:1fr;row-gap:16px;margin-bottom:24px}
+    .opening h2,.opening .intro {grid-column:1}
     .section>.number {font-size:13px}
 }
 @media(max-width:540px) {
@@ -110,7 +116,7 @@
 .drawing button {border:none;margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;color:var(--ink);transition:color .24s}
 .drawing button[aria-pressed=true] {color:var(--canvas)}
 .drawing button[aria-pressed=false]:hover {background:var(--soft)}
-.drawing button svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.drawing button .icon {width:19px;height:19px}
 .drawing .entity {transition:transform .5s cubic-bezier(.2,.85,.3,1),opacity .32s}
 [data-view=cafe] .entity {transform:scale(.56);opacity:0}
 [data-view=model] .relation {animation:trace .42s .14s both}
@@ -118,14 +124,14 @@
 @media(max-width:980px){
     .drawing figcaption {width:100%}
     .drawing button {font-size:14px;gap:6px;padding:9px}
-    .drawing button svg {width:16px}
+    .drawing button .icon {width:16px;height:16px}
 }
 @media(max-width:760px){
     .welcome .drawing {max-width:470px;margin-top:6px}
     .drawing figcaption {margin-top:10px}
 }
 @media(max-width:360px){
-    .drawing button svg {display:none}
+    .drawing button .icon {display:none}
     .figure-name {font-size:10px}
 }
 
