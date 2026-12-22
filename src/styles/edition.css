@@ -253,8 +253,7 @@ html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
     font-size: 16px;
     color: var(--ink);
 }
-.dimension-no .icon,
-.operations-strip .icon {
+.dimension-no .icon {
     width: 25px;
     height: 25px;
     color: var(--ink);
@@ -265,19 +264,6 @@ html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
     display: flex;
     align-items: center;
     height: 1lh;
-}
-.operations-strip a {
-    position: relative;
-    padding-left: 57px;
-}
-.operations-strip b {
-    line-height: 1.2;
-}
-.operations-strip b > .icon {
-    display: inline-flex;
-    position: absolute;
-    left: 0;
-    top: calc((1.2 * 22px - 25px) / 2);
 }
 .pele {
     --pele-bg: var(--canvas);
@@ -310,8 +296,5 @@ html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
     .diagram-surface.wide svg[data-layout='narrow'],
     .view-diagram svg[data-layout='narrow'] {
         display: block;
-    }
-    .operations-strip a {
-        padding-left: 38px;
     }
 }
