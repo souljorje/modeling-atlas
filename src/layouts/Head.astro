@@ -1,8 +1,15 @@
 ---
 import { metadata } from '../metadata.mjs';
 const {page} = Astro.props;
-const video = page === 'atlas' ? new URL('/social/atlas.mp4', Astro.site).href : null;
+const videos = page === 'atlas' ? [
+    '/social/atlas-hevc.mp4?v=f347487e',
+    '/social/atlas.mp4?v=66317b49',
+].map(path => new URL(path, Astro.site).href) : [];
 const {title, description, url, image, alt, linkedData} = metadata(page, Astro.site);
+const png = { src: image, type: 'image/png', width: 1200, height: 630, alt };
+const gif = { src: new URL('/social/atlas.gif?v=9faf0c4b', Astro.site).href, type: 'image/gif',
+    width: 800, height: 420, alt: 'Model products, software, systems and anything' };
+const cards = page === 'atlas' ? [gif, png] : [png];
 ---
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -21,18 +28,20 @@ const {title, description, url, image, alt, linkedData} = metadata(page, Astro.s
 <meta property="og:title" content={title}/>
 <meta property="og:description" content={description}/>
 <meta property="og:url" content={url}/>
-<meta property="og:image" content={image}/>
-<meta property="og:image:type" content="image/png"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content={alt}/>
-{video && <>
+{cards.map(card => <>
+<meta property="og:image" content={card.src}/>
+<meta property="og:image:type" content={card.type}/>
+<meta property="og:image:width" content={card.width}/>
+<meta property="og:image:height" content={card.height}/>
+<meta property="og:image:alt" content={card.alt}/>
+</>)}
+{videos.map(video => <>
     <meta property="og:video" content={video}/>
     {video.startsWith('https:') && <meta property="og:video:secure_url" content={video}/>}
     <meta property="og:video:type" content="video/mp4"/>
-    <meta property="og:video:width" content="1280"/>
-    <meta property="og:video:height" content="720"/>
-</>}
+    <meta property="og:video:width" content="1200"/>
+    <meta property="og:video:height" content="630"/>
+</>)}
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content={title}/>
 <meta name="twitter:description" content={description}/>

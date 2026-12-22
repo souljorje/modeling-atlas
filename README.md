@@ -8,7 +8,17 @@ With Bun 1.5.0, run `bun install --frozen-lockfile` and then `bun run preview`, 
 
 Use `bun run dev` for editing with Astro live reload. `bun start` serves an existing build using Bun.serve. Set `HOST` and `PORT` to override the local preview address.
 
-To publish on Surge, run `SITE_URL=https://your-site.surge.sh bun run build` followed by `bunx --bun surge ./dist your-site.surge.sh`. Replace the example domain with your own. This publishes all generated pages, exports and illustrations.
+## Publish to Surge
+
+Run `bun run deploy` from the repository root with Bun 1.5.0 installed. This installs locked dependencies, builds the entire static site for https://modeling-atlas.surge.sh, checks the homepage metadata and assets, then publishes only `dist/`. Sign in to Surge when prompted on your first local publish. Keep tokens out of Git.
+
+- Run `bun run deploy --dry-run` to check the same build without uploading.
+- Use `SURGE_DOMAIN=example.surge.sh bun run deploy` to publish to another hostname.
+- The existing GitHub Actions workflow also publishes pushes to main when SURGE_TOKEN is configured.
+
+## Motion sources
+
+Run `bun run motion:preview` and open [the local player](http://127.0.0.1:8080/preview.html). Edit [the OG loop](motion/og/index.html) or [the project film](motion/motion.js). See [rendering instructions and soundtrack](motion/README.md) for dependencies. Use `bun run motion:og`, `bun run motion:film` or `bun run motion:all`. Rendering is independent of deployment. Only approved exports in public/social ship with the site.
 
 Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
 

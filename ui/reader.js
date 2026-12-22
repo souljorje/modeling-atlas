@@ -15,7 +15,7 @@
     const textOf = (root, selector) => clean(root.querySelector(selector)?.textContent);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const header = document.querySelector('.site-header');
-    const headerOffset = () => (header?.getBoundingClientRect().height || 90) + 20;
+    const headerOffset = () => (header?.getBoundingClientRect().height || 90) + 20 + (header?.classList.contains('reading') ? 0 : 42);
     const isGuide = !!document.querySelector('.chapter');
     const dialogs = all('#search-panel, #jump, #diagram-dialog');
     const dialogState = new WeakMap();
@@ -33,17 +33,36 @@
         }, 5000);
     }
 
-    function closeTheme(restoreFocus = false) {
-        const menu = byId('theme-menu');
-        if (!menu || menu.hidden) return;
-        menu.hidden = true;
-        byId('theme-toggle')?.setAttribute('aria-expanded', 'false');
-        if (restoreFocus) byId('theme-toggle')?.focus();
+    const settingsButton = byId('settings-toggle');
+    const settings = byId('reading-options');
+    function closeSettings(restoreFocus = false) {
+        if (settings.hidden) return;
+        settings.hidden = true;
+        settingsButton.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) settingsButton.focus({ preventScroll: true });
     }
+    settingsButton.addEventListener('click', () => {
+        if (!settings.hidden) return closeSettings(true);
+        settings.hidden = false;
+        settingsButton.setAttribute('aria-expanded', 'true');
+        settings.scrollTop = 0;
+    });
+    byId('settings-close').addEventListener('click', () => closeSettings(true));
+    for (const type of ['click', 'focusin']) {
+        document.addEventListener(type, event => {
+            if (!event.target.closest('.reading-settings')) closeSettings();
+        });
+    }
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !settings.hidden) {
+            event.preventDefault();
+            closeSettings(true);
+        }
+    });
 
     function openDialog(dialog, focusTarget, opener = document.activeElement) {
         if (!dialog) return;
-        closeTheme();
+        closeSettings();
         for (const other of dialogs) {
             if (other !== dialog && other.open) closeDialog(other, false);
         }
@@ -121,7 +140,7 @@
             if (ancestor.tagName === 'DETAILS') ancestor.open = true;
         }
         dialogs.forEach((dialog) => closeDialog(dialog, false));
-        closeTheme();
+        closeSettings();
         if (push && hashId(location.hash) !== id) {
             try {
                 history.pushState(null, '', '#' + encodeURIComponent(id));
@@ -560,72 +579,7 @@
     document.addEventListener('toggle', scheduleReading, true);
     document.addEventListener('guide-progress-change', scheduleReading);
 
-    /* The visible menu delegates theme persistence to the existing native select. */
     const themeSelect = byId('theme');
-    const themeToggle = byId('theme-toggle');
-    const themeMenu = byId('theme-menu');
-    function syncThemeMenu() {
-        const value = themeSelect?.value || 'system';
-        all('[data-theme-value]', themeMenu || document.createElement('div')).forEach((button) => {
-            const checked = button.dataset.themeValue === value;
-            button.setAttribute('aria-checked', String(checked));
-            button.tabIndex = checked ? 0 : -1;
-            if (checked && themeToggle) {
-                const icon = button.querySelector('.ui-icon') || button.querySelector('svg');
-                if (icon) themeToggle.replaceChildren(icon.cloneNode(true));
-            }
-        });
-        themeToggle?.setAttribute('aria-label', 'Appearance: ' + value);
-    }
-    function openTheme() {
-        if (!themeMenu) return;
-        themeMenu.hidden = false;
-        themeToggle?.setAttribute('aria-expanded', 'true');
-        themeMenu.querySelector('[aria-checked="true"]')?.focus();
-    }
-    themeToggle?.addEventListener('click', () =>
-        themeMenu?.hidden ? openTheme() : closeTheme(true),
-    );
-    themeToggle?.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-            event.preventDefault();
-            openTheme();
-        }
-    });
-    all('[data-theme-value]', themeMenu || document.createElement('div')).forEach((button) =>
-        button.addEventListener('click', () => {
-            if (!themeSelect) return;
-            themeSelect.value = button.dataset.themeValue;
-            themeSelect.dispatchEvent(new Event('change', { bubbles: true }));
-            syncThemeMenu();
-            closeTheme(true);
-        }),
-    );
-    themeSelect?.addEventListener('change', syncThemeMenu);
-    themeMenu?.addEventListener('keydown', (event) => {
-        const buttons = all('[data-theme-value]', themeMenu);
-        const current = buttons.indexOf(document.activeElement);
-        if (event.key === 'Escape') {
-            event.preventDefault();
-            closeTheme(true);
-        } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-            event.preventDefault();
-            const next =
-                event.key === 'Home'
-                    ? 0
-                    : event.key === 'End'
-                      ? buttons.length - 1
-                      : (current + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) %
-                        buttons.length;
-            buttons[next]?.focus();
-        }
-    });
-    document.addEventListener('click', (event) => {
-        if (!event.target.closest('.appearance')) closeTheme();
-    });
-    document.addEventListener('focusin', (event) => {
-        if (!event.target.closest('.appearance')) closeTheme();
-    });
     window.addEventListener('storage', (event) => {
         if (
             event.key === 'modeling-atlas-theme' &&
@@ -634,10 +588,10 @@
         ) {
             themeSelect.value = event.newValue;
             document.documentElement.dataset.theme = event.newValue;
-            syncThemeMenu();
+            themeSelect.dispatchEvent(new Event('change'));
         }
     });
-    syncThemeMenu();
+
 
     document.addEventListener('keydown', (event) => {
         const editable = event.target.closest(
@@ -718,7 +672,7 @@
                 byId('alt').textContent =
                     button.dataset.scene === 'cafe'
                         ? 'A café with a striped awning, espresso counter and outdoor tables.'
-                        : 'The customer places an order. A barista prepares the drink using the ingredients shown.';
+                        : 'A customer places an order with a barista. The order includes a drink linked to its ingredients.';
         }),
     );
 
@@ -948,3 +902,8 @@
             navigateTo(hashId(initialHash), { push: false, smooth: false });
     });
 })();
+
+// Show the chapter controls once the cover has left the viewport.
+new IntersectionObserver(([entry]) => {
+    document.querySelector('.site-header').classList.toggle('reading', entry.boundingClientRect.bottom < 0);
+}).observe(document.querySelector('.welcome'));

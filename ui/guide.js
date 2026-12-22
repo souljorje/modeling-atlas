@@ -212,7 +212,7 @@ function renderProgress() {
     if ($('header-progress-bar')) width('header-progress-bar', (count / guideIds.length) * 100);
     const next = guideIds.find((id) => !done.has(id));
     $('resume-guide').href = `#${next || guideIds[0]}`;
-    $('resume-guide').textContent =
+    $('resume-guide').firstElementChild.textContent =
         count === guideIds.length
             ? 'Revisit the guide'
             : count

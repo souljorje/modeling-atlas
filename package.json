@@ -10,7 +10,12 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 bun --bun astro build",
     "preview": "bun run build && bun run server.mjs",
-    "start": "bun run server.mjs"
+    "start": "bun run server.mjs",
+    "deploy": "bun scripts/deploy.mjs",
+    "motion:preview": "python3 -m http.server 8080 --directory motion --bind 127.0.0.1",
+    "motion:film": "bash motion/render.sh film",
+    "motion:og": "bash motion/render.sh og",
+    "motion:all": "bun run motion:og && bun run motion:film"
   },
   "dependencies": {
     "astro": "7.5.2",

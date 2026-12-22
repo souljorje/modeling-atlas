@@ -1,0 +1,100 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Instrument;src:url(sans.woff2);font-weight:100 900}
+body{margin:0;background:#fafaf8;color:#101010;font-family:Instrument,sans-serif}
+main{overflow:hidden;width:1200px;height:630px}
+svg{display:block;fill:currentColor;letter-spacing:-.064em;font-weight:500}
+</style>
+<script src="gsap.min.js"></script>
+<main id="words" data-composition-id="words" data-width="1200" data-height="630" data-start="0" data-duration="5" data-fps="60">
+<canvas width="1200" height="630"></canvas></main>
+<script>
+const $=s=>document.querySelector(s),words=['products','software','systems','anything'],span=63,total=300;
+let frame=0;
+const cv=$('canvas'),c=cv.getContext('2d'),black='#101010',white='#fafaf8';
+const clamp=x=>Math.min(1,Math.max(0,x)),lerp=(a,b,t)=>a+(b-a)*t;
+function ease(t){
+ const x=clamp(t);return x*x*x*(10+x*(-15+6*x))
+}
+function font(size,ctx=c){
+ ctx.font='500 '+size+'px Instrument, Arial, sans-serif';
+ ctx.letterSpacing=(-.064*size)+'px';
+}
+function text(s,x,y,size,color=black){
+ font(size);c.fillStyle=color;c.fillText(s,x,y);
+}
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function clip(x,y,w,h,fn){
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();c.restore()
+}
+function logo(x,y,k,color){
+ c.save();c.translate(x,y);c.scale(k,k);c.strokeStyle=color;c.lineWidth=2.3;c.lineJoin='round';
+ c.stroke(new Path2D('M0 -17 18 -7 0 3 -18 -7Z M-18 0 0 10 18 0 M-18 7 0 17 18 7'));c.restore()
+}
+function brand(col){logo(74,65,1,col);text('Modeling Atlas',106,76,32,col)}
+const width=(s,size)=>{font(size);return c.measureText(s).width};
+function layout(s,heading=false){
+ const size=Math.min(244,1135/width(s,180)*180);
+ return {s,x:28,size,y:heading?302:486+(size-180)*.68}
+}
+function print(o,col){text(o.s,o.x,o.y,o.size,col)}
+const clouds=new Map();
+function cloud(o){
+ const key=o.s+o.x+o.size;if(clouds.has(key))return clouds.get(key);
+ const buf=document.createElement('canvas');buf.width=600;buf.height=315;
+ const ctx=buf.getContext('2d',{willReadFrequently:true});ctx.scale(.5,.5);font(o.size,ctx);ctx.fillText(o.s,o.x,o.y);
+ const pixels=ctx.getImageData(0,0,600,315).data,pts=[];
+ for(let x=0;x<600;x+=3)for(let y=146;y<315;y+=3)if(pixels[(y*600+x)*4+3]>112)pts.push([x*2-1.75,y*2-1.75]);
+ if(clouds.size>=8)clouds.delete(clouds.keys().next().value);
+ clouds.set(key,pts);return pts
+}
+function morph(a,b,k,col){
+ k=clamp(k);const A=cloud(a),B=cloud(b),count=Math.max(A.length,B.length);
+ if(!A.length||!B.length)return print(k<.5?a:b,col);
+ c.save();c.globalAlpha=Math.min(1,Math.min(k,1-k)*5);c.fillStyle=col;
+ for(let j=0;j<count;j++){
+  const u=A[Math.floor(j*A.length/count)],v=B[Math.floor(j*B.length/count)];
+  c.fillRect(lerp(u[0],v[0],k),lerp(u[1],v[1],k),6.2,6.2)
+ }
+ c.globalAlpha=1-c.globalAlpha;print(k<.5?a:b,col);c.restore()
+}
+function drawPair(i,j,t){
+ brand(black);print(layout('Model',true),black);
+ const from=layout(words[i]),to=layout(words[j]);
+ if(t<=0||i===j)return print(from,black);
+ if(t>=1)return print(to,black);
+ clip(0,312,1200,318,()=>morph(from,to,ease(t),black))
+}
+// All motion is periodic in the normalized loop time, including when scrubbing.
+function ambient(u){
+ const a=Math.PI*2*u;
+ c.save();c.fillStyle=black;
+ for(let y=15;y<650;y+=48)for(let x=24;x<1220;x+=48){
+  const v=(1+Math.cos(a-2*Math.PI*(x+y*.6)/1250))/2;
+  c.globalAlpha=.13+.23*v;c.beginPath();c.arc(x,y,1.45+1.45*v*v,0,2*Math.PI);c.fill()
+ }
+ c.restore()
+}
+function invert(y,h){
+ c.save();c.globalCompositeOperation='difference';box(0,Math.round(y),1200,Math.round(h),'#fff');c.restore()
+}
+
+function draw(){
+ const f=Math.floor(frame)%total,end=words.length-1,i=Math.min(end,Math.floor(f/span));
+ c.clearRect(0,0,1200,630);box(0,0,1200,630,white);ambient(f/total);
+ if(i<0){brand(black);print(layout('Model',true),black)}
+ else if(i<end)drawPair(i,i+1,clamp((f-(i+1)*span+24)/24));
+ else{
+  const r=f-total+111;
+  drawPair(end,0,clamp((r-87)/24));
+  if(r>=9&&r<57){
+   const h=Math.round(630*ease((r-9)/24));invert(630-h,h)
+  }else if(r>=57&&r<81)invert(0,630*(1-ease((r-57)/24)))
+ }
+
+}
+const clock={frame:0};
+function paint(){frame=Math.round(clock.frame);draw()}
+paint();document.fonts.ready.then(()=>{clouds.clear();paint()});
+window.__timelines={words:gsap.timeline({paused:true}).to(clock,{frame:300,duration:5,ease:'none',onUpdate:paint})};
+</script>

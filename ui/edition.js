@@ -18,6 +18,23 @@
             apply();
         });
     }
+    // Reuse the stored values and change handlers for each segmented selector.
+    for (const group of document.querySelectorAll('.choices[data-select]')) {
+        const select = document.getElementById(group.dataset.select);
+        for (const option of select.options) {
+            const choice = document.createElement('button');
+            choice.type = 'button';
+            choice.textContent = option.textContent;
+            choice.addEventListener('click', () => {
+                select.value = option.value;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            const sync = () => choice.setAttribute('aria-pressed', String(option.selected));
+            select.addEventListener('change', sync);
+            sync();
+            group.append(choice);
+        }
+    }
     function apply() {
         document.documentElement.dataset.depth = depth.value;
         route.hidden = !goal.value;

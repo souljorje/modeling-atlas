@@ -2,13 +2,13 @@ import sharp from 'sharp';
 import { pages } from '../../metadata.mjs';
 import { scene } from '../../../ui/scene.mjs';
 
-export const getStaticPaths = () => Object.keys(pages).map(key => ({params: {key}}));
+export const getStaticPaths = () => Object.keys(pages).filter(key => key !== 'atlas').map(key => ({params: {key}}));
 export async function GET({ params }) {
     const { headline, label } = pages[params.key];
     const cafe = scene().split('<g class="abstract">')[0]
         .replace('<svg ', '<svg x="552" y="66" width="670" height="490" ')
         .replace(/var\(--scene-(\d+)\)/g, (_, n) => 'rgb(' + [n,n,n].join(',') + ')') + '</svg>';
-    const size = { atlas: 112, guide: 74, illustrations: 87 }[params.key];
+    const size = { guide: 74, illustrations: 87 }[params.key];
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
         font-family="Arial, sans-serif" fill="#191919" color="#191919">
         <rect width="1200" height="630" fill="#fbfbfb"/>

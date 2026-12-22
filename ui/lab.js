@@ -17,6 +17,8 @@
         };
         for (const [name, value] of Object.entries(facts))
             document.querySelector('[data-fact="' + name + '"]').textContent = value;
+        for (const element of document.querySelectorAll('.drawing [data-milk]'))
+            element.style.display = recipe.milk ? '' : 'none';
         const structure = document.querySelectorAll('[data-plate="structure"] span');
         structure[1].textContent = 'Order ' + order;
         structure[2].textContent = s.drink;

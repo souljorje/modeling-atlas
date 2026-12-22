@@ -189,11 +189,14 @@ export function render(guide) {
     let html = expand(page + read('ui/dialogs.html'));
     const examples = (html.match(/class="[^"]*\bdemo(?: |")/g) || []).length;
     html = html
+        .replace(/<b>\d+<\/b> <span>interactive examples/, `<b>${examples}</b> <span>interactive examples`)
+        .replace(/<b>\d+<\/b> <span>concepts/, `<b>${terms.length}</b> <span>concepts`)
+        .replace(/<b>\d+<\/b> <span>topics/, `<b>${order.length}</b> <span>topics`)
         .replace(/\d+ interactive examples/, examples + ' interactive examples')
         .replace(/\d+ concepts/g, terms.length + ' concepts')
         .replace(/\d+ topics/g, order.length + ' topics');
     assert.equal((html.match(/class="section(?: lesson-topic)?" /g) || []).length, order.length);
-    const styles = ['base', 'guide', 'shared', 'edition']
+    const styles = ['base', 'guide', 'shared', 'edition', 'swiss']
         .filter((k) => guide || k !== 'guide')
         .map((k) => read('ui/' + k + '.css'))
         .join('\n');

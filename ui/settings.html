@@ -1,8 +1,29 @@
-<section class="preferences" aria-label="Reading options">
-<label>Reading depth <select id="depth"><option value="simple">Simple</option><option value="standard" selected>Standard</option><option value="formal">Formal</option></select><slot name="icon-nav-arrow-right"></slot></label>
-<label>Explore by goal <select id="goal"><option value="">All topics</option></select><slot name="icon-nav-arrow-right"></slot></label>
-<div id="itinerary" hidden>
-<label><input type="checkbox" id="skip-basics"> I know the foundations</label>
-<nav aria-label="Suggested reading order"></nav>
+<div class="reading-settings">
+    <button id="settings-toggle" class="icon-button" type="button" aria-label="Reading settings" title="Reading settings" aria-controls="reading-options" aria-expanded="false">
+        <slot name="icon-settings"></slot>
+    </button>
+    <section id="reading-options" class="preferences" aria-labelledby="settings-title" hidden>
+        <div class="settings-head">
+            <h2 id="settings-title">Reading settings</h2>
+            <button type="button" class="icon-button" id="settings-close" aria-label="Close reading settings"><slot name="icon-xmark"></slot></button>
+        </div>
+        <div>
+            <span id="depth-label">Reading depth</span>
+            <select id="depth" hidden aria-labelledby="depth-label"><option value="simple">Simple</option><option value="standard" selected>Standard</option><option value="formal">Formal</option></select>
+            <div class="choices" role="group" aria-labelledby="depth-label" data-select="depth"></div>
+        </div>
+        <div>
+            <label for="goal">Explore by goal</label>
+            <div class="goal-field"><select id="goal"><option value="">All topics</option></select><slot name="icon-nav-arrow-right"></slot></div>
+            <div id="itinerary" hidden>
+                <label><input type="checkbox" id="skip-basics"> I know the foundations</label>
+                <nav aria-label="Suggested reading order"></nav>
+            </div>
+        </div>
+        <div>
+            <span id="appearance-label">Appearance</span>
+            <select id="theme" hidden aria-labelledby="appearance-label"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+            <div class="choices" role="group" aria-labelledby="appearance-label" data-select="theme"></div>
+        </div>
+    </section>
 </div>
-</section>

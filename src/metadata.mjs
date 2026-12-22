@@ -26,8 +26,8 @@ export function metadata(key, site) {
     const page = pages[key];
     const absolute = path => new URL(path, site).href;
     const url = absolute(page.path);
-    const image = absolute('/social/' + key + '.png');
-    const alt = page.headline.join(' ') + ' — ' + page.label + ' with an isometric neighborhood café';
+    const image = absolute('/social/' + key + (key === 'atlas' ? '.png?v=anything' : '.png'));
+    const alt = key === 'atlas' ? 'Modeling Atlas — Model anything' : page.headline.join(' ') + ' — ' + page.label + ' with an isometric neighborhood café';
     const website = { '@type': 'WebSite', '@id': absolute('/#website'), url: absolute('/'),
         name: 'Modeling Atlas', inLanguage: 'en' };
     const picture = { '@type': 'ImageObject', '@id': image + '#image', contentUrl: image,
