@@ -43,6 +43,7 @@ These are questions. Nothing is chosen.
 - [How small the conceptual model can be](./conceptual-model.md) - Open questions about shared constraints, complex facts, concepts versus instances and sources.
 - [Which modeling tool to use](./modeling-tool.md) - Whether an existing tool should carry the model is open, and no dependency is approved.
 - [How broad the implementation reference should be](./implementation-reference.md) - Whether patterns such as Actor, Decider and CQRS belong beside technologies is open.
+- [How Learn lessons and figures should work](./learn-lessons-and-figures.md) - Whether lessons should let readers predict an answer from a figure, then change one condition, is open.
 
 ## Life cycle
 
