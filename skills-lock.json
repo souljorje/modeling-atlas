@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "agentic-markdown": {
+      "commit": "f0892de7eb0ba0b624bbedc0ef878d4de02a5690",
+      "computedHash": "dca45aa9f25eedc1d0e7800b3bf1427a8f8f5fbfb82f51d71ffe7208bfe136e6",
+      "skillPath": "skills/agentic-markdown/SKILL.md",
+      "source": "souljorje/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
