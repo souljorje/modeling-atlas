@@ -10,14 +10,14 @@ generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 
 ## What you need
 
-- Bun. `package.json` pins `bun@1.5.0` and asks for 1.5.0 or newer. CI reads the version from that file.
+- Bun, in the version that `package.json` sets in `packageManager` and `engines`. CI reads it from that file.
 - For motion work only: Node.js and FFmpeg. `motion/README.md` gives the versions.
 
 The quick start in `README.md` installs, builds and previews the site.
 
 ## Edit with the dev server
 
-`bun run dev` starts Astro with live reload. The Learn page, hidden on the published site, opens at `/guide.html` here.
+Under `bun run dev`, the Learn page, hidden on the published site, opens at `/guide.html`.
 
 The build reads many source files with `readFileSync`, and some only once when the server starts. Examples are `content/topics.json` and the stylesheets. If an edit does not show, restart `bun run dev`.
 

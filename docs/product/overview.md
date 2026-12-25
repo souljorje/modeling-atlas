@@ -29,7 +29,7 @@ Both draw on the same knowledge. The published site currently shows the Referenc
 
 ## The café
 
-One neighborhood café makes the ideas concrete. You follow an order from the counter to the first sip. A small executable model of the café runs through the definitions, examples and illustrations.
+One neighborhood café makes the ideas concrete. You follow an order from the counter to the first sip.
 
 ## What it is not
 

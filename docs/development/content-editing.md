@@ -34,6 +34,8 @@ Each item has one source. Change it there and the build updates every place that
 | Cover scene and drawing components | `src/illustrations/scene.mjs` and `src/illustrations/plates.mjs` |
 | Page titles, descriptions and social card text | `src/build/metadata.mjs` |
 
+A goal's reading route is built from `content/routes.json` by following the prerequisites of each topic the goal names.
+
 ## IDs
 
 Keep IDs stable. The same word can have different senses in different topics, so links point to scoped IDs, not to words. A term ID starts with its topic key, as in `structure-entity`. Use lowercase letters, numbers and hyphens.

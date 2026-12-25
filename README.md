@@ -2,92 +2,21 @@
 
 Explore the building blocks of modeling through one neighborhood café. One small executable café runs through its definitions, examples and illustrations.
 
-The ten-chapter Learn page is hidden while it is being improved. It still opens at `/guide.html` in `bun run dev`. To publish it, set `showGuide` to `true` in `src/build/metadata.mjs`.
+## Quick start
 
-## Read it
+With Bun 1.5.0:
 
-With Bun 1.5.0, run `bun install --frozen-lockfile`, `bun run build` and `bun run preview`, then visit [the Atlas](http://localhost:4321/). Astro builds the pages and four exports. Alternatively run `bun run build` and open `dist/index.html`. Keep the generated files, assets and illustrations directories together. Any static host can serve the contents of `dist`.
+```sh
+bun install --frozen-lockfile
+bun run build
+bun run preview
+```
 
-Use `bun run dev` for editing with Astro live reload. To opt out of Astro telemetry on your machine, run `bun astro telemetry disable` once.
+Then open http://localhost:4321/. To edit with live reload, run `bun run dev` instead.
 
-## Publish to Surge
+## Documentation
 
-Run `bun run deploy`. It builds the site and uploads `dist/` to https://modeling-atlas.surge.sh. Surge asks you to sign in the first time. Pushes to `main` deploy the same way through GitHub Actions.
+Start at [the documentation index](docs/index.md).
 
-To use another domain, change it in `astro.config.mjs` and in the `deploy` command in `package.json`.
-
-## Motion sources
-
-`motion/` is one [HyperFrames](https://hyperframes.heygen.com) project. Run `bun run motion:preview` to open it in HyperFrames Studio. Edit [the OG loop](motion/index.html) or [the project film](motion/assets/film.js), then render with `bun run motion:og` or `bun run motion:film`. See [the motion notes](motion/README.md) for exports and music. Rendering is independent of deployment. Only approved exports in public/social ship with the site.
-
-Switch **Café / Model** on the cover. Under **Structure**, choose a latte. **Behavior** lets you make it. Inspect the quantities in **Time**, disconnect the sensor in **Knowledge**, and see how many more drinks you can make in **Simulation, planning and optimization**. The model on the cover reflects the current order. Each page load starts a fresh shift. Only the Guide’s progress and theme use local storage.
-
-## Folders
-
-| Folder | Holds |
-| --- | --- |
-| content | What the site says: topics, chapters, notes and diagrams |
-| src | How the site works. pages has one file per URL, build assembles them, and browser holds the scripts that visitors run |
-| motion | The HyperFrames project for the preview GIF and films |
-| public | Files copied to the site unchanged |
-
-## Edit once
-
-| Change | Source |
-| --- | --- |
-| Title, question and introduction | [Topic Markdown](content/topics) |
-| Definition or example | [Topics](content/topics.json) |
-| Select the Guide’s short list | The topic’s focus array of term IDs |
-| Change reference order | [Reading path](content/path.json) |
-| Classify a topic under several dimensions | [Axes](content/axes.json) |
-| Add a comparison | [Comparisons](content/comparisons.json) uses title, explanation and term IDs |
-| Technology mapping | [Appendix](content/technologies.json) |
-| Chapter prose and topic placement | [Chapters](content/chapters), [Guide shell](src/templates/guide.html) |
-| Header on every page | [Markup](src/build/header.mjs), [behavior](src/browser/header.js) |
-| Chapter quizzes and saved progress | [Guide behavior](src/browser/guide.js) |
-| Illustrations and supporting notes | [Illustrations](content/plates.json), [Notes](content/notes) |
-| Recipe, rules or action | [Café model](src/cafe/cafe.mjs) |
-| Another view of a café shift | [Lab](src/browser/lab.js) and the labs mapping in [publisher](src/build/publication.mjs) |
-| Isometric cover and chapter illustrations | [Scene](src/illustrations/scene.mjs), [Illustration components](src/illustrations/plates.mjs) |
-| Simple and formal explanations | [Depth](content/depth.json) |
-| Labeled concept edges | [Relations](content/relations.json) |
-| Goals and prerequisites | [Routes](content/routes.json) |
-
-Keep IDs stable. A term can appear in different contexts with different senses, so links use scoped IDs instead of matching words. Use lowercase letters, numbers and hyphens. Add a term with id, name, meaning and example. The build supplies its searchable row, panel and permalink. To add a whole topic, add the topic record, classify it, put it in the path, create its art and notes and include a topic slot in one Guide chapter. Keep technology last.
-
-The HTML fragments are trusted editorial source. The static renderer escapes text fields. It resolves named slots at build time. Reading order and taxonomy are independent. Future projections can consume the JSON and import the pure café functions without parsing rendered pages. Keep additional depth levels and relationship types keyed by the same IDs.
-
-## Automatic deployment
-
-Pushes to `main` and manual runs on `main` publish the completed build to [Modeling Atlas](https://modeling-atlas.surge.sh/). Pull requests only build and upload the artifact. The deployment fails if the token is missing.
-
-1. Sign in locally with `bun x --bun surge@0.59.0 login` using the account that manages this domain.
-2. Run `bun x --bun surge@0.59.0 tokens add --domain modeling-atlas.surge.sh -m "Modeling Atlas GitHub Actions"`.
-3. Save the printed value as the [repository Actions secret](https://github.com/souljorje/modeling-atlas/settings/secrets/actions/new) named `SURGE_TOKEN`.
-4. For the first publish, select **Run workflow** on [the workflow page](https://github.com/souljorje/modeling-atlas/actions/workflows/check.yml) with `main` selected. Later pushes deploy automatically.
-
-## Publication
-
-Run `bun run build` to generate the site. CI installs from the frozen lockfile, builds and uploads `dist/`. The build retains content and link checks.
-
-Canonical links, social image URLs, JSON-LD, robots.txt and sitemap.xml use the `site` address in `astro.config.mjs`. Social previews require public access to the pages and their PNGs.
-
-Edit page descriptions and social card text in `src/build/metadata.mjs`. The shared head lives in `src/layouts/Head.astro`. Astro generates the PNGs from the café artwork at build time. It also renders favicon.ico, the PNG icons and site.webmanifest from `public/favicon.svg`.
-
-- The shared shift is a deterministic teaching simulation. History can branch after stepping back. Reset clears only this shift. The stock-transfer, approval and other focused experiments use independent scenarios.
-
-## Visual assets
-
-The cover is generated SVG. Diagrams, icons, controls and content are included in each HTML file. Repeated icons and illustrations are defined once per page and reused through `src/build/sprite.mjs`. Each page loads one stylesheet and one deferred script from `assets/`, named by content hash in `src/build/assets.mjs`. Google Fonts supplies Instrument Sans and IBM Plex Mono. Their font-face rules live in `src/styles/fonts.css`. [Iconoteka](https://iconoteka.com/) icons are included under the [MIT license](src/illustrations/ICONOTEKA-LICENSE).
-
-Use Iconoteka in the light weight for interface actions. Icons are filled paths in `src/illustrations/icons.json`. Plus, minus and close use the regular weight at 75% so their lines match. To illustrate a chapter, select three objects and short labels in plates.json. Use the shared viewBox, outline and grayscale tokens in plates.mjs. Keep the ground transparent. Use silhouettes and shading. Keep words and values in captions so they can change with the café. Inspect new drawings in both themes at the 390px mobile width. The [gallery](src/pages/illustrations.astro) and its standalone SVG downloads use the same [drawing library](src/illustrations) as both editions.
-
-Edit diagrams in [content/diagrams](content/diagrams) using Mermaid flowchart LR syntax. [Pele](https://github.com/obsidianmd/pele) renders both LR and TB layouts during the Astro build. The layout with the smaller width is selected below 721px and the zoom dialog copies the visible variant. Keep precise diagrams separate when the shape of a relationship matters. The opening scene and illustrations need no external assets.
-
-## Content and projections
-
-Each topic Markdown file starts with a title on an H1 line, a question on an H2 line and an introduction. The first two lines supply plain text fields. The body supports Markdown. Add matching entries in depth.json and plates.json. The Astro layout loads the two editions from the same renderer. Only trusted editorial content is compiled.
-
-Simple mode brings examples forward, Standard shows the glossary and Formal adds topic-level precision. Routes are produced by traversing prerequisites for each selected goal. The concept panel reads curated directed relationships and falls back to topic membership. These are editorial links, not automatic logical entailments.
-
-Astro also emits atlas.md, concepts.csv, atlas.json and graph.json. Publish the complete dist directory. The graph represents topics, concept membership and named relationships. Changes to the what-if selector are evaluated against a copy of the current state and never committed to the timeline.
+- [Product](docs/product/index.md): what the Atlas is, what it offers today and which decisions are not built yet.
+- [Development](docs/development/index.md): setup, architecture, content editing, visual assets and publishing.
