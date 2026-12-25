@@ -10,6 +10,7 @@
     "dev": "bun --bun astro dev",
     "build": "bun --bun astro build",
     "preview": "bun --bun astro preview",
+    "docs:check": "bun .agents/skills/agentic-markdown/scripts/lint.mjs docs",
     "deploy": "bun run build && bun x --bun surge@0.59.0 ./dist modeling-atlas.surge.sh",
     "hyperframes": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.61",
     "motion:preview": "bun run hyperframes preview motion",
