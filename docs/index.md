@@ -16,6 +16,6 @@ Start here. Each page covers one subject and links to what it depends on.
 - [Development](./development/index.md) - How the repository works: setup, structure, content, visuals and publishing.
   - [Set up the project](./development/setup.md) - What to install, how to run the site while editing and how to check a change.
   - [Architecture](./development/architecture.md) - How content and code become the published pages, and what the build checks.
-  - [Edit content](./development/content-editing.md) - Which file holds each kind of content, and how to add terms, topics and chapters.
+  - [Edit content](./development/content-editing.md) - Which file holds each kind of content, café recipes and rules included, and how to add terms, topics and chapters.
   - [Visual assets](./development/visual-assets.md) - Where drawings, icons, diagrams, fonts, social images and films come from.
   - [Publishing](./development/publishing.md) - How the site reaches the web, by hand or from GitHub, and how to show the Learn page.

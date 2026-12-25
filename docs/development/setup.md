@@ -31,7 +31,7 @@ To turn off Astro telemetry on your machine, run `bun astro telemetry disable` o
 
 ## Check a change
 
-The repository has no test suite or code linter. `bun run build` checks content and links while it builds. [Architecture](./architecture.md#what-the-build-checks) lists the checks.
+The repository has no test suite or code linter. `bun run build` checks content and same-page links while it builds. [Architecture](./architecture.md#what-the-build-checks) lists the checks.
 
 After changing this documentation, run `bun run docs:check`.
 

@@ -21,10 +21,6 @@ Do reusable approaches such as the Actor model, the Decider pattern and CQRS bel
 
 **Proposed categories:** modeling languages, formalisms, methodologies, architectural patterns, behavioral patterns, computational models and tools. Check them for overlap first.
 
-## Status
-
-Open. Nothing is chosen.
-
 ## Related
 
 - [Verified technology appendix](./technology-appendix.md) - Holds the settled rules for technology entries.

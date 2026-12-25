@@ -27,10 +27,6 @@ No option has been selected.
 
 The author's record holds a proposal to test any candidate on the same small cases: one meaning used in two places, one name with two meanings, a fact with several roles, a later correction, and a factory example that replaces a café one without editing the concept. An earlier sketch of record types was for discussion only. It does not require each box to be stored separately.
 
-## Status
-
-Open. Nothing is chosen.
-
 ## Related
 
 - [Statement, evidence and inference details](./statement-and-inference-details.md) - Lists the postponed details that these questions touch.

@@ -1,7 +1,7 @@
 ---
 type: Decision
 title: Typed relationships and link coverage
-description: One collection of typed statements drives all links, with curated relation types and a review of unlinked concepts.
+description: One collection of typed statements drives all semantic links, with curated relation types and a review of unlinked concepts.
 tags: [settled, relationships, content-model]
 generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 ---
@@ -10,7 +10,7 @@ generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 
 ## Decision
 
-**Statements.** There is one collection of typed statements. A binary statement names a subject, a relation type and an object. Graph links are derived from it, and no second list of links is written by hand. Rules and claims can be statements without being forced into two-ended links. References in prose, classification and navigation are separate things.
+**Statements.** There is one collection of typed statements. A binary statement names a subject, a relation type and an object. Graph links are derived from it, and nobody writes a second list of semantic links. Rules and claims can be statements without being forced into two-ended links. References in prose, classification and navigation are separate things.
 
 **Relation types.** A curated list gives each type a stable identity and a clear meaning. It starts with subtype, instance, part, property, representation, dependency, constraint, input, output, realization, evidence, precedence and exploration. Use an existing term when it fits, and add a more precise one when needed. Re-check what each current link means. Two wordings of one relation can share a type. Different relations stay different even when they use the same verb.
 
@@ -24,7 +24,7 @@ Readers find more without arbitrary links and without a change to the reading pa
 
 ## Built when
 
-- One binary statement produces one link, and no other list of links exists.
+- One binary statement produces one link, and nobody authors a second list of semantic links. Derived outputs and navigation links are fine.
 - Every relation type has a stated meaning.
 - Coverage is reported by distinct meaning, and each unlinked concept is accounted for.
 

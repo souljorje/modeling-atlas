@@ -34,7 +34,7 @@ The icons are filled paths in `src/illustrations/icons.json`. A template places 
 
 Edit diagrams in `content/diagrams/` with Mermaid `flowchart LR` syntax. Pele renders each one during the build, left to right and top to bottom. Screens up to 720 px wide get the narrower of the two, and the zoom dialog copies the one on screen.
 
-A note shows its topic's diagram with a `<mermaid-chart label=\"...\">` tag. The interactive examples use the other diagrams, listed in `src/build/diagrams.mjs`.
+A note shows its topic's diagram with a `<mermaid-chart label="...">` tag. The interactive examples use the other diagrams, listed in `src/build/diagrams.mjs`.
 
 Keep a precise diagram separate when the shape of a relationship matters.
 

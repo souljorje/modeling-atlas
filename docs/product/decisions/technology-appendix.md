@@ -10,7 +10,7 @@ generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 
 ## Decision
 
-Review the whole current inventory.
+Review the whole current inventory, and compare it with the one that the original audit covered. No entry gets lost without a note.
 
 - Each entry has an ID, name, kind, purpose, source, references to concepts and one or more worked uses. What it does and where it stops can be written as ordinary text.
 - Give each independent technology its own entry, keep true aliases together and link related entries.
@@ -28,6 +28,7 @@ Readers can see each technology at work and where it fits.
 
 - Every entry is complete and has a checked source.
 - Exclusions are written down.
+- Each audited entry is still there or has a note.
 
 ## Related
 

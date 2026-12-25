@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Edit content
-description: Which file holds each kind of content, and how to add terms, topics and chapters.
+description: Which file holds each kind of content, café recipes and rules included, and how to add terms, topics and chapters.
 tags: [content, authoring, ids]
 generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 ---
@@ -48,14 +48,14 @@ Add `id`, `name`, `meaning` and `example` to the topic's `terms` in `content/top
 
 ## Add a topic
 
-1. Add the topic record to `content/topics.json`.
+1. Add the topic record to `content/topics.json`. A record with `terms` also needs a `focus` array of term IDs, or the Learn page fails to build.
 2. Write `content/topics/<topic>.md`.
 3. Write `content/notes/<topic>.html`.
 4. Classify it in `content/axes.json`.
 5. Place it in `content/path.json`. Keep `technology-atlas` last.
 6. Add its two texts to `content/depth.json`.
 7. Choose three drawings for it in `content/plates.json`.
-8. Add `<slot name=\"topic-<topic>\"></slot>` to one chapter in `content/chapters/`.
+8. Add `<slot name="topic-<topic>"></slot>` to one chapter in `content/chapters/`.
 
 Without step 8 the published build still passes while the Learn page is hidden, but the Learn page fails to build.
 

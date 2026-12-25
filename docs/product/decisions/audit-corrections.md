@@ -30,7 +30,7 @@ The author approved correcting what the audit found wrong or unclear.
 ## Built when
 
 - Each correction is visible in the content.
-- No other text contradicts it.
+- No example that the agreed work touches contradicts it. Mismatches elsewhere are logged, not fixed.
 
 ## Related
 

@@ -19,7 +19,7 @@ On `main`, for pushes and manual runs, it then publishes with `bun run deploy`. 
 ### Set up the token
 
 1. Sign in locally with `bun x --bun surge@0.59.0 login`, using the account that manages the domain.
-2. Run `bun x --bun surge@0.59.0 tokens add --domain modeling-atlas.surge.sh -m \"Modeling Atlas GitHub Actions\"`.
+2. Run `bun x --bun surge@0.59.0 tokens add --domain modeling-atlas.surge.sh -m "Modeling Atlas GitHub Actions"`.
 3. Save the printed value as the [repository Actions secret](https://github.com/souljorje/modeling-atlas/settings/secrets/actions/new) named `SURGE_TOKEN`.
 4. For the first publish, select **Run workflow** on [the workflow page](https://github.com/souljorje/modeling-atlas/actions/workflows/check.yml) with `main` selected. Later pushes publish automatically.
 

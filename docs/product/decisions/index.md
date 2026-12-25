@@ -10,11 +10,11 @@ The author has made these choices. Each page says how to tell that the choice is
 
 - [Content records and their source files](./content-records.md) - Concepts own meaning, placements own presentation, and each item has one source file.
 - [One definition for each meaning](./shared-definitions.md) - Share a definition where the meaning is the same, qualify distinct senses and settle the 29 repeated names.
-- [Typed relationships and link coverage](./typed-relationships.md) - One collection of typed statements drives all links, with curated relation types and a review of unlinked concepts.
+- [Typed relationships and link coverage](./typed-relationships.md) - One collection of typed statements drives all semantic links, with curated relation types and a review of unlinked concepts.
 - [Classification and browsing](./classification-and-browsing.md) - Classify concepts along several dimensions, apart from reading order, and let readers browse by them.
 - [New IDs without backward compatibility](./new-ids-without-compatibility.md) - The new knowledge model uses new domain-neutral IDs and keeps no old IDs, links or exports.
 - [Examples bound to domains](./examples-and-the-cafe.md) - Examples attach concepts to a domain, share state where connected and agree with the live café recipe.
-- [Plain and concise definitions](./plain-definitions.md) - Review every entry so that each definition is one short, universal sentence in general language.
+- [Plain and concise definitions](./plain-definitions.md) - Review every entry, making one short, universal sentence the default definition and noting each unavoidable exception.
 - [Content corrections from the audit](./audit-corrections.md) - Eight approved corrections to definitions and examples, from entailment to knowledge claims.
 - [Philosophy foundations and causal reasoning](./philosophy-and-causality.md) - Open with why people model, add three sourced historical threads and teach causal ideas across four topics.
 - [Representation and identity](./representation-and-identity.md) - A map example links symbols and granularity in Philosophy with identity over time in Structure.
@@ -33,7 +33,7 @@ These are postponed on purpose. Each page gives the narrower commitment that sti
 - [Statement, evidence and inference details](./statement-and-inference-details.md) - The encoding of complex statements, evidence, claim types and inference rules is postponed.
 - [Final list of classification dimensions](./classification-axes.md) - Which dimensions the classification will use, and how current ones map to them, is postponed.
 - [Wider editorial and art passes](./editorial-and-art-passes.md) - A programming-terms audit, more comparisons, a value-object sidebar and wider redrawing are postponed.
-- [Scenarios, other domains and new features](./scenarios-domains-and-features.md) - Scenario mechanics, a second domain, a broad redesign and features such as a graph explorer are postponed.
+- [Scenarios, other domains and new features](./scenarios-domains-and-features.md) - Scenario mechanics, a second domain and a broad redesign are postponed, and features such as a graph explorer are out of scope.
 - [New checks and delivery gates](./checks-and-delivery-gates.md) - An extra validation suite, a reporting policy and new CI or publication gates are postponed.
 
 ## Open
@@ -48,5 +48,6 @@ These are questions. Nothing is chosen.
 
 - When the author settles a question, update its page and its state tag, and move its entry here.
 - When a decision is built, move the lasting facts into the development or product pages. Then delete the page, its entry here and the links to it, all in one change.
-- A page records a choice. It is not a request to build it. The author has no preference about the order of building.
+- A page can hold several items. When one of them is built or settled, remove or move that item, and delete the page with its last item.
+- A page records a choice. It is not a request to build it.
 - "Built when" lists describe results to check. They do not ask for a new test suite.

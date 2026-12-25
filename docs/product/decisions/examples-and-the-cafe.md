@@ -21,6 +21,6 @@ Domain details can change without changing general knowledge.
 
 ## Built when
 
-- Changing example data changes that example only, and definitions stay intact.
+- Changing example data leaves every definition as it was, even when connected examples change together.
 - Every latte example agrees with the recipe.
 - Mismatches that were not fixed are logged.

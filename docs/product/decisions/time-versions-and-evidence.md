@@ -26,6 +26,7 @@ Readers can reconstruct an earlier decision from the versions, and see that miss
 
 ## Built when
 
-- A question about the delivery gets the right answer before the first record, between the record and the correction, and after the correction.
+- A question about the delivery gets the right answer before the first record, between the record and the correction, and from the correction on.
+- The corrected version is already the current one at the exact instant of the correction.
 - A corrected count never shows up as another delivery.
 - The evidence cases and the delivery lesson link to each other.

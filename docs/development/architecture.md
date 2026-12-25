@@ -38,7 +38,7 @@ Inside `src/`:
 The code calls the Reference page `atlas` and the Learn page `guide`.
 
 1. `src/pages/index.astro` and `src/pages/[guide].astro` use `src/layouts/Edition.astro`. The same renderer serves both.
-2. `src/build/publication.mjs` reads the edition's template, adds the dialogs and fills each `<slot name=\"...\">` with a header, topic, chapter, drawing or icon.
+2. `src/build/publication.mjs` reads the edition's template, adds the dialogs and fills each `<slot name="...">` with a header, topic, chapter, drawing or icon.
 3. `src/build/sprite.mjs` defines each used icon and drawing once per page.
 4. The renderer checks the finished page and fails the build on an error.
 
@@ -78,7 +78,7 @@ Keep it usable without the pages. New views can read the JSON data and import th
 - Each topic has two depth texts.
 - Goal routes name existing topics and have no prerequisite cycle.
 - Each drawing row has three illustrations, and each named icon exists.
-- The page has no duplicate anchor, broken internal link or unfilled slot, and it holds every topic and record.
+- The page has no duplicate anchor or unfilled slot, every same-page link (`href="#..."`) has its anchor, and every topic and record is there. Other internal links are not checked.
 
 The Learn page's checks run only when it is built, which by default means only in `bun run dev`.
 

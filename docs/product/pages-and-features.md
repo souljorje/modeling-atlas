@@ -34,7 +34,7 @@ From top to bottom:
 - **Reading bar** moves to the previous or next section and shows your progress.
 - **Concept panel** opens from a term. It shows the meaning, the café example, connections, comparisons and the other terms of the topic. A term without a labeled connection shows its topic instead.
 - **Reading depth**: *Simple* leads with a short explanation and the example, and hides the meaning column. *Standard* shows the introduction and the full glossary. *Formal* adds a precise statement to each topic.
-- **Explore by goal** suggests a reading order for a goal. You can skip the foundations.
+- **Explore by goal** suggests a reading order for a goal. If you know the foundations, you can skip Philosophy and Systems.
 - **Appearance**: system, light or dark.
 - **Diagrams** expand into a zoomable view. Each section has a copy-link button.
 
@@ -58,7 +58,7 @@ The site saves your theme, reading depth, chosen goal, the choice to skip founda
 
 ## Learn
 
-Learn is built but hidden. It has ten chapters, about two hours of reading in total. Each chapter has goals, interactive exercises or drawings and an optional knowledge check with explanations. You can mark chapters complete, reset progress and undo the reset. A topic there shows its key concepts first and folds the full table.
+Learn is available in development and left out of the published build. It has ten chapters, about two hours of reading in total. Each chapter has goals, interactive exercises or drawings and an optional knowledge check with explanations. You can mark chapters complete, reset progress and undo the reset. A topic there shows its key concepts first and folds the full table.
 
 ## Illustrations
 

@@ -18,7 +18,22 @@ An audit found 29 names that appear more than once. Each has an outcome.
 
 **One definition, with examples per topic**
 
-Adapter, Assumption, Contract, Entity resolution, Identity, Migration, Normalization, Optimization, Realization, Reconciliation, Reflection, Scheduling, Semantic diff, Simulation, Traceability, Transformation.
+- **Adapter:** show a physical and an informational case.
+- **Assumption:** set a calibration taken on trust beside one that was checked.
+- **Contract:** where they matter, spell out what goes in, what comes out, who owes what and what limits apply.
+- **Entity resolution:** weigh a shared code against a shared name as clues.
+- **Identity:** follow one batch through a change of label.
+- **Migration:** say what must not be lost when records move.
+- **Normalization:** keep it about how things are written down.
+- **Optimization:** pit a shorter wait against extra staff hours.
+- **Realization:** let both a person and a machine deliver one capability.
+- **Reconciliation:** make the gap visible first, then act on it.
+- **Reflection:** say each time what the system is looking at in itself.
+- **Scheduling:** let the examples bring out the limits on a plan.
+- **Semantic diff:** connect a change in shape with a change in behavior.
+- **Simulation:** trying a scenario is one step, and choosing from the result is another.
+- **Traceability:** walk from a requirement to what proves it, such as a test.
+- **Transformation:** show the rule that steers the change.
 
 **A shared core, with named distinctions**
 
@@ -33,7 +48,7 @@ Adapter, Assumption, Contract, Entity resolution, Identity, Migration, Normaliza
 **Individual outcomes**
 
 - **Aggregation:** one shared definition. Structural aggregation and data aggregation are named specializations.
-- **Event:** one definition. Its wording is fixed and the author has it.
+- **Event:** one definition, with Occurrence as a synonym here. Its wording is fixed and the author has it.
 - **Ontology:** separate, linked entries for the philosophical discipline and for an explicit domain ontology.
 - **Property:** two qualified senses, structural and verification.
 - **Synchronization:** one definition, explained by examples only. No named sub-entries.

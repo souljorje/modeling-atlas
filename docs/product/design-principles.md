@@ -14,11 +14,6 @@ generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 - **The example illustrates; it does not define.** The café makes ideas tangible. The intent is that another domain, such as a factory, could be explored without changing what the concepts mean. The site does not offer this today.
 - **Reading order and classification are separate.** Where a topic appears in the text says nothing about what kind of thing it is.
 - **Connections are curated.** Labeled links are editorial choices, not automatic logical conclusions.
-- **Classification is an editorial view.** It is not presented as a universal standard.
-
-## Examples
-
-- **Teach with small, honest simulations.** The interactive examples are simplified and local. They do not claim to control anything real.
 
 ## Look
 

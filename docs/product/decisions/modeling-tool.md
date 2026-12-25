@@ -23,10 +23,6 @@ These are proposals from the author's record. None is approved.
 
 **Proposed way to compare:** use the same examples for each. Look at authoring effort, handling of roles and constraints, generated outputs, lost information, JSON interoperability, build dependencies and upkeep. Show a useful difference before adding a tool. Choosing a tool does not settle the deferred statement details.
 
-## Status
-
-Open. Nothing is chosen.
-
 ## Related
 
 - [How small the conceptual model can be](./conceptual-model.md) - Sets the questions a tool would have to serve.

@@ -1,7 +1,7 @@
 ---
 type: Decision
 title: Plain and concise definitions
-description: Review every entry so that each definition is one short, universal sentence in general language.
+description: Review every entry, making one short, universal sentence the default definition and noting each unavoidable exception.
 tags: [settled, writing, terminology]
 generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 ---
