@@ -12,6 +12,7 @@ Start here. Each page covers one subject and links to what it depends on.
   - [Product overview](./product/overview.md) - What Modeling Atlas is for, who reads it and the two ways to read it.
   - [Pages and features](./product/pages-and-features.md) - What each page holds today and what readers can do on it.
   - [Design principles](./product/design-principles.md) - The rules that guide how the Atlas is written, built and drawn today.
+  - [Decisions](./product/decisions/index.md) - Settled, deferred and open choices that are not built yet.
 - [Development](./development/index.md) - How the repository works: setup, structure, content, visuals and publishing.
   - [Set up the project](./development/setup.md) - What to install, how to run the site while editing and how to check a change.
   - [Architecture](./development/architecture.md) - How content and code become the published pages, and what the build checks.
