@@ -91,7 +91,8 @@
 .concept-panel::backdrop {
     background: rgb(0 0 0/0.36);
 }
-html:has(.concept-panel[open]), body:has(.concept-panel[open]) {
+html:has(.concept-panel[open]),
+body:has(.concept-panel[open]) {
     overflow: hidden;
 }
 .concept-head {
@@ -99,7 +100,8 @@ html:has(.concept-panel[open]), body:has(.concept-panel[open]) {
     align-items: center;
     gap: 12px;
     flex: none;
-    padding: calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px var(--inset);
+    padding: calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px
+        var(--inset);
     border-bottom: 1px solid var(--line);
 }
 .concept-content {

@@ -1,394 +1,142 @@
 {
-  "philosophy": [
-    [
-      "cup",
-      "Drink"
+    "philosophy": [
+        ["cup", "Drink"],
+        ["recipe", "Recipe"],
+        ["costs", "Costs"]
     ],
-    [
-      "recipe",
-      "Recipe"
+    "systems": [
+        ["milk", "Ingredients"],
+        ["espresso", "Espresso machine"],
+        ["cup", "Drink"]
     ],
-    [
-      "costs",
-      "Costs"
+    "metamodeling": [
+        ["language", "Modeling language"],
+        ["form", "Order form"],
+        ["order", "Order 42"]
+    ],
+    "structure": [
+        ["person", "Customer"],
+        ["ticket", "Order 42"],
+        ["cup", "Cappuccino"]
+    ],
+    "semantics": [
+        ["espresso", "Espresso machine"],
+        ["machines", "Machines"],
+        ["equipment", "Equipment"]
+    ],
+    "constraints": [
+        ["milk", "100 ml left"],
+        ["required", "Need 150 ml"],
+        ["stop", "Blocked"]
+    ],
+    "behavior": [
+        ["milk", "2,000 ml"],
+        ["espresso", "Brew one"],
+        ["milk", "1,850 ml"]
+    ],
+    "coordination": [
+        ["order", "Take order"],
+        ["espresso", "Prepare"],
+        ["cup", "Serve"]
+    ],
+    "time": [
+        ["order", "09:00"],
+        ["espresso", "09:02"],
+        ["cup", "09:04"]
+    ],
+    "knowledge": [
+        ["milk", "Stock"],
+        ["meter", "Sensor"],
+        ["reading", "Reading"]
+    ],
+    "reasoning-foundations": [
+        ["espresso", "M-12"],
+        ["typeRule", "Type rule"],
+        ["equipment", "Equipment"]
+    ],
+    "intent": [
+        ["person", "Customer"],
+        ["clock", "Wait limit"],
+        ["cup", "Served"]
+    ],
+    "capabilities": [
+        ["barista", "Barista"],
+        ["espresso", "Machine"],
+        ["cup", "Espresso"]
+    ],
+    "operations": [
+        ["records", "Records"],
+        ["query", "Query"],
+        ["chart", "Result"]
+    ],
+    "verification": [
+        ["policy", "Rule"],
+        ["records", "Test cases"],
+        ["check", "Result"]
+    ],
+    "decisions": [
+        ["milk", "Stock"],
+        ["chart", "Options"],
+        ["cup", "Goal"]
+    ],
+    "transformation": [
+        ["order", "Order"],
+        ["records", "Records"],
+        ["summary", "Summary"]
+    ],
+    "interoperability": [
+        ["volume", "0.15 L"],
+        ["meter", "Convert"],
+        ["milk", "150 ml"]
+    ],
+    "realization": [
+        ["recipe", "Recipe"],
+        ["espresso", "Executor"],
+        ["cup", "Result"]
+    ],
+    "evolution": [
+        ["one", "One check"],
+        ["policy", "New policy"],
+        ["two", "Two checks"]
+    ],
+    "governance": [
+        ["suggestion", "Proposal"],
+        ["person", "Reviewer"],
+        ["check", "Approved"]
+    ],
+    "living": [
+        ["meter", "Observe"],
+        ["records", "Update"],
+        ["espresso", "Act"]
+    ],
+    "twins": [
+        ["milk", "Real stock"],
+        ["meter", "Compare"],
+        ["records", "Record"]
+    ],
+    "organizations": [
+        ["team", "Team"],
+        ["policy", "Shared rule"],
+        ["espresso", "Station"]
+    ],
+    "ai": [
+        ["staff", "Staff note"],
+        ["suggestion", "Candidate fact"],
+        ["person", "Review"]
+    ],
+    "methodology": [
+        ["question", "Question"],
+        ["meter", "Observe"],
+        ["chart", "Compare"]
+    ],
+    "conceptual-map": [
+        ["cup", "Reality"],
+        ["model", "Model"],
+        ["chart", "Decision"]
+    ],
+    "technology-atlas": [
+        ["definition", "Definition"],
+        ["format", "Format"],
+        ["tools", "Tool"]
     ]
-  ],
-  "systems": [
-    [
-      "milk",
-      "Ingredients"
-    ],
-    [
-      "espresso",
-      "Espresso machine"
-    ],
-    [
-      "cup",
-      "Drink"
-    ]
-  ],
-  "metamodeling": [
-    [
-      "language",
-      "Modeling language"
-    ],
-    [
-      "form",
-      "Order form"
-    ],
-    [
-      "order",
-      "Order 42"
-    ]
-  ],
-  "structure": [
-    [
-      "person",
-      "Customer"
-    ],
-    [
-      "ticket",
-      "Order 42"
-    ],
-    [
-      "cup",
-      "Cappuccino"
-    ]
-  ],
-  "semantics": [
-    [
-      "espresso",
-      "Espresso machine"
-    ],
-    [
-      "machines",
-      "Machines"
-    ],
-    [
-      "equipment",
-      "Equipment"
-    ]
-  ],
-  "constraints": [
-    [
-      "milk",
-      "100 ml left"
-    ],
-    [
-      "required",
-      "Need 150 ml"
-    ],
-    [
-      "stop",
-      "Blocked"
-    ]
-  ],
-  "behavior": [
-    [
-      "milk",
-      "2,000 ml"
-    ],
-    [
-      "espresso",
-      "Brew one"
-    ],
-    [
-      "milk",
-      "1,850 ml"
-    ]
-  ],
-  "coordination": [
-    [
-      "order",
-      "Take order"
-    ],
-    [
-      "espresso",
-      "Prepare"
-    ],
-    [
-      "cup",
-      "Serve"
-    ]
-  ],
-  "time": [
-    [
-      "order",
-      "09:00"
-    ],
-    [
-      "espresso",
-      "09:02"
-    ],
-    [
-      "cup",
-      "09:04"
-    ]
-  ],
-  "knowledge": [
-    [
-      "milk",
-      "Stock"
-    ],
-    [
-      "meter",
-      "Sensor"
-    ],
-    [
-      "reading",
-      "Reading"
-    ]
-  ],
-  "reasoning-foundations": [
-    [
-      "espresso",
-      "M-12"
-    ],
-    [
-      "typeRule",
-      "Type rule"
-    ],
-    [
-      "equipment",
-      "Equipment"
-    ]
-  ],
-  "intent": [
-    [
-      "person",
-      "Customer"
-    ],
-    [
-      "clock",
-      "Wait limit"
-    ],
-    [
-      "cup",
-      "Served"
-    ]
-  ],
-  "capabilities": [
-    [
-      "barista",
-      "Barista"
-    ],
-    [
-      "espresso",
-      "Machine"
-    ],
-    [
-      "cup",
-      "Espresso"
-    ]
-  ],
-  "operations": [
-    [
-      "records",
-      "Records"
-    ],
-    [
-      "query",
-      "Query"
-    ],
-    [
-      "chart",
-      "Result"
-    ]
-  ],
-  "verification": [
-    [
-      "policy",
-      "Rule"
-    ],
-    [
-      "records",
-      "Test cases"
-    ],
-    [
-      "check",
-      "Result"
-    ]
-  ],
-  "decisions": [
-    [
-      "milk",
-      "Stock"
-    ],
-    [
-      "chart",
-      "Options"
-    ],
-    [
-      "cup",
-      "Goal"
-    ]
-  ],
-  "transformation": [
-    [
-      "order",
-      "Order"
-    ],
-    [
-      "records",
-      "Records"
-    ],
-    [
-      "summary",
-      "Summary"
-    ]
-  ],
-  "interoperability": [
-    [
-      "volume",
-      "0.15 L"
-    ],
-    [
-      "meter",
-      "Convert"
-    ],
-    [
-      "milk",
-      "150 ml"
-    ]
-  ],
-  "realization": [
-    [
-      "recipe",
-      "Recipe"
-    ],
-    [
-      "espresso",
-      "Executor"
-    ],
-    [
-      "cup",
-      "Result"
-    ]
-  ],
-  "evolution": [
-    [
-      "one",
-      "One check"
-    ],
-    [
-      "policy",
-      "New policy"
-    ],
-    [
-      "two",
-      "Two checks"
-    ]
-  ],
-  "governance": [
-    [
-      "suggestion",
-      "Proposal"
-    ],
-    [
-      "person",
-      "Reviewer"
-    ],
-    [
-      "check",
-      "Approved"
-    ]
-  ],
-  "living": [
-    [
-      "meter",
-      "Observe"
-    ],
-    [
-      "records",
-      "Update"
-    ],
-    [
-      "espresso",
-      "Act"
-    ]
-  ],
-  "twins": [
-    [
-      "milk",
-      "Real stock"
-    ],
-    [
-      "meter",
-      "Compare"
-    ],
-    [
-      "records",
-      "Record"
-    ]
-  ],
-  "organizations": [
-    [
-      "team",
-      "Team"
-    ],
-    [
-      "policy",
-      "Shared rule"
-    ],
-    [
-      "espresso",
-      "Station"
-    ]
-  ],
-  "ai": [
-    [
-      "staff",
-      "Staff note"
-    ],
-    [
-      "suggestion",
-      "Candidate fact"
-    ],
-    [
-      "person",
-      "Review"
-    ]
-  ],
-  "methodology": [
-    [
-      "question",
-      "Question"
-    ],
-    [
-      "meter",
-      "Observe"
-    ],
-    [
-      "chart",
-      "Compare"
-    ]
-  ],
-  "conceptual-map": [
-    [
-      "cup",
-      "Reality"
-    ],
-    [
-      "model",
-      "Model"
-    ],
-    [
-      "chart",
-      "Decision"
-    ]
-  ],
-  "technology-atlas": [
-    [
-      "definition",
-      "Definition"
-    ],
-    [
-      "format",
-      "Format"
-    ],
-    [
-      "tools",
-      "Tool"
-    ]
-  ]
 }

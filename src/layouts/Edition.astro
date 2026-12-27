@@ -1,10 +1,15 @@
 ---
 import Head from '../layouts/Head.astro';
-import { render } from '../build/publication.mjs';
-import { assets } from '../build/assets.mjs';
+import { render } from '../build/publication.ts';
+import { assets } from '../build/assets.ts';
+interface Props {
+    guide: boolean;
+}
 const { guide } = Astro.props;
 const page = guide ? 'guide' : 'atlas';
-const { css, js } = assets[page];
+const built = assets[page];
+if (!built) throw Error('No assets for ' + page);
+const { css, js } = built;
 ---
 <!DOCTYPE html>
 <html lang="en" data-edition={page} data-theme="system">

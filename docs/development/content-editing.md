@@ -28,11 +28,11 @@ Each item has one source. Change it there and the build updates every place that
 | The big picture section | `content/overview.html` |
 | Drawings and diagrams | See [visual assets](./visual-assets.md) |
 | Chapters and quizzes | See [below](#chapters-and-quizzes) |
-| Header on every page | `src/build/header.mjs`, with behavior in `src/browser/header.js` |
-| Recipe, rule or café action | `src/cafe/cafe.mjs` |
-| Another view of a café shift | `src/browser/lab.js` and the `labs` list in `src/build/publication.mjs` |
-| Cover scene and drawing components | `src/illustrations/scene.mjs` and `src/illustrations/plates.mjs` |
-| Page titles, descriptions and social card text | `src/build/metadata.mjs` |
+| Header on every page | `src/build/header.ts`, with behavior in `src/browser/header.ts` |
+| Recipe, rule or café action | `src/cafe/cafe.ts` |
+| Another view of a café shift | `src/browser/lab.ts` and the `labs` list in `src/build/publication.ts` |
+| Cover scene and drawing components | `src/illustrations/scene.ts` and `src/illustrations/plates.ts` |
+| Page titles, descriptions and social card text | `src/build/metadata.ts` |
 
 A goal's reading route is built from `content/routes.json` by following the prerequisites of each topic the goal names.
 
@@ -67,4 +67,4 @@ A file starts with the title on an `#` line, then the question on a `##` line, t
 
 - Chapter prose, topic placement and quiz choices are in `content/chapters/`.
 - `src/templates/guide.html` holds the chapter list and one `chapter-<name>` slot per chapter.
-- Correct answers, explanations and saved progress are in `src/browser/guide.js`.
+- Correct answers, explanations and saved progress are in `src/browser/guide.ts`.

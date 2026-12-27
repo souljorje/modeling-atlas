@@ -16,4 +16,5 @@ generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 ## What still applies
 
 - Keep the existing build checks.
+- `bun run check` is a local [check of format, lint and types](../../development/setup.md#check-a-change). It is not a delivery gate, and CI does not run it.
 - Leave the existing infrastructure as it is, with no new CI/CD policy and no deployment changes.

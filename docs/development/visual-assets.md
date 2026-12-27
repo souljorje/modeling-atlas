@@ -12,13 +12,13 @@ The cover is generated SVG. Diagrams, icons, controls and content are part of ea
 
 ## Illustrations
 
-The drawings live in `src/illustrations/`: `cafe.mjs`, `paper.mjs` and `status.mjs`. The cover scene is `scene.mjs`. The gallery, its SVG downloads and both editions use the same drawings.
+The drawings live in `src/illustrations/`: `cafe.ts`, `paper.ts` and `status.ts`. The cover scene is `scene.ts`. The gallery, its SVG downloads and both editions use the same drawings.
 
 Each topic has a row of three drawings with short labels, set in `content/plates.json`. A chapter places a topic's row with an `art-<topic>` slot.
 
 When you draw:
 
-- Use the shared view box, outline and grayscale tokens, as `plates.mjs` does.
+- Use the shared view box, outline and grayscale tokens, as `plates.ts` does.
 - Keep the ground transparent.
 - Use silhouettes and shading.
 - Keep words and values in captions, so they can change with the café.
@@ -34,7 +34,7 @@ The icons are filled paths in `src/illustrations/icons.json`. A template places 
 
 Edit diagrams in `content/diagrams/` with Mermaid `flowchart LR` syntax. Pele renders each one during the build, left to right and top to bottom. Screens up to 720 px wide get the narrower of the two, and the zoom dialog copies the one on screen.
 
-A note shows its topic's diagram with a `<mermaid-chart label="...">` tag. The interactive examples use the other diagrams, listed in `src/build/diagrams.mjs`.
+A note shows its topic's diagram with a `<mermaid-chart label="...">` tag. The interactive examples use the other diagrams, listed in `src/build/diagrams.ts`.
 
 Keep a precise diagram separate when the shape of a relationship matters.
 

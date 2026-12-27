@@ -1,15 +1,20 @@
 ---
-import preferences from '../browser/preferences.js?raw';
-import { metadata } from '../build/metadata.mjs';
+import { bundle } from '../build/bundle.ts';
+import { metadata, type PageKey } from '../build/metadata.ts';
+interface Props {
+    page: PageKey;
+}
 const {page} = Astro.props;
+// Inlined, so that it runs before the first paint.
+const preferences = await bundle('src/browser/preferences.ts');
 const videos = page === 'atlas' ? [
     '/social/atlas-hevc.mp4?v=f347487e',
     '/social/atlas.mp4?v=66317b49',
 ].map(path => new URL(path, Astro.site).href) : [];
 const {title, description, url, image, alt, linkedData} = metadata(page, Astro.site);
-const png = { src: image, type: 'image/png', width: 1200, height: 630, alt };
+const png = { src: image, type: 'image/png', width: '1200', height: '630', alt };
 const gif = { src: new URL('/social/atlas.gif?v=a56f8377', Astro.site).href, type: 'image/gif',
-    width: 1200, height: 630, alt: 'Model products, software, systems and anything' };
+    width: '1200', height: '630', alt: 'Model products, software, systems and anything' };
 const cards = page === 'atlas' ? [gif, png] : [png];
 ---
 <meta charset="utf-8"/>

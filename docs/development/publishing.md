@@ -31,7 +31,7 @@ Run `bun run deploy`. It builds the site and uploads `dist/`. Surge asks you to 
 
 Change it in:
 
-- `site` in `astro.config.mjs`
+- `site` in `astro.config.ts`
 - the `deploy` command in `package.json`
 - the film's end card in `motion/assets/film.js`
 
@@ -39,8 +39,8 @@ Then make a token for the new domain.
 
 ## Show or hide the Learn page
 
-The Learn page is built by `bun run dev` but left out of the published site. To publish it, set `showGuide` to `true` in `src/build/metadata.mjs`. The build then adds the page, the Reference and Learn links, its sitemap entry and its social card.
+The Learn page is built by `bun run dev` but left out of the published site. To publish it, set `showGuide` to `true` in `src/build/metadata.ts`. The build then adds the page, the Reference and Learn links, its sitemap entry and its social card.
 
 ## Links and social previews
 
-Canonical links, social image and video URLs, JSON-LD, `robots.txt` and `sitemap.xml` use the `site` address in `astro.config.mjs`. Social previews work only when the pages and their images are public.
+Canonical links, social image and video URLs, JSON-LD, `robots.txt` and `sitemap.xml` use the `site` address in `astro.config.ts`. Social previews work only when the pages and their images are public.

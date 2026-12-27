@@ -17,7 +17,7 @@ One inventory serves two goals. Inventory counts sealed cartons by batch. Recipe
 3. **Compose** the two models through the shared unit and work out how many lattes the stock supports.
 4. **Test for loss.** The sum is enough to plan drinks. It is not enough when one batch is recalled. Keep the source records and derive the total.
 
-Both results use the live latte recipe in `src/cafe/cafe.mjs`.
+Both results use the live latte recipe in `src/cafe/cafe.ts`.
 
 ## Why
 

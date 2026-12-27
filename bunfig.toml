@@ -1,0 +1,21 @@
+[fmt]
+tabWidth = 4
+singleQuote = true
+printWidth = 100
+# Formatting these changes the built pages, or they are not site code.
+ignorePatterns = [
+    "src/templates/",
+    "content/**/*.html",
+    "**/*.md",
+    "docs/",
+    ".agents/",
+    ".claude/",
+    ".github/",
+    "skills-lock.json",
+    "motion/",
+]
+
+[lint]
+typeAware = true
+# Vendored skills and the film project are not site code.
+ignorePatterns = [".agents/", ".claude/", "motion/"]
