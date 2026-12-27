@@ -1,0 +1,200 @@
+[
+    {
+        "id": "property",
+        "meaning": "The object is a characteristic of the subject.",
+        "wording": "has",
+        "reverseWording": "belongs to"
+    },
+    {
+        "id": "connection",
+        "meaning": "The subject joins cases of the object to each other or to other things.",
+        "wording": "connects",
+        "reverseWording": "is connected by"
+    },
+    {
+        "id": "distinction",
+        "meaning": "The subject tells one case of the object from another.",
+        "wording": "distinguishes",
+        "reverseWording": "is distinguished by"
+    },
+    {
+        "id": "instance",
+        "meaning": "The subject is one case of the object, which names a kind.",
+        "wording": "has the type",
+        "reverseWording": "is the type of"
+    },
+    {
+        "id": "subtype",
+        "meaning": "Every case of the subject is also a case of the object.",
+        "wording": "is a kind of",
+        "reverseWording": "includes"
+    },
+    {
+        "id": "part",
+        "meaning": "The subject is one of the pieces that make up the object.",
+        "wording": "is part of",
+        "reverseWording": "contains"
+    },
+    {
+        "id": "constraint",
+        "meaning": "The subject limits what the object may be or when it may happen.",
+        "wording": "constrains",
+        "reverseWording": "is constrained by"
+    },
+    {
+        "id": "assignment",
+        "meaning": "The subject can hold the object as its content.",
+        "wording": "takes",
+        "reverseWording": "can be assigned to"
+    },
+    {
+        "id": "definition",
+        "meaning": "The subject states what the object means.",
+        "wording": "defines",
+        "reverseWording": "is defined by"
+    },
+    {
+        "id": "conformance",
+        "meaning": "The subject follows the rules that the object sets.",
+        "wording": "conforms to",
+        "reverseWording": "sets the rules for"
+    },
+    {
+        "id": "evaluation",
+        "meaning": "Whether the subject holds is decided by looking at the object.",
+        "wording": "is evaluated on",
+        "reverseWording": "is tested by"
+    },
+    {
+        "id": "output",
+        "meaning": "The object can result from the subject.",
+        "wording": "can produce",
+        "reverseWording": "can come from"
+    },
+    {
+        "id": "input",
+        "meaning": "The subject takes in the object and uses it.",
+        "wording": "draws on",
+        "reverseWording": "feeds"
+    },
+    {
+        "id": "change",
+        "meaning": "The subject makes the object different from what it was.",
+        "wording": "changes",
+        "reverseWording": "is changed by"
+    },
+    {
+        "id": "trigger",
+        "meaning": "The subject can set off the object.",
+        "wording": "can trigger",
+        "reverseWording": "can be triggered by"
+    },
+    {
+        "id": "tracking",
+        "meaning": "The subject keeps a record of the object.",
+        "wording": "tracks",
+        "reverseWording": "is tracked by"
+    },
+    {
+        "id": "evidence",
+        "meaning": "The subject gives a reason to believe the object.",
+        "wording": "supports",
+        "reverseWording": "is supported by"
+    },
+    {
+        "id": "origin",
+        "meaning": "The subject records where the object came from.",
+        "wording": "traces the source of",
+        "reverseWording": "has its source traced by"
+    },
+    {
+        "id": "aim",
+        "meaning": "The subject works to reach the object.",
+        "wording": "aims at",
+        "reverseWording": "is the aim of"
+    },
+    {
+        "id": "selection",
+        "meaning": "The subject chooses which of the object to use or do.",
+        "wording": "selects",
+        "reverseWording": "is selected by"
+    },
+    {
+        "id": "check",
+        "meaning": "The subject tests whether the object is met.",
+        "wording": "checks",
+        "reverseWording": "is checked by"
+    },
+    {
+        "id": "proof",
+        "meaning": "The subject can show that the object holds in every case that it covers.",
+        "wording": "can establish",
+        "reverseWording": "can be established by"
+    },
+    {
+        "id": "exploration",
+        "meaning": "The subject tries out the object to see what can happen.",
+        "wording": "explores",
+        "reverseWording": "is explored by"
+    },
+    {
+        "id": "realization",
+        "meaning": "The subject carries out the object.",
+        "wording": "performs",
+        "reverseWording": "is performed by"
+    },
+    {
+        "id": "derivation",
+        "meaning": "The subject is produced from the object.",
+        "wording": "is derived from",
+        "reverseWording": "is the source of"
+    },
+    {
+        "id": "comparison",
+        "meaning": "The subject sets the object against another thing to find differences.",
+        "wording": "compares",
+        "reverseWording": "is compared by"
+    },
+    {
+        "id": "version-comparison",
+        "meaning": "The subject compares versions of the object to find what changed.",
+        "wording": "compares versions of",
+        "reverseWording": "has its versions compared by"
+    },
+    {
+        "id": "enablement",
+        "meaning": "The subject provides what the object needs in order to happen.",
+        "wording": "makes possible",
+        "reverseWording": "is made possible by"
+    },
+    {
+        "id": "coordination",
+        "meaning": "The subject fits the work of the participants in the object together without one of them directing the rest.",
+        "wording": "coordinates",
+        "reverseWording": "is coordinated by"
+    },
+    {
+        "id": "direction",
+        "meaning": "The subject controls the steps of the object from one place.",
+        "wording": "directs",
+        "reverseWording": "is directed by"
+    },
+    {
+        "id": "representation",
+        "meaning": "The subject can state the object in its own terms.",
+        "wording": "can express",
+        "reverseWording": "can be expressed by"
+    },
+    {
+        "id": "grant",
+        "meaning": "The subject can give the object to someone.",
+        "wording": "can grant",
+        "reverseWording": "can be granted by"
+    },
+    {
+        "id": "dependency",
+        "meaning": "The subject cannot do its work without the object.",
+        "wording": "relies on",
+        "reverseWording": "is relied on by"
+    }
+]

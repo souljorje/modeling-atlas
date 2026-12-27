@@ -1,0 +1,227 @@
+[
+    {
+        "subject": "entity",
+        "type": "property",
+        "object": "property-structural"
+    },
+    {
+        "subject": "relationship",
+        "type": "connection",
+        "object": "entity"
+    },
+    {
+        "subject": "identity",
+        "type": "distinction",
+        "object": "instance"
+    },
+    {
+        "subject": "instance",
+        "type": "instance",
+        "object": "type"
+    },
+    {
+        "subject": "cardinality",
+        "type": "constraint",
+        "object": "relationship"
+    },
+    {
+        "subject": "property-structural",
+        "type": "assignment",
+        "object": "value-data"
+    },
+    {
+        "subject": "ontology-domain",
+        "type": "definition",
+        "object": "concept"
+    },
+    {
+        "subject": "model",
+        "type": "conformance",
+        "object": "metamodel"
+    },
+    {
+        "subject": "schema",
+        "type": "constraint",
+        "object": "model"
+    },
+    {
+        "subject": "precondition",
+        "type": "constraint",
+        "object": "action"
+    },
+    {
+        "subject": "precondition",
+        "type": "evaluation",
+        "object": "state"
+    },
+    {
+        "subject": "action",
+        "type": "output",
+        "object": "effect"
+    },
+    {
+        "subject": "action",
+        "type": "output",
+        "object": "event"
+    },
+    {
+        "subject": "effect",
+        "type": "change",
+        "object": "state"
+    },
+    {
+        "subject": "postcondition",
+        "type": "constraint",
+        "object": "state"
+    },
+    {
+        "subject": "invariant",
+        "type": "constraint",
+        "object": "state"
+    },
+    {
+        "subject": "invariant",
+        "type": "subtype",
+        "object": "constraint"
+    },
+    {
+        "subject": "transition",
+        "type": "part",
+        "object": "state-machine"
+    },
+    {
+        "subject": "event",
+        "type": "trigger",
+        "object": "transition"
+    },
+    {
+        "subject": "event",
+        "type": "property",
+        "object": "timestamp"
+    },
+    {
+        "subject": "bitemporality",
+        "type": "tracking",
+        "object": "valid-time"
+    },
+    {
+        "subject": "bitemporality",
+        "type": "tracking",
+        "object": "transaction-time"
+    },
+    {
+        "subject": "evidence",
+        "type": "evidence",
+        "object": "claim"
+    },
+    {
+        "subject": "observation",
+        "type": "output",
+        "object": "evidence"
+    },
+    {
+        "subject": "provenance",
+        "type": "origin",
+        "object": "claim"
+    },
+    {
+        "subject": "inference",
+        "type": "output",
+        "object": "claim"
+    },
+    {
+        "subject": "planning",
+        "type": "aim",
+        "object": "goal"
+    },
+    {
+        "subject": "planning",
+        "type": "selection",
+        "object": "action"
+    },
+    {
+        "subject": "validation",
+        "type": "check",
+        "object": "constraint"
+    },
+    {
+        "subject": "verification",
+        "type": "proof",
+        "object": "invariant"
+    },
+    {
+        "subject": "simulation",
+        "type": "exploration",
+        "object": "transition"
+    },
+    {
+        "subject": "execution",
+        "type": "realization",
+        "object": "action"
+    },
+    {
+        "subject": "projection",
+        "type": "derivation",
+        "object": "model"
+    },
+    {
+        "subject": "reconciliation",
+        "type": "comparison",
+        "object": "desired-state"
+    },
+    {
+        "subject": "reconciliation",
+        "type": "comparison",
+        "object": "observed-state"
+    },
+    {
+        "subject": "digital-twin",
+        "type": "input",
+        "object": "observation"
+    },
+    {
+        "subject": "living-model",
+        "type": "input",
+        "object": "observation"
+    },
+    {
+        "subject": "executable-model",
+        "type": "enablement",
+        "object": "execution"
+    },
+    {
+        "subject": "choreography",
+        "type": "coordination",
+        "object": "process"
+    },
+    {
+        "subject": "orchestration",
+        "type": "direction",
+        "object": "process"
+    },
+    {
+        "subject": "simulation",
+        "type": "exploration",
+        "object": "scenario"
+    },
+    {
+        "subject": "specification",
+        "type": "representation",
+        "object": "invariant"
+    },
+    {
+        "subject": "diff",
+        "type": "version-comparison",
+        "object": "model"
+    },
+    {
+        "subject": "authority",
+        "type": "grant",
+        "object": "permission"
+    },
+    {
+        "subject": "grounding",
+        "type": "dependency",
+        "object": "evidence"
+    }
+]

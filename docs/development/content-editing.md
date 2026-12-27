@@ -1,28 +1,49 @@
 ---
 type: Guide
 title: Edit content
-description: Which file holds each kind of content, café recipes and rules included, and how to add terms, topics and chapters.
-tags: [content, authoring, ids]
-generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
+description: Which record or file holds each kind of content, and how to add concepts, placements, examples, statements, topics and chapters.
+tags: [content, authoring, ids, records]
+generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-27" }
 ---
 
 # Edit content
 
 Each item has one source. Change it there and the build updates every place that shows it.
 
+## Records
+
+The knowledge is a set of records in JSON, one file for each record type. Records point to each other by ID. `src/build/content.ts` holds their types.
+
+| Record | File in `content/` | Fields | Holds |
+| --- | --- | --- | --- |
+| Concept | `concepts.json` | `id`, `name`, `definition`; optional `aliases`, `qualifier` | One meaning |
+| Placement | `placements.json` | `id`, `concept`, `topic`, `order`, `examples`; optional `leadIn` | One concept in one topic |
+| Example | `examples.json` | `id`, `domain`, `text`; optional `roles` | One café example |
+| Statement | `statements.json` | `subject`, `type`, `object` | One link between two concepts |
+| Relation type | `relation-types.json` | `id`, `meaning`, `wording`, `reverseWording` | One kind of link |
+| Source | `sources.json` | `id`, `title`, `url` | One web source |
+| Technology | `technologies.json`, in named groups | `id`, `name`, `meaning`, `example`; optional `source` | One technology or standard |
+
+- A concept owns its meaning. Its definition applies in every topic that presents it.
+- The author fixed the wording of Event's definition. Do not edit it.
+- A placement owns the presentation: where the concept appears and which examples illustrate it. A `leadIn` shows before the definition in that topic.
+- An example illustrates a concept and adds nothing to its definition. `cafe` is the only domain. No example names `roles` yet.
+
 ## Where to change what
 
 | Change | Source |
 | --- | --- |
 | Topic title, question and introduction | `content/topics/<topic>.md` |
-| Definition or café example of a term | `content/topics.json` |
-| The Learn page's short list for a topic | The topic's `focus` array of term IDs in `content/topics.json` |
+| Name or definition of a concept | `content/concepts.json` |
+| Café example of a term | `content/examples.json` |
+| Order of the terms in a topic | `order` in `content/placements.json` |
+| The Learn page's short list for a topic | The topic's `focus` list of placement IDs in `content/topics.json` |
 | Reading order and topic groups | `content/path.json` |
 | Classification under one or more dimensions | `content/axes.json` |
-| Comparison | `content/comparisons.json`: title, explanation and term IDs |
-| Technology entry | `content/technologies.json` |
+| Comparison | `content/comparisons.json`: title, explanation and placement IDs |
+| Technology entry | `content/technologies.json`, and its web address in `content/sources.json` |
 | Simple and formal explanations | `content/depth.json` |
-| Labeled links between concepts | `content/relations.json` |
+| Labeled links between concepts | `content/statements.json` |
 | Goals and prerequisites | `content/routes.json` |
 | Supporting notes under a topic | `content/notes/<topic>.html` |
 | The big picture section | `content/overview.html` |
@@ -38,17 +59,55 @@ A goal's reading route is built from `content/routes.json` by following the prer
 
 ## IDs
 
-Keep IDs stable. The same word can have different senses in different topics, so links point to scoped IDs, not to words. A term ID starts with its topic key, as in `structure-entity`. Use lowercase letters, numbers and hyphens.
+Keep IDs stable. Use lowercase letters, numbers and hyphens.
 
-A term belongs to one topic. The same name in two topics means two records, each with its own meaning and example.
+| Record | ID | Example |
+| --- | --- | --- |
+| Concept | The name, plus the qualifier if it has one. Never a topic | `identity`, `property-structural` |
+| Placement | `<concept id>-in-<topic>` | `identity-in-philosophy` |
+| Example | `cafe-<placement id>` | `cafe-identity-in-philosophy` |
+| Technology | The name, shortened where useful | `property-graphs` |
+| Source | The ID of its technology | `gql` |
 
-## Add a term
+A placement ID is also the anchor of the term on the page.
 
-Add `id`, `name`, `meaning` and `example` to the topic's `terms` in `content/topics.json`. The build gives it a searchable row, a concept panel and a permalink.
+## Add a concept
+
+A concept is one meaning. If a topic needs a meaning that already exists, add only a [placement](#place-a-concept-in-a-topic).
+
+1. Add `id`, `name` and `definition` to `content/concepts.json`.
+2. Place it in at least one topic.
+
+Two concepts can share a name when they mean different things. Give each one a `qualifier` and put the qualifier in its ID. Readers see `Name (qualifier)`.
+
+Use `aliases` for other names of the same meaning. Search finds the concept by each of them. A name or alias that leads to several concepts needs a qualifier on each.
+
+## Place a concept in a topic
+
+1. [Add an example](#add-an-example).
+2. Add a record to `content/placements.json` with `id`, `concept`, `topic`, `order` and `examples`. `order` is a number that no other placement in the topic has. Lower numbers come first.
+
+The build gives the term a searchable row, a concept panel and a permalink.
+
+## Add an example
+
+1. Add `id`, `domain` and `text` to `content/examples.json`. The domain is `cafe`.
+2. Add its ID to the `examples` of a placement.
+
+A placement needs at least one example. If it has several, they show as one text.
+
+## Add a statement
+
+1. Choose a relation type in `content/relation-types.json`.
+2. Add `subject`, `type` and `object` to `content/statements.json`. Subject and object are concept IDs.
+
+Add a statement only when you can justify it. It shows in the concept panel of every placement of both concepts.
+
+Use an existing relation type when it fits. Add a more precise one when needed, with an `id`, a one-sentence `meaning`, the `wording` from subject to object and the `reverseWording` from object to subject. Different relations stay different types, even when they use the same verb. The reverse wording is text for readers. The build infers nothing from it.
 
 ## Add a topic
 
-1. Add the topic record to `content/topics.json`. A record with `terms` also needs a `focus` array of term IDs, or the Learn page fails to build.
+1. Add the topic to `content/topics.json`. A topic with placements also needs a `focus` list of placement IDs from that topic.
 2. Write `content/topics/<topic>.md`.
 3. Write `content/notes/<topic>.html`.
 4. Classify it in `content/axes.json`.

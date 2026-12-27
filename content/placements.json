@@ -1,0 +1,2816 @@
+[
+    {
+        "id": "abstraction-in-philosophy",
+        "concept": "abstraction",
+        "topic": "philosophy",
+        "order": 1,
+        "examples": ["cafe-abstraction-in-philosophy"]
+    },
+    {
+        "id": "representation-in-philosophy",
+        "concept": "representation",
+        "topic": "philosophy",
+        "order": 2,
+        "examples": ["cafe-representation-in-philosophy"]
+    },
+    {
+        "id": "domain-in-philosophy",
+        "concept": "domain",
+        "topic": "philosophy",
+        "order": 3,
+        "examples": ["cafe-domain-in-philosophy"]
+    },
+    {
+        "id": "referent-in-philosophy",
+        "concept": "referent",
+        "topic": "philosophy",
+        "order": 4,
+        "examples": ["cafe-referent-in-philosophy"]
+    },
+    {
+        "id": "ontology-philosophical-in-philosophy",
+        "concept": "ontology-philosophical",
+        "topic": "philosophy",
+        "order": 5,
+        "examples": ["cafe-ontology-philosophical-in-philosophy"]
+    },
+    {
+        "id": "epistemology-in-philosophy",
+        "concept": "epistemology",
+        "topic": "philosophy",
+        "order": 6,
+        "examples": ["cafe-epistemology-in-philosophy"]
+    },
+    {
+        "id": "mereology-in-philosophy",
+        "concept": "mereology",
+        "topic": "philosophy",
+        "order": 7,
+        "examples": ["cafe-mereology-in-philosophy"]
+    },
+    {
+        "id": "identity-in-philosophy",
+        "concept": "identity",
+        "topic": "philosophy",
+        "order": 8,
+        "examples": ["cafe-identity-in-philosophy"]
+    },
+    {
+        "id": "equivalence-in-philosophy",
+        "concept": "equivalence",
+        "topic": "philosophy",
+        "order": 9,
+        "examples": ["cafe-equivalence-in-philosophy"]
+    },
+    {
+        "id": "causality-in-philosophy",
+        "concept": "causality",
+        "topic": "philosophy",
+        "order": 10,
+        "examples": ["cafe-causality-in-philosophy"]
+    },
+    {
+        "id": "emergence-in-philosophy",
+        "concept": "emergence",
+        "topic": "philosophy",
+        "order": 11,
+        "examples": ["cafe-emergence-in-philosophy"]
+    },
+    {
+        "id": "purpose-in-philosophy",
+        "concept": "purpose",
+        "topic": "philosophy",
+        "order": 12,
+        "examples": ["cafe-purpose-in-philosophy"]
+    },
+    {
+        "id": "assumption-in-philosophy",
+        "concept": "assumption",
+        "topic": "philosophy",
+        "order": 13,
+        "examples": ["cafe-assumption-in-philosophy"]
+    },
+    {
+        "id": "idealization-in-philosophy",
+        "concept": "idealization",
+        "topic": "philosophy",
+        "order": 14,
+        "examples": ["cafe-idealization-in-philosophy"]
+    },
+    {
+        "id": "fidelity-in-philosophy",
+        "concept": "fidelity",
+        "topic": "philosophy",
+        "order": 15,
+        "examples": ["cafe-fidelity-in-philosophy"]
+    },
+    {
+        "id": "system-in-systems",
+        "concept": "system",
+        "topic": "systems",
+        "order": 1,
+        "examples": ["cafe-system-in-systems"]
+    },
+    {
+        "id": "environment-in-systems",
+        "concept": "environment",
+        "topic": "systems",
+        "order": 2,
+        "examples": ["cafe-environment-in-systems"]
+    },
+    {
+        "id": "boundary-in-systems",
+        "concept": "boundary",
+        "topic": "systems",
+        "order": 3,
+        "examples": ["cafe-boundary-in-systems"]
+    },
+    {
+        "id": "subsystem-in-systems",
+        "concept": "subsystem",
+        "topic": "systems",
+        "order": 4,
+        "examples": ["cafe-subsystem-in-systems"]
+    },
+    {
+        "id": "system-of-systems-in-systems",
+        "concept": "system-of-systems",
+        "topic": "systems",
+        "order": 5,
+        "examples": ["cafe-system-of-systems-in-systems"]
+    },
+    {
+        "id": "interaction-in-systems",
+        "concept": "interaction",
+        "topic": "systems",
+        "order": 6,
+        "examples": ["cafe-interaction-in-systems"]
+    },
+    {
+        "id": "interface-in-systems",
+        "concept": "interface",
+        "topic": "systems",
+        "order": 7,
+        "examples": ["cafe-interface-in-systems"]
+    },
+    {
+        "id": "resource-in-systems",
+        "concept": "resource",
+        "topic": "systems",
+        "order": 8,
+        "examples": ["cafe-resource-in-systems"]
+    },
+    {
+        "id": "flow-in-systems",
+        "concept": "flow",
+        "topic": "systems",
+        "order": 9,
+        "examples": ["cafe-flow-in-systems"]
+    },
+    {
+        "id": "feedback-in-systems",
+        "concept": "feedback",
+        "topic": "systems",
+        "order": 10,
+        "examples": ["cafe-feedback-in-systems"]
+    },
+    {
+        "id": "stock-in-systems",
+        "concept": "stock",
+        "topic": "systems",
+        "order": 11,
+        "examples": ["cafe-stock-in-systems"]
+    },
+    {
+        "id": "throughput-in-systems",
+        "concept": "throughput",
+        "topic": "systems",
+        "order": 12,
+        "examples": ["cafe-throughput-in-systems"]
+    },
+    {
+        "id": "bottleneck-in-systems",
+        "concept": "bottleneck",
+        "topic": "systems",
+        "order": 13,
+        "examples": ["cafe-bottleneck-in-systems"]
+    },
+    {
+        "id": "equilibrium-in-systems",
+        "concept": "equilibrium",
+        "topic": "systems",
+        "order": 14,
+        "examples": ["cafe-equilibrium-in-systems"]
+    },
+    {
+        "id": "resilience-in-systems",
+        "concept": "resilience",
+        "topic": "systems",
+        "order": 15,
+        "examples": ["cafe-resilience-in-systems"]
+    },
+    {
+        "id": "model-in-metamodeling",
+        "concept": "model",
+        "topic": "metamodeling",
+        "order": 1,
+        "examples": ["cafe-model-in-metamodeling"]
+    },
+    {
+        "id": "metamodel-in-metamodeling",
+        "concept": "metamodel",
+        "topic": "metamodeling",
+        "order": 2,
+        "examples": ["cafe-metamodel-in-metamodeling"]
+    },
+    {
+        "id": "meta-metamodel-in-metamodeling",
+        "concept": "meta-metamodel",
+        "topic": "metamodeling",
+        "order": 3,
+        "examples": ["cafe-meta-metamodel-in-metamodeling"]
+    },
+    {
+        "id": "schema-in-metamodeling",
+        "concept": "schema",
+        "topic": "metamodeling",
+        "order": 4,
+        "examples": ["cafe-schema-in-metamodeling"]
+    },
+    {
+        "id": "modeling-language-in-metamodeling",
+        "concept": "modeling-language",
+        "topic": "metamodeling",
+        "order": 5,
+        "examples": ["cafe-modeling-language-in-metamodeling"]
+    },
+    {
+        "id": "abstract-syntax-in-metamodeling",
+        "concept": "abstract-syntax",
+        "topic": "metamodeling",
+        "order": 6,
+        "examples": ["cafe-abstract-syntax-in-metamodeling"]
+    },
+    {
+        "id": "concrete-syntax-in-metamodeling",
+        "concept": "concrete-syntax",
+        "topic": "metamodeling",
+        "order": 7,
+        "examples": ["cafe-concrete-syntax-in-metamodeling"]
+    },
+    {
+        "id": "semantics-in-metamodeling",
+        "concept": "semantics",
+        "topic": "metamodeling",
+        "order": 8,
+        "examples": ["cafe-semantics-in-metamodeling"]
+    },
+    {
+        "id": "domain-specific-language-dsl-in-metamodeling",
+        "concept": "domain-specific-language-dsl",
+        "topic": "metamodeling",
+        "order": 9,
+        "examples": ["cafe-domain-specific-language-dsl-in-metamodeling"]
+    },
+    {
+        "id": "profile-in-metamodeling",
+        "concept": "profile",
+        "topic": "metamodeling",
+        "order": 10,
+        "examples": ["cafe-profile-in-metamodeling"]
+    },
+    {
+        "id": "conformance-in-metamodeling",
+        "concept": "conformance",
+        "topic": "metamodeling",
+        "order": 11,
+        "examples": ["cafe-conformance-in-metamodeling"]
+    },
+    {
+        "id": "metalanguage-in-metamodeling",
+        "concept": "metalanguage",
+        "topic": "metamodeling",
+        "order": 12,
+        "examples": ["cafe-metalanguage-in-metamodeling"]
+    },
+    {
+        "id": "reflection-in-metamodeling",
+        "concept": "reflection",
+        "topic": "metamodeling",
+        "order": 13,
+        "examples": ["cafe-reflection-in-metamodeling"]
+    },
+    {
+        "id": "extensibility-in-metamodeling",
+        "concept": "extensibility",
+        "topic": "metamodeling",
+        "order": 14,
+        "examples": ["cafe-extensibility-in-metamodeling"]
+    },
+    {
+        "id": "entity-in-structure",
+        "concept": "entity",
+        "topic": "structure",
+        "order": 1,
+        "examples": ["cafe-entity-in-structure"]
+    },
+    {
+        "id": "instance-in-structure",
+        "concept": "instance",
+        "topic": "structure",
+        "order": 2,
+        "examples": ["cafe-instance-in-structure"]
+    },
+    {
+        "id": "identity-in-structure",
+        "concept": "identity",
+        "topic": "structure",
+        "order": 3,
+        "examples": ["cafe-identity-in-structure"]
+    },
+    {
+        "id": "property-structural-in-structure",
+        "concept": "property-structural",
+        "topic": "structure",
+        "order": 4,
+        "examples": ["cafe-property-structural-in-structure"]
+    },
+    {
+        "id": "attribute-in-structure",
+        "concept": "attribute",
+        "topic": "structure",
+        "order": 5,
+        "examples": ["cafe-attribute-in-structure"]
+    },
+    {
+        "id": "value-data-in-structure",
+        "concept": "value-data",
+        "topic": "structure",
+        "order": 6,
+        "examples": ["cafe-value-data-in-structure"]
+    },
+    {
+        "id": "relationship-in-structure",
+        "concept": "relationship",
+        "topic": "structure",
+        "order": 7,
+        "examples": ["cafe-relationship-in-structure"]
+    },
+    {
+        "id": "association-in-structure",
+        "concept": "association",
+        "topic": "structure",
+        "order": 8,
+        "examples": ["cafe-association-in-structure"]
+    },
+    {
+        "id": "reference-in-structure",
+        "concept": "reference",
+        "topic": "structure",
+        "order": 9,
+        "examples": ["cafe-reference-in-structure"]
+    },
+    {
+        "id": "role-in-structure",
+        "concept": "role",
+        "topic": "structure",
+        "order": 10,
+        "examples": ["cafe-role-in-structure"]
+    },
+    {
+        "id": "composition-in-structure",
+        "concept": "composition",
+        "topic": "structure",
+        "order": 11,
+        "examples": ["cafe-composition-in-structure"]
+    },
+    {
+        "id": "aggregation-in-structure",
+        "concept": "aggregation",
+        "topic": "structure",
+        "order": 12,
+        "examples": ["cafe-aggregation-in-structure"]
+    },
+    {
+        "id": "collection-in-structure",
+        "concept": "collection",
+        "topic": "structure",
+        "order": 13,
+        "examples": ["cafe-collection-in-structure"]
+    },
+    {
+        "id": "cardinality-in-structure",
+        "concept": "cardinality",
+        "topic": "structure",
+        "order": 14,
+        "examples": ["cafe-cardinality-in-structure"]
+    },
+    {
+        "id": "arity-in-structure",
+        "concept": "arity",
+        "topic": "structure",
+        "order": 15,
+        "examples": ["cafe-arity-in-structure"]
+    },
+    {
+        "id": "connectivity-in-structure",
+        "concept": "connectivity",
+        "topic": "structure",
+        "order": 16,
+        "examples": ["cafe-connectivity-in-structure"]
+    },
+    {
+        "id": "topology-in-structure",
+        "concept": "topology",
+        "topic": "structure",
+        "order": 17,
+        "examples": ["cafe-topology-in-structure"]
+    },
+    {
+        "id": "concept-in-semantics",
+        "concept": "concept",
+        "topic": "semantics",
+        "order": 1,
+        "examples": ["cafe-concept-in-semantics"]
+    },
+    {
+        "id": "type-in-semantics",
+        "concept": "type",
+        "topic": "semantics",
+        "order": 2,
+        "examples": ["cafe-type-in-semantics"]
+    },
+    {
+        "id": "category-in-semantics",
+        "concept": "category",
+        "topic": "semantics",
+        "order": 3,
+        "examples": ["cafe-category-in-semantics"]
+    },
+    {
+        "id": "datatype-in-semantics",
+        "concept": "datatype",
+        "topic": "semantics",
+        "order": 4,
+        "examples": ["cafe-datatype-in-semantics"]
+    },
+    {
+        "id": "enumeration-in-semantics",
+        "concept": "enumeration",
+        "topic": "semantics",
+        "order": 5,
+        "examples": ["cafe-enumeration-in-semantics"]
+    },
+    {
+        "id": "unit-of-measure-in-semantics",
+        "concept": "unit-of-measure",
+        "topic": "semantics",
+        "order": 6,
+        "examples": ["cafe-unit-of-measure-in-semantics"]
+    },
+    {
+        "id": "specialization-in-semantics",
+        "concept": "specialization",
+        "topic": "semantics",
+        "order": 7,
+        "examples": ["cafe-specialization-in-semantics"]
+    },
+    {
+        "id": "generalization-in-semantics",
+        "concept": "generalization",
+        "topic": "semantics",
+        "order": 8,
+        "examples": ["cafe-generalization-in-semantics"]
+    },
+    {
+        "id": "substitutability-in-semantics",
+        "concept": "substitutability",
+        "topic": "semantics",
+        "order": 9,
+        "examples": ["cafe-substitutability-in-semantics"]
+    },
+    {
+        "id": "polymorphic-interpretation-in-semantics",
+        "concept": "polymorphic-interpretation",
+        "topic": "semantics",
+        "order": 10,
+        "examples": ["cafe-polymorphic-interpretation-in-semantics"]
+    },
+    {
+        "id": "mixin-shared-aspect-in-semantics",
+        "concept": "mixin-shared-aspect",
+        "topic": "semantics",
+        "order": 11,
+        "examples": ["cafe-mixin-shared-aspect-in-semantics"]
+    },
+    {
+        "id": "taxonomy-in-semantics",
+        "concept": "taxonomy",
+        "topic": "semantics",
+        "order": 12,
+        "examples": ["cafe-taxonomy-in-semantics"]
+    },
+    {
+        "id": "vocabulary-in-semantics",
+        "concept": "vocabulary",
+        "topic": "semantics",
+        "order": 13,
+        "examples": ["cafe-vocabulary-in-semantics"]
+    },
+    {
+        "id": "ontology-domain-in-semantics",
+        "concept": "ontology-domain",
+        "topic": "semantics",
+        "order": 14,
+        "examples": ["cafe-ontology-domain-in-semantics"]
+    },
+    {
+        "id": "predicate-in-semantics",
+        "concept": "predicate",
+        "topic": "semantics",
+        "order": 15,
+        "examples": ["cafe-predicate-in-semantics"]
+    },
+    {
+        "id": "axiom-in-semantics",
+        "concept": "axiom",
+        "topic": "semantics",
+        "order": 16,
+        "examples": ["cafe-axiom-in-semantics"]
+    },
+    {
+        "id": "equivalence-in-semantics",
+        "concept": "equivalence",
+        "topic": "semantics",
+        "order": 17,
+        "examples": ["cafe-equivalence-in-semantics"]
+    },
+    {
+        "id": "disjointness-in-semantics",
+        "concept": "disjointness",
+        "topic": "semantics",
+        "order": 18,
+        "examples": ["cafe-disjointness-in-semantics"]
+    },
+    {
+        "id": "subsumption-in-semantics",
+        "concept": "subsumption",
+        "topic": "semantics",
+        "order": 19,
+        "examples": ["cafe-subsumption-in-semantics"]
+    },
+    {
+        "id": "namespace-in-semantics",
+        "concept": "namespace",
+        "topic": "semantics",
+        "order": 20,
+        "examples": ["cafe-namespace-in-semantics"]
+    },
+    {
+        "id": "constraint-in-constraints",
+        "concept": "constraint",
+        "topic": "constraints",
+        "order": 1,
+        "examples": ["cafe-constraint-in-constraints"]
+    },
+    {
+        "id": "invariant-in-constraints",
+        "concept": "invariant",
+        "topic": "constraints",
+        "order": 2,
+        "examples": ["cafe-invariant-in-constraints"]
+    },
+    {
+        "id": "assertion-in-constraints",
+        "concept": "assertion",
+        "topic": "constraints",
+        "order": 3,
+        "examples": ["cafe-assertion-in-constraints"]
+    },
+    {
+        "id": "requiredness-in-constraints",
+        "concept": "requiredness",
+        "topic": "constraints",
+        "order": 4,
+        "examples": ["cafe-requiredness-in-constraints"]
+    },
+    {
+        "id": "uniqueness-in-constraints",
+        "concept": "uniqueness",
+        "topic": "constraints",
+        "order": 5,
+        "examples": ["cafe-uniqueness-in-constraints"]
+    },
+    {
+        "id": "referential-integrity-in-constraints",
+        "concept": "referential-integrity",
+        "topic": "constraints",
+        "order": 6,
+        "examples": ["cafe-referential-integrity-in-constraints"]
+    },
+    {
+        "id": "range-in-constraints",
+        "concept": "range",
+        "topic": "constraints",
+        "order": 7,
+        "examples": ["cafe-range-in-constraints"]
+    },
+    {
+        "id": "pattern-in-constraints",
+        "concept": "pattern",
+        "topic": "constraints",
+        "order": 8,
+        "examples": ["cafe-pattern-in-constraints"]
+    },
+    {
+        "id": "cardinality-constraint-in-constraints",
+        "concept": "cardinality-constraint",
+        "topic": "constraints",
+        "order": 9,
+        "examples": ["cafe-cardinality-constraint-in-constraints"]
+    },
+    {
+        "id": "condition-in-constraints",
+        "concept": "condition",
+        "topic": "constraints",
+        "order": 10,
+        "examples": ["cafe-condition-in-constraints"]
+    },
+    {
+        "id": "expression-in-constraints",
+        "concept": "expression",
+        "topic": "constraints",
+        "order": 11,
+        "examples": ["cafe-expression-in-constraints"]
+    },
+    {
+        "id": "formula-in-constraints",
+        "concept": "formula",
+        "topic": "constraints",
+        "order": 12,
+        "examples": ["cafe-formula-in-constraints"]
+    },
+    {
+        "id": "integrity-rule-in-constraints",
+        "concept": "integrity-rule",
+        "topic": "constraints",
+        "order": 13,
+        "examples": ["cafe-integrity-rule-in-constraints"]
+    },
+    {
+        "id": "derivation-rule-in-constraints",
+        "concept": "derivation-rule",
+        "topic": "constraints",
+        "order": 14,
+        "examples": ["cafe-derivation-rule-in-constraints"]
+    },
+    {
+        "id": "classification-rule-in-constraints",
+        "concept": "classification-rule",
+        "topic": "constraints",
+        "order": 15,
+        "examples": ["cafe-classification-rule-in-constraints"]
+    },
+    {
+        "id": "decision-rule-in-constraints",
+        "concept": "decision-rule",
+        "topic": "constraints",
+        "order": 16,
+        "examples": ["cafe-decision-rule-in-constraints"]
+    },
+    {
+        "id": "production-rule-in-constraints",
+        "concept": "production-rule",
+        "topic": "constraints",
+        "order": 17,
+        "examples": ["cafe-production-rule-in-constraints"]
+    },
+    {
+        "id": "business-rule-in-constraints",
+        "concept": "business-rule",
+        "topic": "constraints",
+        "order": 18,
+        "examples": ["cafe-business-rule-in-constraints"]
+    },
+    {
+        "id": "default-in-constraints",
+        "concept": "default",
+        "topic": "constraints",
+        "order": 19,
+        "examples": ["cafe-default-in-constraints"]
+    },
+    {
+        "id": "exception-in-constraints",
+        "concept": "exception",
+        "topic": "constraints",
+        "order": 20,
+        "examples": ["cafe-exception-in-constraints"]
+    },
+    {
+        "id": "actor-in-behavior",
+        "concept": "actor",
+        "topic": "behavior",
+        "order": 1,
+        "examples": ["cafe-actor-in-behavior"]
+    },
+    {
+        "id": "agent-in-behavior",
+        "concept": "agent",
+        "topic": "behavior",
+        "order": 2,
+        "examples": ["cafe-agent-in-behavior"]
+    },
+    {
+        "id": "action-in-behavior",
+        "concept": "action",
+        "topic": "behavior",
+        "order": 3,
+        "examples": ["cafe-action-in-behavior"]
+    },
+    {
+        "id": "command-in-behavior",
+        "concept": "command",
+        "topic": "behavior",
+        "order": 4,
+        "examples": ["cafe-command-in-behavior"]
+    },
+    {
+        "id": "query-in-behavior",
+        "concept": "query",
+        "topic": "behavior",
+        "order": 5,
+        "examples": ["cafe-query-in-behavior"]
+    },
+    {
+        "id": "event-in-behavior",
+        "concept": "event",
+        "topic": "behavior",
+        "order": 6,
+        "examples": ["cafe-event-in-behavior"]
+    },
+    {
+        "id": "trigger-in-behavior",
+        "concept": "trigger",
+        "topic": "behavior",
+        "order": 7,
+        "examples": ["cafe-trigger-in-behavior"]
+    },
+    {
+        "id": "parameter-in-behavior",
+        "concept": "parameter",
+        "topic": "behavior",
+        "order": 8,
+        "examples": ["cafe-parameter-in-behavior"]
+    },
+    {
+        "id": "argument-in-behavior",
+        "concept": "argument",
+        "topic": "behavior",
+        "order": 9,
+        "examples": ["cafe-argument-in-behavior"]
+    },
+    {
+        "id": "precondition-in-behavior",
+        "concept": "precondition",
+        "topic": "behavior",
+        "order": 10,
+        "examples": ["cafe-precondition-in-behavior"]
+    },
+    {
+        "id": "guard-in-behavior",
+        "concept": "guard",
+        "topic": "behavior",
+        "order": 11,
+        "examples": ["cafe-guard-in-behavior"]
+    },
+    {
+        "id": "effect-in-behavior",
+        "concept": "effect",
+        "topic": "behavior",
+        "order": 12,
+        "examples": ["cafe-effect-in-behavior"]
+    },
+    {
+        "id": "side-effect-in-behavior",
+        "concept": "side-effect",
+        "topic": "behavior",
+        "order": 13,
+        "examples": ["cafe-side-effect-in-behavior"]
+    },
+    {
+        "id": "postcondition-in-behavior",
+        "concept": "postcondition",
+        "topic": "behavior",
+        "order": 14,
+        "examples": ["cafe-postcondition-in-behavior"]
+    },
+    {
+        "id": "outcome-in-behavior",
+        "concept": "outcome",
+        "topic": "behavior",
+        "order": 15,
+        "examples": ["cafe-outcome-in-behavior"]
+    },
+    {
+        "id": "failure-mode-in-behavior",
+        "concept": "failure-mode",
+        "topic": "behavior",
+        "order": 16,
+        "examples": ["cafe-failure-mode-in-behavior"]
+    },
+    {
+        "id": "compensation-in-behavior",
+        "concept": "compensation",
+        "topic": "behavior",
+        "order": 17,
+        "examples": ["cafe-compensation-in-behavior"]
+    },
+    {
+        "id": "contract-in-behavior",
+        "concept": "contract",
+        "topic": "behavior",
+        "order": 18,
+        "examples": ["cafe-contract-in-behavior"]
+    },
+    {
+        "id": "atomicity-in-behavior",
+        "concept": "atomicity",
+        "topic": "behavior",
+        "order": 19,
+        "examples": ["cafe-atomicity-in-behavior"]
+    },
+    {
+        "id": "idempotence-in-behavior",
+        "concept": "idempotence",
+        "topic": "behavior",
+        "order": 20,
+        "examples": ["cafe-idempotence-in-behavior"]
+    },
+    {
+        "id": "process-in-coordination",
+        "concept": "process",
+        "topic": "coordination",
+        "order": 1,
+        "examples": ["cafe-process-in-coordination"]
+    },
+    {
+        "id": "workflow-in-coordination",
+        "concept": "workflow",
+        "topic": "coordination",
+        "order": 2,
+        "examples": ["cafe-workflow-in-coordination"]
+    },
+    {
+        "id": "task-in-coordination",
+        "concept": "task",
+        "topic": "coordination",
+        "order": 3,
+        "examples": ["cafe-task-in-coordination"]
+    },
+    {
+        "id": "procedure-in-coordination",
+        "concept": "procedure",
+        "topic": "coordination",
+        "order": 4,
+        "examples": ["cafe-procedure-in-coordination"]
+    },
+    {
+        "id": "protocol-in-coordination",
+        "concept": "protocol",
+        "topic": "coordination",
+        "order": 5,
+        "examples": ["cafe-protocol-in-coordination"]
+    },
+    {
+        "id": "sequence-in-coordination",
+        "concept": "sequence",
+        "topic": "coordination",
+        "order": 6,
+        "examples": ["cafe-sequence-in-coordination"]
+    },
+    {
+        "id": "branch-in-coordination",
+        "concept": "branch",
+        "topic": "coordination",
+        "order": 7,
+        "examples": ["cafe-branch-in-coordination"]
+    },
+    {
+        "id": "loop-in-coordination",
+        "concept": "loop",
+        "topic": "coordination",
+        "order": 8,
+        "examples": ["cafe-loop-in-coordination"]
+    },
+    {
+        "id": "concurrency-in-coordination",
+        "concept": "concurrency",
+        "topic": "coordination",
+        "order": 9,
+        "examples": ["cafe-concurrency-in-coordination"]
+    },
+    {
+        "id": "synchronization-in-coordination",
+        "concept": "synchronization",
+        "topic": "coordination",
+        "order": 10,
+        "examples": ["cafe-synchronization-in-coordination"]
+    },
+    {
+        "id": "dependency-in-coordination",
+        "concept": "dependency",
+        "topic": "coordination",
+        "order": 11,
+        "examples": ["cafe-dependency-in-coordination"]
+    },
+    {
+        "id": "orchestration-in-coordination",
+        "concept": "orchestration",
+        "topic": "coordination",
+        "order": 12,
+        "examples": ["cafe-orchestration-in-coordination"]
+    },
+    {
+        "id": "choreography-in-coordination",
+        "concept": "choreography",
+        "topic": "coordination",
+        "order": 13,
+        "examples": ["cafe-choreography-in-coordination"]
+    },
+    {
+        "id": "handoff-in-coordination",
+        "concept": "handoff",
+        "topic": "coordination",
+        "order": 14,
+        "examples": ["cafe-handoff-in-coordination"]
+    },
+    {
+        "id": "deadlock-in-coordination",
+        "concept": "deadlock",
+        "topic": "coordination",
+        "order": 15,
+        "examples": ["cafe-deadlock-in-coordination"]
+    },
+    {
+        "id": "state-in-time",
+        "concept": "state",
+        "topic": "time",
+        "order": 1,
+        "examples": ["cafe-state-in-time"]
+    },
+    {
+        "id": "state-variable-in-time",
+        "concept": "state-variable",
+        "topic": "time",
+        "order": 2,
+        "examples": ["cafe-state-variable-in-time"]
+    },
+    {
+        "id": "initial-state-in-time",
+        "concept": "initial-state",
+        "topic": "time",
+        "order": 3,
+        "examples": ["cafe-initial-state-in-time"]
+    },
+    {
+        "id": "terminal-state-in-time",
+        "concept": "terminal-state",
+        "topic": "time",
+        "order": 4,
+        "examples": ["cafe-terminal-state-in-time"]
+    },
+    {
+        "id": "snapshot-in-time",
+        "concept": "snapshot",
+        "topic": "time",
+        "order": 5,
+        "examples": ["cafe-snapshot-in-time"]
+    },
+    {
+        "id": "transition-in-time",
+        "concept": "transition",
+        "topic": "time",
+        "order": 6,
+        "examples": ["cafe-transition-in-time"]
+    },
+    {
+        "id": "state-machine-in-time",
+        "concept": "state-machine",
+        "topic": "time",
+        "order": 7,
+        "examples": ["cafe-state-machine-in-time"]
+    },
+    {
+        "id": "lifecycle-in-time",
+        "concept": "lifecycle",
+        "topic": "time",
+        "order": 8,
+        "examples": ["cafe-lifecycle-in-time"]
+    },
+    {
+        "id": "history-in-time",
+        "concept": "history",
+        "topic": "time",
+        "order": 9,
+        "examples": ["cafe-history-in-time"]
+    },
+    {
+        "id": "event-in-time",
+        "concept": "event",
+        "topic": "time",
+        "order": 10,
+        "examples": ["cafe-event-in-time"]
+    },
+    {
+        "id": "timestamp-in-time",
+        "concept": "timestamp",
+        "topic": "time",
+        "order": 11,
+        "examples": ["cafe-timestamp-in-time"]
+    },
+    {
+        "id": "duration-in-time",
+        "concept": "duration",
+        "topic": "time",
+        "order": 12,
+        "examples": ["cafe-duration-in-time"]
+    },
+    {
+        "id": "validity-interval-in-time",
+        "concept": "validity-interval",
+        "topic": "time",
+        "order": 13,
+        "examples": ["cafe-validity-interval-in-time"]
+    },
+    {
+        "id": "valid-time-in-time",
+        "concept": "valid-time",
+        "topic": "time",
+        "order": 14,
+        "examples": ["cafe-valid-time-in-time"]
+    },
+    {
+        "id": "transaction-time-in-time",
+        "concept": "transaction-time",
+        "topic": "time",
+        "order": 15,
+        "examples": ["cafe-transaction-time-in-time"]
+    },
+    {
+        "id": "bitemporality-in-time",
+        "concept": "bitemporality",
+        "topic": "time",
+        "order": 16,
+        "examples": ["cafe-bitemporality-in-time"]
+    },
+    {
+        "id": "event-sourcing-in-time",
+        "concept": "event-sourcing",
+        "topic": "time",
+        "order": 17,
+        "examples": ["cafe-event-sourcing-in-time"]
+    },
+    {
+        "id": "temporal-constraint-in-time",
+        "concept": "temporal-constraint",
+        "topic": "time",
+        "order": 18,
+        "examples": ["cafe-temporal-constraint-in-time"]
+    },
+    {
+        "id": "proposition-in-knowledge",
+        "concept": "proposition",
+        "topic": "knowledge",
+        "order": 1,
+        "examples": ["cafe-proposition-in-knowledge"]
+    },
+    {
+        "id": "claim-in-knowledge",
+        "concept": "claim",
+        "topic": "knowledge",
+        "order": 2,
+        "examples": ["cafe-claim-in-knowledge"]
+    },
+    {
+        "id": "fact-in-knowledge",
+        "concept": "fact",
+        "topic": "knowledge",
+        "order": 3,
+        "examples": ["cafe-fact-in-knowledge"]
+    },
+    {
+        "id": "observation-in-knowledge",
+        "concept": "observation",
+        "topic": "knowledge",
+        "order": 4,
+        "examples": ["cafe-observation-in-knowledge"]
+    },
+    {
+        "id": "evidence-in-knowledge",
+        "concept": "evidence",
+        "topic": "knowledge",
+        "order": 5,
+        "examples": ["cafe-evidence-in-knowledge"]
+    },
+    {
+        "id": "provenance-in-knowledge",
+        "concept": "provenance",
+        "topic": "knowledge",
+        "order": 6,
+        "examples": ["cafe-provenance-in-knowledge"]
+    },
+    {
+        "id": "attribution-in-knowledge",
+        "concept": "attribution",
+        "topic": "knowledge",
+        "order": 7,
+        "examples": ["cafe-attribution-in-knowledge"]
+    },
+    {
+        "id": "derivation-in-knowledge",
+        "concept": "derivation",
+        "topic": "knowledge",
+        "order": 8,
+        "examples": ["cafe-derivation-in-knowledge"]
+    },
+    {
+        "id": "confidence-in-knowledge",
+        "concept": "confidence",
+        "topic": "knowledge",
+        "order": 9,
+        "examples": ["cafe-confidence-in-knowledge"]
+    },
+    {
+        "id": "uncertainty-in-knowledge",
+        "concept": "uncertainty",
+        "topic": "knowledge",
+        "order": 10,
+        "examples": ["cafe-uncertainty-in-knowledge"]
+    },
+    {
+        "id": "hypothesis-in-knowledge",
+        "concept": "hypothesis",
+        "topic": "knowledge",
+        "order": 11,
+        "examples": ["cafe-hypothesis-in-knowledge"]
+    },
+    {
+        "id": "assumption-in-knowledge",
+        "concept": "assumption",
+        "topic": "knowledge",
+        "order": 12,
+        "examples": ["cafe-assumption-in-knowledge"]
+    },
+    {
+        "id": "belief-in-knowledge",
+        "concept": "belief",
+        "topic": "knowledge",
+        "order": 13,
+        "examples": ["cafe-belief-in-knowledge"]
+    },
+    {
+        "id": "contradiction-in-knowledge",
+        "concept": "contradiction",
+        "topic": "knowledge",
+        "order": 14,
+        "examples": ["cafe-contradiction-in-knowledge"]
+    },
+    {
+        "id": "retraction-in-knowledge",
+        "concept": "retraction",
+        "topic": "knowledge",
+        "order": 15,
+        "examples": ["cafe-retraction-in-knowledge"]
+    },
+    {
+        "id": "truth-maintenance-in-knowledge",
+        "concept": "truth-maintenance",
+        "topic": "knowledge",
+        "order": 16,
+        "examples": ["cafe-truth-maintenance-in-knowledge"]
+    },
+    {
+        "id": "context-in-knowledge",
+        "concept": "context",
+        "topic": "knowledge",
+        "order": 17,
+        "examples": ["cafe-context-in-knowledge"]
+    },
+    {
+        "id": "open-world-assumption-in-reasoning-foundations",
+        "concept": "open-world-assumption",
+        "topic": "reasoning-foundations",
+        "order": 1,
+        "examples": ["cafe-open-world-assumption-in-reasoning-foundations"]
+    },
+    {
+        "id": "closed-world-assumption-in-reasoning-foundations",
+        "concept": "closed-world-assumption",
+        "topic": "reasoning-foundations",
+        "order": 2,
+        "examples": ["cafe-closed-world-assumption-in-reasoning-foundations"]
+    },
+    {
+        "id": "monotonic-reasoning-in-reasoning-foundations",
+        "concept": "monotonic-reasoning",
+        "topic": "reasoning-foundations",
+        "order": 3,
+        "examples": ["cafe-monotonic-reasoning-in-reasoning-foundations"]
+    },
+    {
+        "id": "non-monotonic-reasoning-in-reasoning-foundations",
+        "concept": "non-monotonic-reasoning",
+        "topic": "reasoning-foundations",
+        "order": 4,
+        "examples": ["cafe-non-monotonic-reasoning-in-reasoning-foundations"]
+    },
+    {
+        "id": "probabilistic-reasoning-in-reasoning-foundations",
+        "concept": "probabilistic-reasoning",
+        "topic": "reasoning-foundations",
+        "order": 5,
+        "examples": ["cafe-probabilistic-reasoning-in-reasoning-foundations"]
+    },
+    {
+        "id": "fuzzy-logic-in-reasoning-foundations",
+        "concept": "fuzzy-logic",
+        "topic": "reasoning-foundations",
+        "order": 6,
+        "examples": ["cafe-fuzzy-logic-in-reasoning-foundations"]
+    },
+    {
+        "id": "paraconsistent-reasoning-in-reasoning-foundations",
+        "concept": "paraconsistent-reasoning",
+        "topic": "reasoning-foundations",
+        "order": 7,
+        "examples": ["cafe-paraconsistent-reasoning-in-reasoning-foundations"]
+    },
+    {
+        "id": "entailment-in-reasoning-foundations",
+        "concept": "entailment",
+        "topic": "reasoning-foundations",
+        "order": 8,
+        "examples": ["cafe-entailment-in-reasoning-foundations"]
+    },
+    {
+        "id": "soundness-in-reasoning-foundations",
+        "concept": "soundness",
+        "topic": "reasoning-foundations",
+        "order": 9,
+        "examples": ["cafe-soundness-in-reasoning-foundations"]
+    },
+    {
+        "id": "completeness-in-reasoning-foundations",
+        "concept": "completeness",
+        "topic": "reasoning-foundations",
+        "order": 10,
+        "examples": ["cafe-completeness-in-reasoning-foundations"]
+    },
+    {
+        "id": "intent-in-intent",
+        "concept": "intent",
+        "topic": "intent",
+        "order": 1,
+        "examples": ["cafe-intent-in-intent"]
+    },
+    {
+        "id": "goal-in-intent",
+        "concept": "goal",
+        "topic": "intent",
+        "order": 2,
+        "examples": ["cafe-goal-in-intent"]
+    },
+    {
+        "id": "objective-in-intent",
+        "concept": "objective",
+        "topic": "intent",
+        "order": 3,
+        "examples": ["cafe-objective-in-intent"]
+    },
+    {
+        "id": "requirement-in-intent",
+        "concept": "requirement",
+        "topic": "intent",
+        "order": 4,
+        "examples": ["cafe-requirement-in-intent"]
+    },
+    {
+        "id": "acceptance-criterion-in-intent",
+        "concept": "acceptance-criterion",
+        "topic": "intent",
+        "order": 5,
+        "examples": ["cafe-acceptance-criterion-in-intent"]
+    },
+    {
+        "id": "value-guiding-in-intent",
+        "concept": "value-guiding",
+        "topic": "intent",
+        "order": 6,
+        "examples": ["cafe-value-guiding-in-intent"]
+    },
+    {
+        "id": "preference-in-intent",
+        "concept": "preference",
+        "topic": "intent",
+        "order": 7,
+        "examples": ["cafe-preference-in-intent"]
+    },
+    {
+        "id": "priority-in-intent",
+        "concept": "priority",
+        "topic": "intent",
+        "order": 8,
+        "examples": ["cafe-priority-in-intent"]
+    },
+    {
+        "id": "utility-in-intent",
+        "concept": "utility",
+        "topic": "intent",
+        "order": 9,
+        "examples": ["cafe-utility-in-intent"]
+    },
+    {
+        "id": "cost-in-intent",
+        "concept": "cost",
+        "topic": "intent",
+        "order": 10,
+        "examples": ["cafe-cost-in-intent"]
+    },
+    {
+        "id": "risk-in-intent",
+        "concept": "risk",
+        "topic": "intent",
+        "order": 11,
+        "examples": ["cafe-risk-in-intent"]
+    },
+    {
+        "id": "strategy-in-intent",
+        "concept": "strategy",
+        "topic": "intent",
+        "order": 12,
+        "examples": ["cafe-strategy-in-intent"]
+    },
+    {
+        "id": "plan-in-intent",
+        "concept": "plan",
+        "topic": "intent",
+        "order": 13,
+        "examples": ["cafe-plan-in-intent"]
+    },
+    {
+        "id": "policy-in-intent",
+        "concept": "policy",
+        "topic": "intent",
+        "order": 14,
+        "examples": ["cafe-policy-in-intent"]
+    },
+    {
+        "id": "obligation-in-intent",
+        "concept": "obligation",
+        "topic": "intent",
+        "order": 15,
+        "examples": ["cafe-obligation-in-intent"]
+    },
+    {
+        "id": "prohibition-in-intent",
+        "concept": "prohibition",
+        "topic": "intent",
+        "order": 16,
+        "examples": ["cafe-prohibition-in-intent"]
+    },
+    {
+        "id": "capability-in-capabilities",
+        "concept": "capability",
+        "topic": "capabilities",
+        "order": 1,
+        "examples": ["cafe-capability-in-capabilities"]
+    },
+    {
+        "id": "function-in-capabilities",
+        "concept": "function",
+        "topic": "capabilities",
+        "order": 2,
+        "examples": ["cafe-function-in-capabilities"]
+    },
+    {
+        "id": "responsibility-in-capabilities",
+        "concept": "responsibility",
+        "topic": "capabilities",
+        "order": 3,
+        "examples": ["cafe-responsibility-in-capabilities"]
+    },
+    {
+        "id": "service-in-capabilities",
+        "concept": "service",
+        "topic": "capabilities",
+        "order": 4,
+        "examples": ["cafe-service-in-capabilities"]
+    },
+    {
+        "id": "functional-decomposition-in-capabilities",
+        "concept": "functional-decomposition",
+        "topic": "capabilities",
+        "order": 5,
+        "examples": ["cafe-functional-decomposition-in-capabilities"]
+    },
+    {
+        "id": "capability-composition-in-capabilities",
+        "concept": "capability-composition",
+        "topic": "capabilities",
+        "order": 6,
+        "examples": ["cafe-capability-composition-in-capabilities"]
+    },
+    {
+        "id": "contract-in-capabilities",
+        "concept": "contract",
+        "topic": "capabilities",
+        "order": 7,
+        "examples": ["cafe-contract-in-capabilities"]
+    },
+    {
+        "id": "allocation-in-capabilities",
+        "concept": "allocation",
+        "topic": "capabilities",
+        "order": 8,
+        "examples": ["cafe-allocation-in-capabilities"]
+    },
+    {
+        "id": "realization-in-capabilities",
+        "concept": "realization",
+        "topic": "capabilities",
+        "order": 9,
+        "examples": ["cafe-realization-in-capabilities"]
+    },
+    {
+        "id": "availability-in-capabilities",
+        "concept": "availability",
+        "topic": "capabilities",
+        "order": 10,
+        "examples": ["cafe-availability-in-capabilities"]
+    },
+    {
+        "id": "capacity-in-capabilities",
+        "concept": "capacity",
+        "topic": "capabilities",
+        "order": 11,
+        "examples": ["cafe-capacity-in-capabilities"]
+    },
+    {
+        "id": "competence-in-capabilities",
+        "concept": "competence",
+        "topic": "capabilities",
+        "order": 12,
+        "examples": ["cafe-competence-in-capabilities"]
+    },
+    {
+        "id": "query-in-operations",
+        "concept": "query",
+        "topic": "operations",
+        "order": 1,
+        "examples": ["cafe-query-in-operations"]
+    },
+    {
+        "id": "traversal-in-operations",
+        "concept": "traversal",
+        "topic": "operations",
+        "order": 2,
+        "examples": ["cafe-traversal-in-operations"]
+    },
+    {
+        "id": "search-in-operations",
+        "concept": "search",
+        "topic": "operations",
+        "order": 3,
+        "examples": ["cafe-search-in-operations"]
+    },
+    {
+        "id": "pattern-matching-in-operations",
+        "concept": "pattern-matching",
+        "topic": "operations",
+        "order": 4,
+        "examples": ["cafe-pattern-matching-in-operations"]
+    },
+    {
+        "id": "classification-in-operations",
+        "concept": "classification",
+        "topic": "operations",
+        "order": 5,
+        "examples": ["cafe-classification-in-operations"]
+    },
+    {
+        "id": "aggregation-in-operations",
+        "concept": "aggregation",
+        "topic": "operations",
+        "order": 6,
+        "examples": ["cafe-aggregation-in-operations"]
+    },
+    {
+        "id": "dependency-analysis-in-operations",
+        "concept": "dependency-analysis",
+        "topic": "operations",
+        "order": 7,
+        "examples": ["cafe-dependency-analysis-in-operations"]
+    },
+    {
+        "id": "impact-analysis-in-operations",
+        "concept": "impact-analysis",
+        "topic": "operations",
+        "order": 8,
+        "examples": ["cafe-impact-analysis-in-operations"]
+    },
+    {
+        "id": "explanation-in-operations",
+        "concept": "explanation",
+        "topic": "operations",
+        "order": 9,
+        "examples": ["cafe-explanation-in-operations"]
+    },
+    {
+        "id": "inference-in-operations",
+        "concept": "inference",
+        "topic": "operations",
+        "order": 10,
+        "examples": ["cafe-inference-in-operations"]
+    },
+    {
+        "id": "deduction-in-operations",
+        "concept": "deduction",
+        "topic": "operations",
+        "order": 11,
+        "examples": ["cafe-deduction-in-operations"]
+    },
+    {
+        "id": "induction-in-operations",
+        "concept": "induction",
+        "topic": "operations",
+        "order": 12,
+        "examples": ["cafe-induction-in-operations"]
+    },
+    {
+        "id": "abduction-in-operations",
+        "concept": "abduction",
+        "topic": "operations",
+        "order": 13,
+        "examples": ["cafe-abduction-in-operations"]
+    },
+    {
+        "id": "prediction-in-operations",
+        "concept": "prediction",
+        "topic": "operations",
+        "order": 14,
+        "examples": ["cafe-prediction-in-operations"]
+    },
+    {
+        "id": "constraint-solving-in-operations",
+        "concept": "constraint-solving",
+        "topic": "operations",
+        "order": 15,
+        "examples": ["cafe-constraint-solving-in-operations"]
+    },
+    {
+        "id": "satisfiability-checking-in-operations",
+        "concept": "satisfiability-checking",
+        "topic": "operations",
+        "order": 16,
+        "examples": ["cafe-satisfiability-checking-in-operations"]
+    },
+    {
+        "id": "extraction-in-operations",
+        "concept": "extraction",
+        "topic": "operations",
+        "order": 17,
+        "examples": ["cafe-extraction-in-operations"]
+    },
+    {
+        "id": "entity-resolution-in-operations",
+        "concept": "entity-resolution",
+        "topic": "operations",
+        "order": 18,
+        "examples": ["cafe-entity-resolution-in-operations"]
+    },
+    {
+        "id": "ontology-learning-in-operations",
+        "concept": "ontology-learning",
+        "topic": "operations",
+        "order": 19,
+        "examples": ["cafe-ontology-learning-in-operations"]
+    },
+    {
+        "id": "knowledge-fusion-in-operations",
+        "concept": "knowledge-fusion",
+        "topic": "operations",
+        "order": 20,
+        "examples": ["cafe-knowledge-fusion-in-operations"]
+    },
+    {
+        "id": "parsing-in-operations",
+        "concept": "parsing",
+        "topic": "operations",
+        "order": 21,
+        "examples": ["cafe-parsing-in-operations"]
+    },
+    {
+        "id": "type-checking-in-operations",
+        "concept": "type-checking",
+        "topic": "operations",
+        "order": 22,
+        "examples": ["cafe-type-checking-in-operations"]
+    },
+    {
+        "id": "validation-in-operations",
+        "concept": "validation",
+        "topic": "operations",
+        "order": 23,
+        "examples": ["cafe-validation-in-operations"]
+    },
+    {
+        "id": "consistency-checking-in-operations",
+        "concept": "consistency-checking",
+        "topic": "operations",
+        "order": 24,
+        "examples": ["cafe-consistency-checking-in-operations"]
+    },
+    {
+        "id": "verification-in-operations",
+        "concept": "verification",
+        "topic": "operations",
+        "order": 25,
+        "examples": ["cafe-verification-in-operations"]
+    },
+    {
+        "id": "testing-in-operations",
+        "concept": "testing",
+        "topic": "operations",
+        "order": 26,
+        "examples": ["cafe-testing-in-operations"]
+    },
+    {
+        "id": "proof-in-operations",
+        "concept": "proof",
+        "topic": "operations",
+        "order": 27,
+        "examples": ["cafe-proof-in-operations"]
+    },
+    {
+        "id": "simulation-in-operations",
+        "concept": "simulation",
+        "topic": "operations",
+        "order": 28,
+        "examples": ["cafe-simulation-in-operations"]
+    },
+    {
+        "id": "planning-in-operations",
+        "concept": "planning",
+        "topic": "operations",
+        "order": 29,
+        "examples": ["cafe-planning-in-operations"]
+    },
+    {
+        "id": "scheduling-in-operations",
+        "concept": "scheduling",
+        "topic": "operations",
+        "order": 30,
+        "examples": ["cafe-scheduling-in-operations"]
+    },
+    {
+        "id": "optimization-in-operations",
+        "concept": "optimization",
+        "topic": "operations",
+        "order": 31,
+        "examples": ["cafe-optimization-in-operations"]
+    },
+    {
+        "id": "decision-making-in-operations",
+        "concept": "decision-making",
+        "topic": "operations",
+        "order": 32,
+        "examples": ["cafe-decision-making-in-operations"]
+    },
+    {
+        "id": "execution-in-operations",
+        "concept": "execution",
+        "topic": "operations",
+        "order": 33,
+        "examples": ["cafe-execution-in-operations"]
+    },
+    {
+        "id": "monitoring-in-operations",
+        "concept": "monitoring",
+        "topic": "operations",
+        "order": 34,
+        "examples": ["cafe-monitoring-in-operations"]
+    },
+    {
+        "id": "reconciliation-in-operations",
+        "concept": "reconciliation",
+        "topic": "operations",
+        "order": 35,
+        "examples": ["cafe-reconciliation-in-operations"]
+    },
+    {
+        "id": "adaptation-in-operations",
+        "concept": "adaptation",
+        "topic": "operations",
+        "order": 36,
+        "examples": ["cafe-adaptation-in-operations"]
+    },
+    {
+        "id": "mapping-in-operations",
+        "concept": "mapping",
+        "topic": "operations",
+        "order": 37,
+        "examples": ["cafe-mapping-in-operations"]
+    },
+    {
+        "id": "transformation-in-operations",
+        "concept": "transformation",
+        "topic": "operations",
+        "order": 38,
+        "examples": ["cafe-transformation-in-operations"]
+    },
+    {
+        "id": "normalization-in-operations",
+        "concept": "normalization",
+        "topic": "operations",
+        "order": 39,
+        "examples": ["cafe-normalization-in-operations"]
+    },
+    {
+        "id": "projection-in-operations",
+        "concept": "projection",
+        "topic": "operations",
+        "order": 40,
+        "examples": ["cafe-projection-in-operations"]
+    },
+    {
+        "id": "generation-in-operations",
+        "concept": "generation",
+        "topic": "operations",
+        "order": 41,
+        "examples": ["cafe-generation-in-operations"]
+    },
+    {
+        "id": "comparison-in-operations",
+        "concept": "comparison",
+        "topic": "operations",
+        "order": 42,
+        "examples": ["cafe-comparison-in-operations"]
+    },
+    {
+        "id": "merge-in-operations",
+        "concept": "merge",
+        "topic": "operations",
+        "order": 43,
+        "examples": ["cafe-merge-in-operations"]
+    },
+    {
+        "id": "migration-in-operations",
+        "concept": "migration",
+        "topic": "operations",
+        "order": 44,
+        "examples": ["cafe-migration-in-operations"]
+    },
+    {
+        "id": "formal-syntax-in-verification",
+        "concept": "formal-syntax",
+        "topic": "verification",
+        "order": 1,
+        "examples": ["cafe-formal-syntax-in-verification"]
+    },
+    {
+        "id": "formal-semantics-in-verification",
+        "concept": "formal-semantics",
+        "topic": "verification",
+        "order": 2,
+        "examples": ["cafe-formal-semantics-in-verification"]
+    },
+    {
+        "id": "specification-in-verification",
+        "concept": "specification",
+        "topic": "verification",
+        "order": 3,
+        "examples": ["cafe-specification-in-verification"]
+    },
+    {
+        "id": "property-verification-in-verification",
+        "concept": "property-verification",
+        "topic": "verification",
+        "order": 4,
+        "examples": ["cafe-property-verification-in-verification"]
+    },
+    {
+        "id": "safety-in-verification",
+        "concept": "safety",
+        "topic": "verification",
+        "order": 5,
+        "examples": ["cafe-safety-in-verification"]
+    },
+    {
+        "id": "liveness-in-verification",
+        "concept": "liveness",
+        "topic": "verification",
+        "order": 6,
+        "examples": ["cafe-liveness-in-verification"]
+    },
+    {
+        "id": "reachability-in-verification",
+        "concept": "reachability",
+        "topic": "verification",
+        "order": 7,
+        "examples": ["cafe-reachability-in-verification"]
+    },
+    {
+        "id": "satisfiability-in-verification",
+        "concept": "satisfiability",
+        "topic": "verification",
+        "order": 8,
+        "examples": ["cafe-satisfiability-in-verification"]
+    },
+    {
+        "id": "temporal-logic-in-verification",
+        "concept": "temporal-logic",
+        "topic": "verification",
+        "order": 9,
+        "examples": ["cafe-temporal-logic-in-verification"]
+    },
+    {
+        "id": "model-checking-in-verification",
+        "concept": "model-checking",
+        "topic": "verification",
+        "order": 10,
+        "examples": ["cafe-model-checking-in-verification"]
+    },
+    {
+        "id": "theorem-proving-in-verification",
+        "concept": "theorem-proving",
+        "topic": "verification",
+        "order": 11,
+        "examples": ["cafe-theorem-proving-in-verification"]
+    },
+    {
+        "id": "counterexample-in-verification",
+        "concept": "counterexample",
+        "topic": "verification",
+        "order": 12,
+        "examples": ["cafe-counterexample-in-verification"]
+    },
+    {
+        "id": "proof-obligation-in-verification",
+        "concept": "proof-obligation",
+        "topic": "verification",
+        "order": 13,
+        "examples": ["cafe-proof-obligation-in-verification"]
+    },
+    {
+        "id": "refinement-in-verification",
+        "concept": "refinement",
+        "topic": "verification",
+        "order": 14,
+        "examples": ["cafe-refinement-in-verification"]
+    },
+    {
+        "id": "implementation-conformance-in-verification",
+        "concept": "implementation-conformance",
+        "topic": "verification",
+        "order": 15,
+        "examples": ["cafe-implementation-conformance-in-verification"]
+    },
+    {
+        "id": "real-world-validity-in-verification",
+        "concept": "real-world-validity",
+        "topic": "verification",
+        "order": 16,
+        "examples": ["cafe-real-world-validity-in-verification"]
+    },
+    {
+        "id": "traceability-in-verification",
+        "concept": "traceability",
+        "topic": "verification",
+        "order": 17,
+        "examples": ["cafe-traceability-in-verification"]
+    },
+    {
+        "id": "scenario-in-decisions",
+        "concept": "scenario",
+        "topic": "decisions",
+        "order": 1,
+        "examples": ["cafe-scenario-in-decisions"]
+    },
+    {
+        "id": "simulation-in-decisions",
+        "concept": "simulation",
+        "topic": "decisions",
+        "order": 2,
+        "examples": ["cafe-simulation-in-decisions"]
+    },
+    {
+        "id": "scenario-analysis-in-decisions",
+        "concept": "scenario-analysis",
+        "topic": "decisions",
+        "order": 3,
+        "examples": ["cafe-scenario-analysis-in-decisions"]
+    },
+    {
+        "id": "sensitivity-analysis-in-decisions",
+        "concept": "sensitivity-analysis",
+        "topic": "decisions",
+        "order": 4,
+        "examples": ["cafe-sensitivity-analysis-in-decisions"]
+    },
+    {
+        "id": "planning-problem-in-decisions",
+        "concept": "planning-problem",
+        "topic": "decisions",
+        "order": 5,
+        "examples": ["cafe-planning-problem-in-decisions"]
+    },
+    {
+        "id": "plan-search-in-decisions",
+        "concept": "plan-search",
+        "topic": "decisions",
+        "order": 6,
+        "examples": ["cafe-plan-search-in-decisions"]
+    },
+    {
+        "id": "feasible-solution-in-decisions",
+        "concept": "feasible-solution",
+        "topic": "decisions",
+        "order": 7,
+        "examples": ["cafe-feasible-solution-in-decisions"]
+    },
+    {
+        "id": "objective-function-in-decisions",
+        "concept": "objective-function",
+        "topic": "decisions",
+        "order": 8,
+        "examples": ["cafe-objective-function-in-decisions"]
+    },
+    {
+        "id": "optimization-in-decisions",
+        "concept": "optimization",
+        "topic": "decisions",
+        "order": 9,
+        "examples": ["cafe-optimization-in-decisions"]
+    },
+    {
+        "id": "trade-off-in-decisions",
+        "concept": "trade-off",
+        "topic": "decisions",
+        "order": 10,
+        "examples": ["cafe-trade-off-in-decisions"]
+    },
+    {
+        "id": "scheduling-in-decisions",
+        "concept": "scheduling",
+        "topic": "decisions",
+        "order": 11,
+        "examples": ["cafe-scheduling-in-decisions"]
+    },
+    {
+        "id": "policy-in-decisions",
+        "concept": "policy",
+        "topic": "decisions",
+        "order": 12,
+        "examples": ["cafe-policy-in-decisions"]
+    },
+    {
+        "id": "deterministic-model-in-decisions",
+        "concept": "deterministic-model",
+        "topic": "decisions",
+        "order": 13,
+        "examples": ["cafe-deterministic-model-in-decisions"]
+    },
+    {
+        "id": "stochastic-model-in-decisions",
+        "concept": "stochastic-model",
+        "topic": "decisions",
+        "order": 14,
+        "examples": ["cafe-stochastic-model-in-decisions"]
+    },
+    {
+        "id": "robustness-in-decisions",
+        "concept": "robustness",
+        "topic": "decisions",
+        "order": 15,
+        "examples": ["cafe-robustness-in-decisions"]
+    },
+    {
+        "id": "abstract-model-in-transformation",
+        "concept": "abstract-model",
+        "topic": "transformation",
+        "order": 1,
+        "examples": ["cafe-abstract-model-in-transformation"]
+    },
+    {
+        "id": "canonical-model-in-transformation",
+        "concept": "canonical-model",
+        "topic": "transformation",
+        "order": 2,
+        "examples": ["cafe-canonical-model-in-transformation"]
+    },
+    {
+        "id": "serialization-in-transformation",
+        "concept": "serialization",
+        "topic": "transformation",
+        "order": 3,
+        "examples": ["cafe-serialization-in-transformation"]
+    },
+    {
+        "id": "deserialization-in-transformation",
+        "concept": "deserialization",
+        "topic": "transformation",
+        "order": 4,
+        "examples": ["cafe-deserialization-in-transformation"]
+    },
+    {
+        "id": "mapping-in-transformation",
+        "concept": "mapping",
+        "topic": "transformation",
+        "order": 5,
+        "examples": ["cafe-mapping-in-transformation"]
+    },
+    {
+        "id": "transformation-in-transformation",
+        "concept": "transformation",
+        "topic": "transformation",
+        "order": 6,
+        "examples": ["cafe-transformation-in-transformation"]
+    },
+    {
+        "id": "normalization-in-transformation",
+        "concept": "normalization",
+        "topic": "transformation",
+        "order": 7,
+        "examples": ["cafe-normalization-in-transformation"]
+    },
+    {
+        "id": "projection-in-transformation",
+        "concept": "projection",
+        "topic": "transformation",
+        "order": 8,
+        "examples": ["cafe-projection-in-transformation"]
+    },
+    {
+        "id": "view-in-transformation",
+        "concept": "view",
+        "topic": "transformation",
+        "order": 9,
+        "examples": ["cafe-view-in-transformation"]
+    },
+    {
+        "id": "viewpoint-in-transformation",
+        "concept": "viewpoint",
+        "topic": "transformation",
+        "order": 10,
+        "examples": ["cafe-viewpoint-in-transformation"]
+    },
+    {
+        "id": "materialization-in-transformation",
+        "concept": "materialization",
+        "topic": "transformation",
+        "order": 11,
+        "examples": ["cafe-materialization-in-transformation"]
+    },
+    {
+        "id": "code-generation-in-transformation",
+        "concept": "code-generation",
+        "topic": "transformation",
+        "order": 12,
+        "examples": ["cafe-code-generation-in-transformation"]
+    },
+    {
+        "id": "reverse-engineering-in-transformation",
+        "concept": "reverse-engineering",
+        "topic": "transformation",
+        "order": 13,
+        "examples": ["cafe-reverse-engineering-in-transformation"]
+    },
+    {
+        "id": "round-trip-engineering-in-transformation",
+        "concept": "round-trip-engineering",
+        "topic": "transformation",
+        "order": 14,
+        "examples": ["cafe-round-trip-engineering-in-transformation"]
+    },
+    {
+        "id": "structural-diff-in-transformation",
+        "concept": "structural-diff",
+        "topic": "transformation",
+        "order": 15,
+        "examples": ["cafe-structural-diff-in-transformation"]
+    },
+    {
+        "id": "semantic-diff-in-transformation",
+        "concept": "semantic-diff",
+        "topic": "transformation",
+        "order": 16,
+        "examples": ["cafe-semantic-diff-in-transformation"]
+    },
+    {
+        "id": "interoperability-in-interoperability",
+        "concept": "interoperability",
+        "topic": "interoperability",
+        "order": 1,
+        "examples": ["cafe-interoperability-in-interoperability"]
+    },
+    {
+        "id": "syntactic-compatibility-in-interoperability",
+        "concept": "syntactic-compatibility",
+        "topic": "interoperability",
+        "order": 2,
+        "examples": ["cafe-syntactic-compatibility-in-interoperability"]
+    },
+    {
+        "id": "semantic-alignment-in-interoperability",
+        "concept": "semantic-alignment",
+        "topic": "interoperability",
+        "order": 3,
+        "examples": ["cafe-semantic-alignment-in-interoperability"]
+    },
+    {
+        "id": "semantic-equivalence-in-interoperability",
+        "concept": "semantic-equivalence",
+        "topic": "interoperability",
+        "order": 4,
+        "examples": ["cafe-semantic-equivalence-in-interoperability"]
+    },
+    {
+        "id": "portability-in-interoperability",
+        "concept": "portability",
+        "topic": "interoperability",
+        "order": 5,
+        "examples": ["cafe-portability-in-interoperability"]
+    },
+    {
+        "id": "compatibility-in-interoperability",
+        "concept": "compatibility",
+        "topic": "interoperability",
+        "order": 6,
+        "examples": ["cafe-compatibility-in-interoperability"]
+    },
+    {
+        "id": "adapter-in-interoperability",
+        "concept": "adapter",
+        "topic": "interoperability",
+        "order": 7,
+        "examples": ["cafe-adapter-in-interoperability"]
+    },
+    {
+        "id": "mapping-loss-in-interoperability",
+        "concept": "mapping-loss",
+        "topic": "interoperability",
+        "order": 8,
+        "examples": ["cafe-mapping-loss-in-interoperability"]
+    },
+    {
+        "id": "stable-identifier-in-interoperability",
+        "concept": "stable-identifier",
+        "topic": "interoperability",
+        "order": 9,
+        "examples": ["cafe-stable-identifier-in-interoperability"]
+    },
+    {
+        "id": "implementation-independence-in-realization",
+        "concept": "implementation-independence",
+        "topic": "realization",
+        "order": 1,
+        "examples": ["cafe-implementation-independence-in-realization"]
+    },
+    {
+        "id": "realization-in-realization",
+        "concept": "realization",
+        "topic": "realization",
+        "order": 2,
+        "examples": ["cafe-realization-in-realization"]
+    },
+    {
+        "id": "executor-in-realization",
+        "concept": "executor",
+        "topic": "realization",
+        "order": 3,
+        "examples": ["cafe-executor-in-realization"]
+    },
+    {
+        "id": "interpreter-in-realization",
+        "concept": "interpreter",
+        "topic": "realization",
+        "order": 4,
+        "examples": ["cafe-interpreter-in-realization"]
+    },
+    {
+        "id": "compiler-in-realization",
+        "concept": "compiler",
+        "topic": "realization",
+        "order": 5,
+        "examples": ["cafe-compiler-in-realization"]
+    },
+    {
+        "id": "binding-in-realization",
+        "concept": "binding",
+        "topic": "realization",
+        "order": 6,
+        "examples": ["cafe-binding-in-realization"]
+    },
+    {
+        "id": "adapter-in-realization",
+        "concept": "adapter",
+        "topic": "realization",
+        "order": 7,
+        "examples": ["cafe-adapter-in-realization"]
+    },
+    {
+        "id": "actuator-in-realization",
+        "concept": "actuator",
+        "topic": "realization",
+        "order": 8,
+        "examples": ["cafe-actuator-in-realization"]
+    },
+    {
+        "id": "sensor-in-realization",
+        "concept": "sensor",
+        "topic": "realization",
+        "order": 9,
+        "examples": ["cafe-sensor-in-realization"]
+    },
+    {
+        "id": "execution-semantics-in-realization",
+        "concept": "execution-semantics",
+        "topic": "realization",
+        "order": 10,
+        "examples": ["cafe-execution-semantics-in-realization"]
+    },
+    {
+        "id": "controller-in-realization",
+        "concept": "controller",
+        "topic": "realization",
+        "order": 11,
+        "examples": ["cafe-controller-in-realization"]
+    },
+    {
+        "id": "desired-state-in-realization",
+        "concept": "desired-state",
+        "topic": "realization",
+        "order": 12,
+        "examples": ["cafe-desired-state-in-realization"]
+    },
+    {
+        "id": "observed-state-in-realization",
+        "concept": "observed-state",
+        "topic": "realization",
+        "order": 13,
+        "examples": ["cafe-observed-state-in-realization"]
+    },
+    {
+        "id": "reconciliation-loop-in-realization",
+        "concept": "reconciliation-loop",
+        "topic": "realization",
+        "order": 14,
+        "examples": ["cafe-reconciliation-loop-in-realization"]
+    },
+    {
+        "id": "human-execution-in-realization",
+        "concept": "human-execution",
+        "topic": "realization",
+        "order": 15,
+        "examples": ["cafe-human-execution-in-realization"]
+    },
+    {
+        "id": "agentic-realization-in-realization",
+        "concept": "agentic-realization",
+        "topic": "realization",
+        "order": 16,
+        "examples": ["cafe-agentic-realization-in-realization"]
+    },
+    {
+        "id": "revision-in-evolution",
+        "concept": "revision",
+        "topic": "evolution",
+        "order": 1,
+        "examples": ["cafe-revision-in-evolution"]
+    },
+    {
+        "id": "versioning-in-evolution",
+        "concept": "versioning",
+        "topic": "evolution",
+        "order": 2,
+        "examples": ["cafe-versioning-in-evolution"]
+    },
+    {
+        "id": "diff-in-evolution",
+        "concept": "diff",
+        "topic": "evolution",
+        "order": 3,
+        "examples": ["cafe-diff-in-evolution"]
+    },
+    {
+        "id": "semantic-diff-in-evolution",
+        "concept": "semantic-diff",
+        "topic": "evolution",
+        "order": 4,
+        "examples": ["cafe-semantic-diff-in-evolution"]
+    },
+    {
+        "id": "patch-in-evolution",
+        "concept": "patch",
+        "topic": "evolution",
+        "order": 5,
+        "examples": ["cafe-patch-in-evolution"]
+    },
+    {
+        "id": "migration-in-evolution",
+        "concept": "migration",
+        "topic": "evolution",
+        "order": 6,
+        "examples": ["cafe-migration-in-evolution"]
+    },
+    {
+        "id": "schema-evolution-in-evolution",
+        "concept": "schema-evolution",
+        "topic": "evolution",
+        "order": 7,
+        "examples": ["cafe-schema-evolution-in-evolution"]
+    },
+    {
+        "id": "ontology-evolution-in-evolution",
+        "concept": "ontology-evolution",
+        "topic": "evolution",
+        "order": 8,
+        "examples": ["cafe-ontology-evolution-in-evolution"]
+    },
+    {
+        "id": "metamodel-evolution-in-evolution",
+        "concept": "metamodel-evolution",
+        "topic": "evolution",
+        "order": 9,
+        "examples": ["cafe-metamodel-evolution-in-evolution"]
+    },
+    {
+        "id": "model-merging-in-evolution",
+        "concept": "model-merging",
+        "topic": "evolution",
+        "order": 10,
+        "examples": ["cafe-model-merging-in-evolution"]
+    },
+    {
+        "id": "conflict-resolution-in-evolution",
+        "concept": "conflict-resolution",
+        "topic": "evolution",
+        "order": 11,
+        "examples": ["cafe-conflict-resolution-in-evolution"]
+    },
+    {
+        "id": "deprecation-in-evolution",
+        "concept": "deprecation",
+        "topic": "evolution",
+        "order": 12,
+        "examples": ["cafe-deprecation-in-evolution"]
+    },
+    {
+        "id": "compatibility-in-evolution",
+        "concept": "compatibility",
+        "topic": "evolution",
+        "order": 13,
+        "examples": ["cafe-compatibility-in-evolution"]
+    },
+    {
+        "id": "synchronization-in-evolution",
+        "concept": "synchronization",
+        "topic": "evolution",
+        "order": 14,
+        "examples": ["cafe-synchronization-in-evolution"]
+    },
+    {
+        "id": "self-modeling-in-evolution",
+        "concept": "self-modeling",
+        "topic": "evolution",
+        "order": 15,
+        "examples": ["cafe-self-modeling-in-evolution"]
+    },
+    {
+        "id": "reflection-in-evolution",
+        "concept": "reflection",
+        "topic": "evolution",
+        "order": 16,
+        "examples": ["cafe-reflection-in-evolution"]
+    },
+    {
+        "id": "self-modification-in-evolution",
+        "concept": "self-modification",
+        "topic": "evolution",
+        "order": 17,
+        "examples": ["cafe-self-modification-in-evolution"]
+    },
+    {
+        "id": "authority-in-governance",
+        "concept": "authority",
+        "topic": "governance",
+        "order": 1,
+        "examples": ["cafe-authority-in-governance"]
+    },
+    {
+        "id": "ownership-in-governance",
+        "concept": "ownership",
+        "topic": "governance",
+        "order": 2,
+        "examples": ["cafe-ownership-in-governance"]
+    },
+    {
+        "id": "permission-in-governance",
+        "concept": "permission",
+        "topic": "governance",
+        "order": 3,
+        "examples": ["cafe-permission-in-governance"]
+    },
+    {
+        "id": "delegation-in-governance",
+        "concept": "delegation",
+        "topic": "governance",
+        "order": 4,
+        "examples": ["cafe-delegation-in-governance"]
+    },
+    {
+        "id": "approval-in-governance",
+        "concept": "approval",
+        "topic": "governance",
+        "order": 5,
+        "examples": ["cafe-approval-in-governance"]
+    },
+    {
+        "id": "separation-of-duties-in-governance",
+        "concept": "separation-of-duties",
+        "topic": "governance",
+        "order": 6,
+        "examples": ["cafe-separation-of-duties-in-governance"]
+    },
+    {
+        "id": "accountability-in-governance",
+        "concept": "accountability",
+        "topic": "governance",
+        "order": 7,
+        "examples": ["cafe-accountability-in-governance"]
+    },
+    {
+        "id": "audit-trail-in-governance",
+        "concept": "audit-trail",
+        "topic": "governance",
+        "order": 8,
+        "examples": ["cafe-audit-trail-in-governance"]
+    },
+    {
+        "id": "traceability-in-governance",
+        "concept": "traceability",
+        "topic": "governance",
+        "order": 9,
+        "examples": ["cafe-traceability-in-governance"]
+    },
+    {
+        "id": "controlled-evolution-in-governance",
+        "concept": "controlled-evolution",
+        "topic": "governance",
+        "order": 10,
+        "examples": ["cafe-controlled-evolution-in-governance"]
+    },
+    {
+        "id": "source-of-authority-in-governance",
+        "concept": "source-of-authority",
+        "topic": "governance",
+        "order": 11,
+        "examples": ["cafe-source-of-authority-in-governance"]
+    },
+    {
+        "id": "policy-enforcement-in-governance",
+        "concept": "policy-enforcement",
+        "topic": "governance",
+        "order": 12,
+        "examples": ["cafe-policy-enforcement-in-governance"]
+    },
+    {
+        "id": "static-model-in-living",
+        "concept": "static-model",
+        "topic": "living",
+        "order": 1,
+        "examples": ["cafe-static-model-in-living"]
+    },
+    {
+        "id": "typed-model-in-living",
+        "concept": "typed-model",
+        "topic": "living",
+        "order": 2,
+        "examples": ["cafe-typed-model-in-living"]
+    },
+    {
+        "id": "semantic-model-in-living",
+        "concept": "semantic-model",
+        "topic": "living",
+        "order": 3,
+        "examples": ["cafe-semantic-model-in-living"]
+    },
+    {
+        "id": "living-model-in-living",
+        "concept": "living-model",
+        "topic": "living",
+        "order": 4,
+        "examples": ["cafe-living-model-in-living"]
+    },
+    {
+        "id": "executable-model-in-living",
+        "concept": "executable-model",
+        "topic": "living",
+        "order": 5,
+        "examples": ["cafe-executable-model-in-living"]
+    },
+    {
+        "id": "reflective-model-in-living",
+        "concept": "reflective-model",
+        "topic": "living",
+        "order": 6,
+        "examples": ["cafe-reflective-model-in-living"]
+    },
+    {
+        "id": "self-evolving-model-in-living",
+        "concept": "self-evolving-model",
+        "topic": "living",
+        "order": 7,
+        "examples": ["cafe-self-evolving-model-in-living"]
+    },
+    {
+        "id": "model-at-runtime-in-living",
+        "concept": "model-at-runtime",
+        "topic": "living",
+        "order": 8,
+        "examples": ["cafe-model-at-runtime-in-living"]
+    },
+    {
+        "id": "digital-twin-in-twins",
+        "concept": "digital-twin",
+        "topic": "twins",
+        "order": 1,
+        "examples": ["cafe-digital-twin-in-twins"]
+    },
+    {
+        "id": "digital-thread-in-twins",
+        "concept": "digital-thread",
+        "topic": "twins",
+        "order": 2,
+        "examples": ["cafe-digital-thread-in-twins"]
+    },
+    {
+        "id": "observation-in-twins",
+        "concept": "observation",
+        "topic": "twins",
+        "order": 3,
+        "examples": ["cafe-observation-in-twins"]
+    },
+    {
+        "id": "state-estimation-in-twins",
+        "concept": "state-estimation",
+        "topic": "twins",
+        "order": 4,
+        "examples": ["cafe-state-estimation-in-twins"]
+    },
+    {
+        "id": "drift-in-twins",
+        "concept": "drift",
+        "topic": "twins",
+        "order": 5,
+        "examples": ["cafe-drift-in-twins"]
+    },
+    {
+        "id": "feedback-loop-in-twins",
+        "concept": "feedback-loop",
+        "topic": "twins",
+        "order": 6,
+        "examples": ["cafe-feedback-loop-in-twins"]
+    },
+    {
+        "id": "cybernetics-in-twins",
+        "concept": "cybernetics",
+        "topic": "twins",
+        "order": 7,
+        "examples": ["cafe-cybernetics-in-twins"]
+    },
+    {
+        "id": "desired-state-management-in-twins",
+        "concept": "desired-state-management",
+        "topic": "twins",
+        "order": 8,
+        "examples": ["cafe-desired-state-management-in-twins"]
+    },
+    {
+        "id": "reconciliation-in-twins",
+        "concept": "reconciliation",
+        "topic": "twins",
+        "order": 9,
+        "examples": ["cafe-reconciliation-in-twins"]
+    },
+    {
+        "id": "control-action-in-twins",
+        "concept": "control-action",
+        "topic": "twins",
+        "order": 10,
+        "examples": ["cafe-control-action-in-twins"]
+    },
+    {
+        "id": "model-centric-system-in-organizations",
+        "concept": "model-centric-system",
+        "topic": "organizations",
+        "order": 1,
+        "examples": ["cafe-model-centric-system-in-organizations"]
+    },
+    {
+        "id": "application-centric-system-in-organizations",
+        "concept": "application-centric-system",
+        "topic": "organizations",
+        "order": 2,
+        "examples": ["cafe-application-centric-system-in-organizations"]
+    },
+    {
+        "id": "business-as-code-in-organizations",
+        "concept": "business-as-code",
+        "topic": "organizations",
+        "order": 3,
+        "examples": ["cafe-business-as-code-in-organizations"]
+    },
+    {
+        "id": "declarative-management-in-organizations",
+        "concept": "declarative-management",
+        "topic": "organizations",
+        "order": 4,
+        "examples": ["cafe-declarative-management-in-organizations"]
+    },
+    {
+        "id": "spec-driven-development-in-organizations",
+        "concept": "spec-driven-development",
+        "topic": "organizations",
+        "order": 5,
+        "examples": ["cafe-spec-driven-development-in-organizations"]
+    },
+    {
+        "id": "operational-model-in-organizations",
+        "concept": "operational-model",
+        "topic": "organizations",
+        "order": 6,
+        "examples": ["cafe-operational-model-in-organizations"]
+    },
+    {
+        "id": "sociotechnical-system-in-organizations",
+        "concept": "sociotechnical-system",
+        "topic": "organizations",
+        "order": 7,
+        "examples": ["cafe-sociotechnical-system-in-organizations"]
+    },
+    {
+        "id": "institutional-rule-in-organizations",
+        "concept": "institutional-rule",
+        "topic": "organizations",
+        "order": 8,
+        "examples": ["cafe-institutional-rule-in-organizations"]
+    },
+    {
+        "id": "knowledge-extraction-in-ai",
+        "concept": "knowledge-extraction",
+        "topic": "ai",
+        "order": 1,
+        "examples": ["cafe-knowledge-extraction-in-ai"]
+    },
+    {
+        "id": "concept-discovery-in-ai",
+        "concept": "concept-discovery",
+        "topic": "ai",
+        "order": 2,
+        "examples": ["cafe-concept-discovery-in-ai"]
+    },
+    {
+        "id": "grounding-in-ai",
+        "concept": "grounding",
+        "topic": "ai",
+        "order": 3,
+        "examples": ["cafe-grounding-in-ai"]
+    },
+    {
+        "id": "entity-resolution-in-ai",
+        "concept": "entity-resolution",
+        "topic": "ai",
+        "order": 4,
+        "examples": ["cafe-entity-resolution-in-ai"]
+    },
+    {
+        "id": "semantic-retrieval-in-ai",
+        "concept": "semantic-retrieval",
+        "topic": "ai",
+        "order": 5,
+        "examples": ["cafe-semantic-retrieval-in-ai"]
+    },
+    {
+        "id": "candidate-change-in-ai",
+        "concept": "candidate-change",
+        "topic": "ai",
+        "order": 6,
+        "examples": ["cafe-candidate-change-in-ai"]
+    },
+    {
+        "id": "agentic-planning-in-ai",
+        "concept": "agentic-planning",
+        "topic": "ai",
+        "order": 7,
+        "examples": ["cafe-agentic-planning-in-ai"]
+    },
+    {
+        "id": "tool-binding-in-ai",
+        "concept": "tool-binding",
+        "topic": "ai",
+        "order": 8,
+        "examples": ["cafe-tool-binding-in-ai"]
+    },
+    {
+        "id": "human-oversight-in-ai",
+        "concept": "human-oversight",
+        "topic": "ai",
+        "order": 9,
+        "examples": ["cafe-human-oversight-in-ai"]
+    },
+    {
+        "id": "evidence-backed-review-in-ai",
+        "concept": "evidence-backed-review",
+        "topic": "ai",
+        "order": 10,
+        "examples": ["cafe-evidence-backed-review-in-ai"]
+    },
+    {
+        "id": "top-down-modeling-in-methodology",
+        "concept": "top-down-modeling",
+        "topic": "methodology",
+        "order": 1,
+        "examples": ["cafe-top-down-modeling-in-methodology"]
+    },
+    {
+        "id": "bottom-up-modeling-in-methodology",
+        "concept": "bottom-up-modeling",
+        "topic": "methodology",
+        "order": 2,
+        "examples": ["cafe-bottom-up-modeling-in-methodology"]
+    },
+    {
+        "id": "domain-modeling-in-methodology",
+        "concept": "domain-modeling",
+        "topic": "methodology",
+        "order": 3,
+        "examples": ["cafe-domain-modeling-in-methodology"]
+    },
+    {
+        "id": "bounded-context-in-methodology",
+        "concept": "bounded-context",
+        "topic": "methodology",
+        "order": 4,
+        "examples": ["cafe-bounded-context-in-methodology"]
+    },
+    {
+        "id": "domain-storytelling-in-methodology",
+        "concept": "domain-storytelling",
+        "topic": "methodology",
+        "order": 5,
+        "examples": ["cafe-domain-storytelling-in-methodology"]
+    },
+    {
+        "id": "event-centered-modeling-in-methodology",
+        "concept": "event-centered-modeling",
+        "topic": "methodology",
+        "order": 6,
+        "examples": ["cafe-event-centered-modeling-in-methodology"]
+    },
+    {
+        "id": "capability-based-modeling-in-methodology",
+        "concept": "capability-based-modeling",
+        "topic": "methodology",
+        "order": 7,
+        "examples": ["cafe-capability-based-modeling-in-methodology"]
+    },
+    {
+        "id": "goal-oriented-modeling-in-methodology",
+        "concept": "goal-oriented-modeling",
+        "topic": "methodology",
+        "order": 8,
+        "examples": ["cafe-goal-oriented-modeling-in-methodology"]
+    },
+    {
+        "id": "model-based-systems-engineering-in-methodology",
+        "concept": "model-based-systems-engineering",
+        "topic": "methodology",
+        "order": 9,
+        "examples": ["cafe-model-based-systems-engineering-in-methodology"]
+    },
+    {
+        "id": "vertical-slice-in-methodology",
+        "concept": "vertical-slice",
+        "topic": "methodology",
+        "order": 10,
+        "examples": ["cafe-vertical-slice-in-methodology"]
+    },
+    {
+        "id": "progressive-refinement-in-methodology",
+        "concept": "progressive-refinement",
+        "topic": "methodology",
+        "order": 11,
+        "examples": ["cafe-progressive-refinement-in-methodology"]
+    }
+]

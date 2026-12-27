@@ -1,16 +1,18 @@
 ---
 type: Decision
 title: How small the conceptual model can be
-description: Open questions about shared constraints, complex facts, concepts versus instances and sources.
+description: Open questions about shared constraints, concepts versus instances and sources of single assertions.
 tags: [open, content-model]
-generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
+generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-27" }
 ---
 
 # How small the conceptual model can be
 
-## Already fixed
+## Where it stands
 
-Concepts own meaning, placements own presentation, examples bind domain roles and typed statements carry relationships. A graph, a database schema or a TypeScript interface is a representation of the model. The model of the Atlas is not the café model that it describes.
+Four kinds of record were enough for the author's five test cases: one meaning used in two places, one name with two meanings, a fact with several roles, a later correction, and a factory example that replaces a café one without editing the concept. A fact with several roles stays in an example for now.
+
+A graph, a database schema or a TypeScript interface is a representation of the model. The [records](../../development/content-editing.md#records) are the representation in use.
 
 ## Questions
 
@@ -20,12 +22,6 @@ Concepts own meaning, placements own presentation, examples bind domain roles an
 - How do sources attach to a single assertion?
 
 The complete schema is also open. Exploring these questions does not settle the details that are deferred.
-
-## Options
-
-No option has been selected.
-
-The author's record holds a proposal to test any candidate on the same small cases: one meaning used in two places, one name with two meanings, a fact with several roles, a later correction, and a factory example that replaces a café one without editing the concept. An earlier sketch of record types was for discussion only. It does not require each box to be stored separately.
 
 ## Related
 

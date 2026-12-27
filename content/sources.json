@@ -1,0 +1,327 @@
+[
+    {
+        "id": "gql",
+        "title": "GQL",
+        "url": "https://www.gqlstandards.org/"
+    },
+    {
+        "id": "rdf",
+        "title": "RDF",
+        "url": "https://www.w3.org/TR/rdf11-concepts/"
+    },
+    {
+        "id": "rdfs",
+        "title": "RDFS",
+        "url": "https://www.w3.org/TR/rdf-schema/"
+    },
+    {
+        "id": "owl",
+        "title": "OWL",
+        "url": "https://www.w3.org/TR/owl-overview/"
+    },
+    {
+        "id": "json-ld",
+        "title": "JSON-LD",
+        "url": "https://www.w3.org/TR/json-ld11/"
+    },
+    {
+        "id": "linkml",
+        "title": "LinkML",
+        "url": "https://linkml.io/"
+    },
+    {
+        "id": "mof",
+        "title": "MOF",
+        "url": "https://www.omg.org/spec/MOF/"
+    },
+    {
+        "id": "ecore",
+        "title": "Ecore",
+        "url": "https://eclipse.dev/modeling/emf/"
+    },
+    {
+        "id": "kerml",
+        "title": "KerML",
+        "url": "https://www.omg.org/spec/KerML/"
+    },
+    {
+        "id": "typedb-typeql",
+        "title": "TypeDB / TypeQL",
+        "url": "https://typedb.com/docs/"
+    },
+    {
+        "id": "neo4j-ontology-graph-specification",
+        "title": "Neo4j Ontology Graph Specification",
+        "url": "https://neo4j.com/docs/ontology-graph-spec/"
+    },
+    {
+        "id": "shacl",
+        "title": "SHACL",
+        "url": "https://www.w3.org/TR/shacl/"
+    },
+    {
+        "id": "prov-o",
+        "title": "PROV-O",
+        "url": "https://www.w3.org/TR/prov-o/"
+    },
+    {
+        "id": "graphiti",
+        "title": "Graphiti",
+        "url": "https://github.com/getzep/graphiti"
+    },
+    {
+        "id": "graphify",
+        "title": "Graphify",
+        "url": "https://github.com/graphify-labs/graphify"
+    },
+    {
+        "id": "github-projections",
+        "title": "GitHub Projections",
+        "url": "https://githubnext.com/projects/projections/"
+    },
+    {
+        "id": "kdm",
+        "title": "KDM",
+        "url": "https://www.omg.org/spec/KDM/"
+    },
+    {
+        "id": "famix",
+        "title": "FAMIX",
+        "url": "https://modularmoose.org/"
+    },
+    {
+        "id": "code-property-graph",
+        "title": "Code Property Graph",
+        "url": "https://cpg.joern.io/"
+    },
+    {
+        "id": "context-mapper",
+        "title": "Context Mapper",
+        "url": "https://contextmapper.org/"
+    },
+    {
+        "id": "sysml-v2",
+        "title": "SysML v2",
+        "url": "https://www.omg.org/sysml/"
+    },
+    {
+        "id": "opm",
+        "title": "OPM",
+        "url": "https://www.opm.org.il/"
+    },
+    {
+        "id": "arcadia-capella",
+        "title": "Arcadia / Capella",
+        "url": "https://mbse-capella.org/"
+    },
+    {
+        "id": "uaf",
+        "title": "UAF",
+        "url": "https://www.omg.org/uaf/"
+    },
+    {
+        "id": "archimate",
+        "title": "ArchiMate",
+        "url": "https://www.opengroup.org/archimate-forum"
+    },
+    {
+        "id": "bpmn",
+        "title": "BPMN",
+        "url": "https://www.omg.org/spec/BPMN/"
+    },
+    {
+        "id": "dmn",
+        "title": "DMN",
+        "url": "https://www.omg.org/spec/DMN/"
+    },
+    {
+        "id": "scxml",
+        "title": "SCXML",
+        "url": "https://www.w3.org/TR/scxml/"
+    },
+    {
+        "id": "teml",
+        "title": "TEML",
+        "url": "https://teml.org/"
+    },
+    {
+        "id": "pddl",
+        "title": "PDDL",
+        "url": "https://planning.wiki/"
+    },
+    {
+        "id": "modelica",
+        "title": "Modelica",
+        "url": "https://modelica.org/"
+    },
+    {
+        "id": "aadl",
+        "title": "AADL",
+        "url": "https://www.aadl.info/"
+    },
+    {
+        "id": "web-of-things",
+        "title": "Web of Things",
+        "url": "https://www.w3.org/WoT/"
+    },
+    {
+        "id": "lean",
+        "title": "Lean",
+        "url": "https://lean-lang.org/"
+    },
+    {
+        "id": "rocq",
+        "title": "Rocq",
+        "url": "https://rocq-prover.org/"
+    },
+    {
+        "id": "isabelle",
+        "title": "Isabelle",
+        "url": "https://isabelle.in.tum.de/"
+    },
+    {
+        "id": "tla",
+        "title": "TLA+",
+        "url": "https://lamport.azurewebsites.net/tla/tla.html"
+    },
+    {
+        "id": "quint",
+        "title": "Quint",
+        "url": "https://quint-lang.org/"
+    },
+    {
+        "id": "p",
+        "title": "P",
+        "url": "https://github.com/p-org/P"
+    },
+    {
+        "id": "alloy",
+        "title": "Alloy",
+        "url": "https://alloytools.org/"
+    },
+    {
+        "id": "dafny",
+        "title": "Dafny",
+        "url": "https://dafny.org/"
+    },
+    {
+        "id": "z3",
+        "title": "Z3",
+        "url": "https://github.com/Z3Prover/z3"
+    },
+    {
+        "id": "cvc5",
+        "title": "cvc5",
+        "url": "https://cvc5.github.io/"
+    },
+    {
+        "id": "uppaal",
+        "title": "UPPAAL",
+        "url": "https://uppaal.org/"
+    },
+    {
+        "id": "nasa-fret",
+        "title": "NASA FRET",
+        "url": "https://software.nasa.gov/software/ARC-18066-1"
+    },
+    {
+        "id": "qvt",
+        "title": "QVT",
+        "url": "https://www.omg.org/spec/QVT/"
+    },
+    {
+        "id": "linkml-generators",
+        "title": "LinkML generators",
+        "url": "https://linkml.io/linkml/generators/"
+    },
+    {
+        "id": "camunda",
+        "title": "Camunda",
+        "url": "https://camunda.com/"
+    },
+    {
+        "id": "kestra",
+        "title": "Kestra",
+        "url": "https://kestra.io/"
+    },
+    {
+        "id": "sinelabore",
+        "title": "Sinelabore",
+        "url": "https://www.sinelabore.de/"
+    },
+    {
+        "id": "besser",
+        "title": "BESSER",
+        "url": "https://besser-pearl.github.io/"
+    },
+    {
+        "id": "palantir-foundry-aip",
+        "title": "Palantir Foundry / AIP",
+        "url": "https://www.palantir.com/docs/foundry/ontology/overview/"
+    },
+    {
+        "id": "microsoft-fabric-iq",
+        "title": "Microsoft Fabric IQ",
+        "url": "https://learn.microsoft.com/en-us/fabric/iq/"
+    },
+    {
+        "id": "gitops",
+        "title": "GitOps",
+        "url": "https://opengitops.dev/"
+    },
+    {
+        "id": "argo-cd",
+        "title": "Argo CD",
+        "url": "https://argo-cd.readthedocs.io/"
+    },
+    {
+        "id": "flux",
+        "title": "Flux",
+        "url": "https://fluxcd.io/"
+    },
+    {
+        "id": "crossplane",
+        "title": "Crossplane",
+        "url": "https://www.crossplane.io/"
+    },
+    {
+        "id": "eclipse-ditto",
+        "title": "Eclipse Ditto",
+        "url": "https://eclipse.dev/ditto/"
+    },
+    {
+        "id": "paperclip",
+        "title": "Paperclip",
+        "url": "https://github.com/paperclipai/paperclip"
+    },
+    {
+        "id": "kortix-companyos",
+        "title": "Kortix CompanyOS",
+        "url": "https://github.com/kortix-ai/CompanyOS"
+    },
+    {
+        "id": "spec-kit",
+        "title": "Spec Kit",
+        "url": "https://github.com/github/spec-kit"
+    },
+    {
+        "id": "kiro",
+        "title": "Kiro",
+        "url": "https://kiro.dev/"
+    },
+    {
+        "id": "tessl",
+        "title": "Tessl",
+        "url": "https://tessl.io/"
+    },
+    {
+        "id": "syside-sysand",
+        "title": "Syside / Sysand",
+        "url": "https://www.omg.org/sysml/sysmlv2/sysml-tool/"
+    },
+    {
+        "id": "eclipse-syson",
+        "title": "Eclipse SysON",
+        "url": "https://eclipse.dev/syson/"
+    }
+]

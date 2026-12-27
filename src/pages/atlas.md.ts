@@ -1,14 +1,14 @@
-import { dataset as d } from '../build/publication.ts';
+import { path, technologies, topics } from '../build/resolve.ts';
 export function GET() {
     const lines = ['# Modeling Atlas'];
-    for (const part of d.path)
+    for (const part of path)
         for (const k of part.topics) {
-            const t = d.topics[k];
+            const t = topics[k];
             lines.push('## ' + t.title, t.question, t.intro);
-            for (const r of t.terms || [])
-                lines.push('### ' + r.name, r.meaning, '*At the café*  ' + r.example);
+            for (const e of t.entries)
+                lines.push('### ' + e.name, e.meaning, '*At the café*  ' + e.example);
         }
-    for (const [name, tools] of Object.entries(d.technologies)) {
+    for (const [name, tools] of technologies) {
         lines.push('### ' + name);
         for (const t of tools)
             lines.push(

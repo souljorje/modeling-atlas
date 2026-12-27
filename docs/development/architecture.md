@@ -1,9 +1,9 @@
 ---
 type: Reference
 title: Architecture
-description: How content and code become the published pages, and what the build checks.
+description: How content and code become the published pages, how records are joined and what the build checks.
 tags: [architecture, build, astro, typescript]
-generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
+generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-27" }
 ---
 
 # Architecture
@@ -14,7 +14,7 @@ The site is a static Astro build. Authored content and code go in. Plain HTML pa
 
 | Folder | Holds |
 | --- | --- |
-| `content/` | What the site says: topics, chapters, notes and diagrams |
+| `content/` | What the site says: [records](./content-editing.md#records), topics, chapters, notes and diagrams |
 | `src/` | How the site works |
 | `motion/` | The HyperFrames project for the preview GIF and films |
 | `public/` | Files copied to the site unchanged |
@@ -37,18 +37,32 @@ Inside `src/`:
 
 The code calls the Reference page `atlas` and the Learn page `guide`.
 
-1. `src/pages/index.astro` and `src/pages/[guide].astro` use `src/layouts/Edition.astro`. The same renderer serves both.
-2. `src/build/publication.ts` reads the edition's template, adds the dialogs and fills each `<slot name="...">` with a header, topic, chapter, drawing or icon.
-3. `src/build/sprite.ts` defines each used icon and drawing once per page.
-4. The renderer checks the finished page and fails the build on an error.
+1. `src/build/resolve.ts` loads the content, [joins and checks it once](#records-and-the-resolver).
+2. `src/pages/index.astro` and `src/pages/[guide].astro` use `src/layouts/Edition.astro`. The same renderer serves both.
+3. `src/build/publication.ts` reads the edition's template, adds the dialogs and fills each `<slot name="...">` with a header, topic, chapter, drawing or icon.
+4. `src/build/sprite.ts` defines each used icon and drawing once per page.
+5. The renderer checks the finished page and fails the build on an error.
 
 `src/layouts/Head.astro` writes the metadata, using titles and descriptions from `src/build/metadata.ts`.
+
+## Records and the resolver
+
+The content is one model with several views: the pages, the concept panel, search, the comparisons and the downloads. All of them read what `src/build/resolve.ts` returns, so each item has one source and one edit reaches every view. There is no database.
+
+The resolver joins the records:
+
+- Each placement gets the name and definition of its concept and the text of its examples.
+- A concept with a qualifier gets the name `Name (qualifier)`.
+- Each placement gets the statements of its concept, in both directions. A neighbor opens in the same topic if it is placed there, and otherwise in its first placement in reading order.
+- A label index maps each name and alias to its concepts. Search uses it, so an alias finds its concept.
+
+The model of the Atlas is not the café model that it describes.
 
 ## Types
 
 All site code is strict TypeScript. The build does not check types, so [run the check](./setup.md#check-a-change) too.
 
-`src/build/content.ts` holds the types of the content records. `src/build/publication.ts` reads most JSON files and states the type of each one. Nothing compares those files with their types. The [build checks](#what-the-build-checks) test the content instead. `content/plates.json` is imported, so the type check does compare it. When you add or change a field, update its type. Add a build check if a bad value must stop the build.
+`src/build/content.ts` holds the types of the content. `src/build/resolve.ts` reads the JSON files and states the type of each one. Nothing compares those files with their types. The [build checks](#what-the-build-checks) test the content instead. `content/plates.json` is imported, so the type check does compare it. When you add or change a field, update its type. Add a build check if a bad value must stop the build.
 
 ## Stylesheets and scripts
 
@@ -76,7 +90,7 @@ Most modules act as soon as they load: they find elements and add listeners.
 
 ### Page data
 
-`src/browser/data.ts` gives modules the relations, goal paths, depth texts and diagrams. Its own values are empty. The bundle replaces the module with the values from `script()` in `src/build/publication.ts`. Each edition gets only its own diagrams.
+`src/browser/data.ts` gives modules the panel links, the other names of concepts, goal paths, depth texts and diagrams. Its own values are empty. The bundle replaces the module with the values from `script()` in `src/build/publication.ts`. Each edition gets only its own diagrams.
 
 Only the Reference and Learn scripts get page data, so a module that the illustrations page or the preferences script loads, such as `header.ts`, must not import `data.ts`, or the build fails.
 
@@ -96,7 +110,14 @@ To pass a new value, add it to `PageData` in `src/build/content.ts`, to `script(
 | `robots.txt`, `sitemap.xml` | Matching `.ts` files |
 | Social card PNGs, except the Reference card | `social/[key].png.ts` |
 
-`graph.json` holds topics, the topic each concept belongs to and the named relations.
+| File | Holds |
+| --- | --- |
+| `atlas.json` | The checked records, the topic texts, the reading order and the classification |
+| `concepts.csv` | One row for each placement |
+| `graph.json` | One node for each topic and each concept. Edges show the topics of a concept and the statements, with both wordings |
+| `atlas.md` | Topics, terms and technologies as text |
+
+A concept can have the same ID as a topic, so topic nodes in `graph.json` start with `topic:`.
 
 ## Café model
 
@@ -106,15 +127,25 @@ Keep it usable without the pages. New views can read the JSON data and import th
 
 ## What the build checks
 
-- Each topic has a title, a question and an introduction.
-- `content/axes.json` and `content/path.json` cover the topics, and `technology-atlas` comes last.
-- Term names are unique inside a topic. Term and technology IDs are unique across the site.
-- Each term and technology has an ID, name, meaning and example. A technology link starts with `http`.
-- Focus lists, comparisons and relations point to existing IDs.
-- Each topic has two depth texts.
-- Goal routes name existing topics and have no prerequisite cycle.
-- Each drawing row has three illustrations, and each named icon exists.
-- The page has no duplicate anchor or unfilled slot, every same-page link (`href="#..."`) has its anchor, and every topic and record is there. Other internal links are not checked.
+The resolver stops the build with a message when:
+
+- A record points to an ID that does not exist. This covers focus lists and comparisons.
+- Two records of one type have the same ID.
+- A concept has no placement.
+- A name or alias leads to several concepts and one of them has no qualifier.
+- Two placements in one topic have the same `order` or show the same name.
+- A placement has no example, or a topic with placements has no focus list.
+- A focus list names a placement of another topic.
+- A record lacks a required text, an ID has other characters than lowercase letters, numbers and hyphens, or a source address does not start with `http`.
+- A topic lacks a title, a question or an introduction, or does not have two depth texts.
+- `content/axes.json` or `content/path.json` does not cover the topics, or `technology-atlas` does not come last.
+- `content/depth.json` or `content/plates.json` names an unknown topic.
+- A goal route names an unknown topic or has a prerequisite cycle.
+
+The renderer stops the build when:
+
+- A drawing row does not have three illustrations, or a named drawing or icon is missing.
+- The page has a duplicate anchor or an unfilled slot, a same-page link (`href="#..."`) without its anchor, or a missing topic or record. Other internal links are not checked.
 
 The Learn page's checks run only when it is built, which by default means only in `bun run dev`.
 

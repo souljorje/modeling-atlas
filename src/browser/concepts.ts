@@ -1,4 +1,4 @@
-import { depth, relations } from './data.ts';
+import { depth, links } from './data.ts';
 import { child, element, instance } from './dom.ts';
 
 (() => {
@@ -33,10 +33,7 @@ import { child, element, instance } from './dom.ts';
         node.className = 'focus-node';
         node.textContent = term;
         graph.append(incoming, node, outgoing);
-        for (const [a, label, b] of relations) {
-            if (a !== id && b !== id) continue;
-            const from = a === id;
-            const other = from ? b : a;
+        for (const { wording, other, outgoing: from } of links[id] ?? []) {
             const branch = document.createElement('div');
             branch.className = 'branch';
             const button = document.createElement('button');
@@ -48,7 +45,7 @@ import { child, element, instance } from './dom.ts';
             button.dataset.inspect = other;
             const edge = document.createElement('span');
             edge.className = 'edge';
-            edge.textContent = label;
+            edge.textContent = wording;
             if (from) {
                 branch.append(edge, button);
                 outgoing.append(branch);

@@ -1,3 +1,4 @@
+import { otherNames } from './data.ts';
 import { child, children, element, instance, optional } from './dom.ts';
 import { closeSettings } from './header.ts';
 
@@ -8,7 +9,8 @@ interface Entry {
     detail: string;
     kind: Kind;
     group: string;
-    titleSearch: string;
+    // The title and the other names of a concept, ready to match.
+    names: string[];
     search: string;
 }
 type Kind = 'concept' | 'topic' | 'example' | 'technology';
@@ -227,6 +229,7 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
     ) {
         if (!node.id || !title || indexedIds.has(node.id)) return;
         indexedIds.add(node.id);
+        const also = otherNames[node.id] ?? [];
         index.push({
             id: node.id,
             title,
@@ -234,8 +237,8 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
             detail,
             kind,
             group,
-            titleSearch: words(title),
-            search: words([title, description, detail, group].join(' ')),
+            names: [title, ...also].map(words),
+            search: words([title, ...also, description, detail, group].join(' ')),
         });
     }
     children(document, 'section[data-search-title]', HTMLElement).forEach((node) =>
@@ -330,11 +333,12 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
         );
         if (tokens.length) {
             const full = words(query);
-            const score = (entry: Entry) =>
-                (entry.titleSearch === full ? 100 : 0) +
-                (entry.titleSearch.startsWith(full) ? 30 : 0) +
-                (entry.titleSearch.includes(full) ? 20 : 0) +
-                tokens.filter((token) => entry.titleSearch.includes(token)).length * 8;
+            const scoreName = (name: string) =>
+                (name === full ? 100 : 0) +
+                (name.startsWith(full) ? 30 : 0) +
+                (name.includes(full) ? 20 : 0) +
+                tokens.filter((token) => name.includes(token)).length * 8;
+            const score = (entry: Entry) => Math.max(...entry.names.map(scoreName));
             matches.sort((a, b) => score(b) - score(a));
         }
         const total = matches.length;
@@ -376,7 +380,7 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
                 tokens.length &&
                 entry.detail &&
                 !tokens.every((token) =>
-                    words(entry.description + ' ' + entry.title).includes(token),
+                    words(entry.description + ' ' + entry.names.join(' ')).includes(token),
                 ) &&
                 tokens.some((token) => words(entry.detail).includes(token));
             appendHighlighted(

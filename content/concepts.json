@@ -1,0 +1,1889 @@
+[
+    {
+        "id": "abstraction",
+        "name": "Abstraction",
+        "definition": "Retaining relevant distinctions while omitting others."
+    },
+    {
+        "id": "representation",
+        "name": "Representation",
+        "definition": "A correspondence between something and its description."
+    },
+    {
+        "id": "domain",
+        "name": "Domain",
+        "definition": "The subject matter and context under consideration."
+    },
+    {
+        "id": "referent",
+        "name": "Referent",
+        "definition": "The thing a representation is about."
+    },
+    {
+        "id": "ontology-philosophical",
+        "name": "Ontology",
+        "qualifier": "philosophical",
+        "definition": "Philosophical ontology studies what exists, its categories and relations."
+    },
+    {
+        "id": "epistemology",
+        "name": "Epistemology",
+        "definition": "The study of what is known and how knowledge is justified."
+    },
+    {
+        "id": "mereology",
+        "name": "Mereology",
+        "definition": "The study of parts and wholes."
+    },
+    {
+        "id": "identity",
+        "name": "Identity",
+        "definition": "What makes something the same thing through change."
+    },
+    {
+        "id": "equivalence",
+        "name": "Equivalence",
+        "definition": "Sameness under explicitly chosen criteria."
+    },
+    {
+        "id": "causality",
+        "name": "Causality",
+        "definition": "A relation in which one occurrence contributes to another, beyond mere association."
+    },
+    {
+        "id": "emergence",
+        "name": "Emergence",
+        "definition": "System-level properties arising from interactions among parts."
+    },
+    {
+        "id": "purpose",
+        "name": "Purpose",
+        "definition": "The reason a model or system exists."
+    },
+    {
+        "id": "assumption",
+        "name": "Assumption",
+        "definition": "Something taken as true without requiring proof."
+    },
+    {
+        "id": "idealization",
+        "name": "Idealization",
+        "definition": "A deliberate simplification that is not literally true."
+    },
+    {
+        "id": "fidelity",
+        "name": "Fidelity",
+        "definition": "How closely a model represents relevant aspects of its subject."
+    },
+    {
+        "id": "system",
+        "name": "System",
+        "definition": "A whole considered through its interacting parts."
+    },
+    {
+        "id": "environment",
+        "name": "Environment",
+        "definition": "Conditions and entities outside the chosen system boundary."
+    },
+    {
+        "id": "boundary",
+        "name": "Boundary",
+        "definition": "The distinction between what is inside and outside the model."
+    },
+    {
+        "id": "subsystem",
+        "name": "Subsystem",
+        "definition": "A system considered as part of a larger system."
+    },
+    {
+        "id": "system-of-systems",
+        "name": "System of systems",
+        "definition": "Independently useful systems cooperating to achieve a larger purpose."
+    },
+    {
+        "id": "interaction",
+        "name": "Interaction",
+        "definition": "An exchange or influence between elements."
+    },
+    {
+        "id": "interface",
+        "name": "Interface",
+        "definition": "An agreed point of interaction across a boundary."
+    },
+    {
+        "id": "resource",
+        "name": "Resource",
+        "definition": "Something available or consumed in performing work."
+    },
+    {
+        "id": "flow",
+        "name": "Flow",
+        "definition": "Movement of matter, energy, information or work."
+    },
+    {
+        "id": "feedback",
+        "name": "Feedback",
+        "definition": "Information about outcomes used to influence future behavior."
+    },
+    {
+        "id": "stock",
+        "name": "Stock",
+        "definition": "Accumulated quantity at a point in time."
+    },
+    {
+        "id": "throughput",
+        "name": "Throughput",
+        "definition": "Rate of completed flow through a system."
+    },
+    {
+        "id": "bottleneck",
+        "name": "Bottleneck",
+        "definition": "A constraint that limits overall performance."
+    },
+    {
+        "id": "equilibrium",
+        "name": "Equilibrium",
+        "definition": "A condition in which relevant forces or flows balance."
+    },
+    {
+        "id": "resilience",
+        "name": "Resilience",
+        "definition": "Ability to maintain or recover function under disturbances."
+    },
+    {
+        "id": "model",
+        "name": "Model",
+        "definition": "A representation of something, made for a particular purpose."
+    },
+    {
+        "id": "metamodel",
+        "name": "Metamodel",
+        "definition": "A model that defines the constructs of a modeling language."
+    },
+    {
+        "id": "meta-metamodel",
+        "name": "Meta-metamodel",
+        "definition": "A foundation used to define metamodels."
+    },
+    {
+        "id": "schema",
+        "name": "Schema",
+        "definition": "A definition of which structures and values are allowed."
+    },
+    {
+        "id": "modeling-language",
+        "name": "Modeling language",
+        "definition": "A vocabulary with rules for constructing and interpreting models."
+    },
+    {
+        "id": "abstract-syntax",
+        "name": "Abstract syntax",
+        "definition": "The logical structure of expressions, independent of notation."
+    },
+    {
+        "id": "concrete-syntax",
+        "name": "Concrete syntax",
+        "definition": "The notation used to express abstract syntax."
+    },
+    {
+        "id": "semantics",
+        "name": "Semantics",
+        "definition": "The interpretation of a construct or expression."
+    },
+    {
+        "id": "domain-specific-language-dsl",
+        "name": "Domain-specific language (DSL)",
+        "definition": "A language designed for a focused subject or task."
+    },
+    {
+        "id": "profile",
+        "name": "Profile",
+        "definition": "A restricted or specialized use of a broader modeling language."
+    },
+    {
+        "id": "conformance",
+        "name": "Conformance",
+        "definition": "Satisfaction of a governing schema, metamodel or specification."
+    },
+    {
+        "id": "metalanguage",
+        "name": "Metalanguage",
+        "definition": "A language used to define or discuss another language."
+    },
+    {
+        "id": "reflection",
+        "name": "Reflection",
+        "definition": "A system’s ability to inspect itself."
+    },
+    {
+        "id": "extensibility",
+        "name": "Extensibility",
+        "definition": "Ability to add new constructs without rebuilding the entire modeling system."
+    },
+    {
+        "id": "entity",
+        "name": "Entity",
+        "definition": "A thing that can be identified and described."
+    },
+    {
+        "id": "instance",
+        "name": "Instance",
+        "definition": "A particular occurrence of a defined kind."
+    },
+    {
+        "id": "property-structural",
+        "name": "Property",
+        "qualifier": "structural",
+        "definition": "A characteristic of something."
+    },
+    {
+        "id": "attribute",
+        "name": "Attribute",
+        "definition": "A descriptive characteristic, often expressed as a value."
+    },
+    {
+        "id": "value-data",
+        "name": "Value",
+        "qualifier": "data",
+        "definition": "A particular item of information."
+    },
+    {
+        "id": "relationship",
+        "name": "Relationship",
+        "definition": "A meaningful connection between two or more things."
+    },
+    {
+        "id": "association",
+        "name": "Association",
+        "definition": "A general relation between modeled elements."
+    },
+    {
+        "id": "reference",
+        "name": "Reference",
+        "definition": "A way to identify or link to another element."
+    },
+    {
+        "id": "role",
+        "name": "Role",
+        "definition": "How a participant acts within a relationship or context."
+    },
+    {
+        "id": "composition",
+        "name": "Composition",
+        "definition": "A whole-part relation with strong ownership or dependency as defined by the model."
+    },
+    {
+        "id": "aggregation",
+        "name": "Aggregation",
+        "definition": "Combining parts into a whole or a summary."
+    },
+    {
+        "id": "collection",
+        "name": "Collection",
+        "definition": "A grouping of elements."
+    },
+    {
+        "id": "cardinality",
+        "name": "Cardinality",
+        "definition": "How many values or participants are permitted."
+    },
+    {
+        "id": "arity",
+        "name": "Arity",
+        "definition": "The number of participant positions of a relation."
+    },
+    {
+        "id": "connectivity",
+        "name": "Connectivity",
+        "definition": "The pattern of links among elements."
+    },
+    {
+        "id": "topology",
+        "name": "Topology",
+        "definition": "Structural arrangement of connections independent of some physical details."
+    },
+    {
+        "id": "concept",
+        "name": "Concept",
+        "definition": "An abstract notion in a domain."
+    },
+    {
+        "id": "type",
+        "name": "Type",
+        "definition": "A defined kind of admissible value or entity."
+    },
+    {
+        "id": "category",
+        "name": "Category",
+        "definition": "A grouping of things under a chosen criterion."
+    },
+    {
+        "id": "datatype",
+        "name": "Datatype",
+        "definition": "A kind of data value with defined interpretation."
+    },
+    {
+        "id": "enumeration",
+        "name": "Enumeration",
+        "definition": "An explicitly limited set of values."
+    },
+    {
+        "id": "unit-of-measure",
+        "name": "Unit of measure",
+        "definition": "A standard reference for a quantity."
+    },
+    {
+        "id": "specialization",
+        "name": "Specialization",
+        "definition": "A more specific concept satisfying a broader concept's criteria."
+    },
+    {
+        "id": "generalization",
+        "name": "Generalization",
+        "definition": "Forming a broader concept shared by more specific ones."
+    },
+    {
+        "id": "substitutability",
+        "name": "Substitutability",
+        "definition": "The ability to use one alternative where another is expected, under a contract."
+    },
+    {
+        "id": "polymorphic-interpretation",
+        "name": "Polymorphic interpretation",
+        "definition": "Different admissible forms handled under a common abstraction."
+    },
+    {
+        "id": "mixin-shared-aspect",
+        "name": "Mixin / shared aspect",
+        "definition": "A reusable set of characteristics independent of a hierarchy."
+    },
+    {
+        "id": "taxonomy",
+        "name": "Taxonomy",
+        "definition": "A classification hierarchy of concepts."
+    },
+    {
+        "id": "vocabulary",
+        "name": "Vocabulary",
+        "definition": "A shared set of terms and their meanings."
+    },
+    {
+        "id": "ontology-domain",
+        "name": "Ontology",
+        "qualifier": "domain",
+        "definition": "An explicit ontology describes the concepts and relationships of a domain and what they mean."
+    },
+    {
+        "id": "predicate",
+        "name": "Predicate",
+        "definition": "A proposition-valued expression over arguments."
+    },
+    {
+        "id": "axiom",
+        "name": "Axiom",
+        "definition": "A proposition accepted within a formal theory."
+    },
+    {
+        "id": "disjointness",
+        "name": "Disjointness",
+        "definition": "Two categories cannot share members under the model."
+    },
+    {
+        "id": "subsumption",
+        "name": "Subsumption",
+        "definition": "One concept encompasses all instances of another."
+    },
+    {
+        "id": "namespace",
+        "name": "Namespace",
+        "definition": "An identifier scope distinguishing independently defined terms."
+    },
+    {
+        "id": "constraint",
+        "name": "Constraint",
+        "definition": "A restriction on permitted values or states."
+    },
+    {
+        "id": "invariant",
+        "name": "Invariant",
+        "definition": "A condition that must hold in every valid state."
+    },
+    {
+        "id": "assertion",
+        "name": "Assertion",
+        "definition": "A statement declared to hold."
+    },
+    {
+        "id": "requiredness",
+        "name": "Requiredness",
+        "definition": "A value or relationship must be present."
+    },
+    {
+        "id": "uniqueness",
+        "name": "Uniqueness",
+        "definition": "No duplicate value or combination within a defined scope."
+    },
+    {
+        "id": "referential-integrity",
+        "name": "Referential integrity",
+        "definition": "References resolve to admissible existing targets."
+    },
+    {
+        "id": "range",
+        "name": "Range",
+        "definition": "Permitted values or targets."
+    },
+    {
+        "id": "pattern",
+        "name": "Pattern",
+        "definition": "An admissible textual or structural form."
+    },
+    {
+        "id": "cardinality-constraint",
+        "name": "Cardinality constraint",
+        "definition": "A bound on the number of associated elements."
+    },
+    {
+        "id": "condition",
+        "name": "Condition",
+        "definition": "An expression evaluated as true or false."
+    },
+    {
+        "id": "expression",
+        "name": "Expression",
+        "definition": "A computable or logical combination of values."
+    },
+    {
+        "id": "formula",
+        "name": "Formula",
+        "definition": "A mathematical relation among quantities."
+    },
+    {
+        "id": "integrity-rule",
+        "name": "Integrity rule",
+        "definition": "A rule that rejects or identifies invalid states."
+    },
+    {
+        "id": "derivation-rule",
+        "name": "Derivation rule",
+        "definition": "A rule that derives another value or proposition."
+    },
+    {
+        "id": "classification-rule",
+        "name": "Classification rule",
+        "definition": "A rule deciding category membership."
+    },
+    {
+        "id": "decision-rule",
+        "name": "Decision rule",
+        "definition": "Conditions mapped to a decision."
+    },
+    {
+        "id": "production-rule",
+        "name": "Production rule",
+        "definition": "A rule triggering an operation when a condition matches."
+    },
+    {
+        "id": "business-rule",
+        "name": "Business rule",
+        "definition": "A domain-specific constraint, derivation or decision."
+    },
+    {
+        "id": "default",
+        "name": "Default",
+        "definition": "A value used when none is supplied, where specified."
+    },
+    {
+        "id": "exception",
+        "name": "Exception",
+        "definition": "An explicitly modeled departure from a rule."
+    },
+    {
+        "id": "actor",
+        "name": "Actor",
+        "definition": "A participant capable of performing a role in behavior."
+    },
+    {
+        "id": "agent",
+        "name": "Agent",
+        "definition": "An actor that can select or carry out actions with some autonomy."
+    },
+    {
+        "id": "action",
+        "name": "Action",
+        "definition": "A defined operation capable of affecting state or producing a result."
+    },
+    {
+        "id": "command",
+        "name": "Command",
+        "definition": "A request that an action be performed."
+    },
+    {
+        "id": "query",
+        "name": "Query",
+        "definition": "A request to retrieve or derive information."
+    },
+    {
+        "id": "event",
+        "name": "Event",
+        "aliases": ["Occurrence"],
+        "definition": "Anything that happens."
+    },
+    {
+        "id": "trigger",
+        "name": "Trigger",
+        "definition": "A condition or occurrence that initiates behavior."
+    },
+    {
+        "id": "parameter",
+        "name": "Parameter",
+        "definition": "An input declared by a definition."
+    },
+    {
+        "id": "argument",
+        "name": "Argument",
+        "definition": "A concrete value supplied for a parameter."
+    },
+    {
+        "id": "precondition",
+        "name": "Precondition",
+        "definition": "A condition that must hold before an action is permitted."
+    },
+    {
+        "id": "guard",
+        "name": "Guard",
+        "definition": "A condition enabling a particular transition or branch."
+    },
+    {
+        "id": "effect",
+        "name": "Effect",
+        "definition": "A change produced by an action."
+    },
+    {
+        "id": "side-effect",
+        "name": "Side effect",
+        "definition": "An observable change beyond the returned result."
+    },
+    {
+        "id": "postcondition",
+        "name": "Postcondition",
+        "definition": "A condition guaranteed after an action completes successfully."
+    },
+    {
+        "id": "outcome",
+        "name": "Outcome",
+        "definition": "The resulting state or consequence."
+    },
+    {
+        "id": "failure-mode",
+        "name": "Failure mode",
+        "definition": "A way an operation may fail or depart from expectation."
+    },
+    {
+        "id": "compensation",
+        "name": "Compensation",
+        "definition": "An operation intended to mitigate effects of earlier work."
+    },
+    {
+        "id": "contract",
+        "name": "Contract",
+        "definition": "An agreement specifying what participants may expect from one another and under what conditions."
+    },
+    {
+        "id": "atomicity",
+        "name": "Atomicity",
+        "definition": "An operation's effects are applied as a unit within a defined boundary."
+    },
+    {
+        "id": "idempotence",
+        "name": "Idempotence",
+        "definition": "Repeating an operation has the same relevant effect as performing it once."
+    },
+    {
+        "id": "process",
+        "name": "Process",
+        "definition": "Related activities contributing to an outcome."
+    },
+    {
+        "id": "workflow",
+        "name": "Workflow",
+        "definition": "A coordinated flow of tasks and decisions."
+    },
+    {
+        "id": "task",
+        "name": "Task",
+        "definition": "A unit of work."
+    },
+    {
+        "id": "procedure",
+        "name": "Procedure",
+        "definition": "A defined method for performing work."
+    },
+    {
+        "id": "protocol",
+        "name": "Protocol",
+        "definition": "Agreed interaction rules among participants."
+    },
+    {
+        "id": "sequence",
+        "name": "Sequence",
+        "definition": "Ordered operations."
+    },
+    {
+        "id": "branch",
+        "name": "Branch",
+        "definition": "Conditional alternative."
+    },
+    {
+        "id": "loop",
+        "name": "Loop",
+        "definition": "Repeated operation while a condition holds."
+    },
+    {
+        "id": "concurrency",
+        "name": "Concurrency",
+        "definition": "Activities progressing independently or overlapping."
+    },
+    {
+        "id": "synchronization",
+        "name": "Synchronization",
+        "definition": "Keeping processes or states aligned."
+    },
+    {
+        "id": "dependency",
+        "name": "Dependency",
+        "definition": "One activity needs another result or resource."
+    },
+    {
+        "id": "orchestration",
+        "name": "Orchestration",
+        "definition": "Coordination by a designated controlling component or actor."
+    },
+    {
+        "id": "choreography",
+        "name": "Choreography",
+        "definition": "Coordination through shared interaction rules among participants."
+    },
+    {
+        "id": "handoff",
+        "name": "Handoff",
+        "definition": "Transfer of work or responsibility between participants."
+    },
+    {
+        "id": "deadlock",
+        "name": "Deadlock",
+        "definition": "Participants cannot progress because of conflicting waits."
+    },
+    {
+        "id": "state",
+        "name": "State",
+        "definition": "The condition of the modeled system at a particular moment."
+    },
+    {
+        "id": "state-variable",
+        "name": "State variable",
+        "definition": "A property whose value may change."
+    },
+    {
+        "id": "initial-state",
+        "name": "Initial state",
+        "definition": "The starting configuration of an analysis."
+    },
+    {
+        "id": "terminal-state",
+        "name": "Terminal state",
+        "definition": "A configuration where the modeled process ends."
+    },
+    {
+        "id": "snapshot",
+        "name": "Snapshot",
+        "definition": "A recorded representation of state."
+    },
+    {
+        "id": "transition",
+        "name": "Transition",
+        "definition": "A change from one state to another."
+    },
+    {
+        "id": "state-machine",
+        "name": "State machine",
+        "definition": "A model of states and permitted transitions."
+    },
+    {
+        "id": "lifecycle",
+        "name": "Lifecycle",
+        "definition": "The stages through which something develops."
+    },
+    {
+        "id": "history",
+        "name": "History",
+        "definition": "Recorded past observations, states or changes."
+    },
+    {
+        "id": "timestamp",
+        "name": "Timestamp",
+        "definition": "A time reference associated with something."
+    },
+    {
+        "id": "duration",
+        "name": "Duration",
+        "definition": "Length of an occurrence or interval."
+    },
+    {
+        "id": "validity-interval",
+        "name": "Validity interval",
+        "definition": "Period during which a statement applies."
+    },
+    {
+        "id": "valid-time",
+        "name": "Valid time",
+        "definition": "When a fact held in the represented world."
+    },
+    {
+        "id": "transaction-time",
+        "name": "Transaction time",
+        "definition": "When a statement was recorded by the system."
+    },
+    {
+        "id": "bitemporality",
+        "name": "Bitemporality",
+        "definition": "Tracking both valid time and transaction time."
+    },
+    {
+        "id": "event-sourcing",
+        "name": "Event sourcing",
+        "definition": "Maintaining state from recorded state-changing events."
+    },
+    {
+        "id": "temporal-constraint",
+        "name": "Temporal constraint",
+        "definition": "A condition involving time or ordering."
+    },
+    {
+        "id": "proposition",
+        "name": "Proposition",
+        "definition": "A statement capable of being true or false."
+    },
+    {
+        "id": "claim",
+        "name": "Claim",
+        "definition": "A proposition asserted by a source."
+    },
+    {
+        "id": "fact",
+        "name": "Fact",
+        "definition": "A proposition accepted as true under stated assumptions."
+    },
+    {
+        "id": "observation",
+        "name": "Observation",
+        "definition": "Gaining information by watching or measuring."
+    },
+    {
+        "id": "evidence",
+        "name": "Evidence",
+        "definition": "Information supporting or challenging a claim."
+    },
+    {
+        "id": "provenance",
+        "name": "Provenance",
+        "definition": "Where information came from and how it was produced or changed."
+    },
+    {
+        "id": "attribution",
+        "name": "Attribution",
+        "definition": "Association of information with its author or source."
+    },
+    {
+        "id": "derivation",
+        "name": "Derivation",
+        "definition": "How a conclusion was obtained from prior information."
+    },
+    {
+        "id": "confidence",
+        "name": "Confidence",
+        "definition": "Estimated strength of belief or reliability."
+    },
+    {
+        "id": "uncertainty",
+        "name": "Uncertainty",
+        "definition": "Lack of complete or precise knowledge."
+    },
+    {
+        "id": "hypothesis",
+        "name": "Hypothesis",
+        "definition": "Tentative proposition or explanation."
+    },
+    {
+        "id": "belief",
+        "name": "Belief",
+        "definition": "A proposition accepted by an actor."
+    },
+    {
+        "id": "contradiction",
+        "name": "Contradiction",
+        "definition": "Statements that cannot jointly hold under a given interpretation."
+    },
+    {
+        "id": "retraction",
+        "name": "Retraction",
+        "definition": "Withdrawal of a previously accepted assertion."
+    },
+    {
+        "id": "truth-maintenance",
+        "name": "Truth maintenance",
+        "definition": "Revising accepted conclusions as premises or evidence change."
+    },
+    {
+        "id": "context",
+        "name": "Context",
+        "definition": "Conditions or scope under which knowledge applies."
+    },
+    {
+        "id": "open-world-assumption",
+        "name": "Open-world assumption",
+        "definition": "Missing information does not imply falsity."
+    },
+    {
+        "id": "closed-world-assumption",
+        "name": "Closed-world assumption",
+        "definition": "Unrecorded propositions may be treated as false within a defined scope."
+    },
+    {
+        "id": "monotonic-reasoning",
+        "name": "Monotonic reasoning",
+        "definition": "Adding premises does not invalidate earlier entailments."
+    },
+    {
+        "id": "non-monotonic-reasoning",
+        "name": "Non-monotonic reasoning",
+        "definition": "New evidence may defeat a previous conclusion."
+    },
+    {
+        "id": "probabilistic-reasoning",
+        "name": "Probabilistic reasoning",
+        "definition": "Reasoning with probabilities or uncertain outcomes."
+    },
+    {
+        "id": "fuzzy-logic",
+        "name": "Fuzzy logic",
+        "definition": "Reasoning with degrees of truth rather than only binary truth."
+    },
+    {
+        "id": "paraconsistent-reasoning",
+        "name": "Paraconsistent reasoning",
+        "definition": "Reasoning despite contradictions without allowing arbitrary conclusions."
+    },
+    {
+        "id": "entailment",
+        "name": "Entailment",
+        "definition": "A conclusion follows in every interpretation satisfying the premises."
+    },
+    {
+        "id": "soundness",
+        "name": "Soundness",
+        "definition": "A reasoning procedure does not derive conclusions outside its stated semantics."
+    },
+    {
+        "id": "completeness",
+        "name": "Completeness",
+        "definition": "A procedure can derive every conclusion in its intended supported fragment."
+    },
+    {
+        "id": "intent",
+        "name": "Intent",
+        "definition": "Desired direction or purpose."
+    },
+    {
+        "id": "goal",
+        "name": "Goal",
+        "definition": "A desired condition or outcome."
+    },
+    {
+        "id": "objective",
+        "name": "Objective",
+        "definition": "A specific, often measurable target."
+    },
+    {
+        "id": "requirement",
+        "name": "Requirement",
+        "definition": "A condition a solution must satisfy."
+    },
+    {
+        "id": "acceptance-criterion",
+        "name": "Acceptance criterion",
+        "definition": "An observable condition for accepting a result."
+    },
+    {
+        "id": "value-guiding",
+        "name": "Value",
+        "qualifier": "guiding",
+        "definition": "A principle used to judge choices."
+    },
+    {
+        "id": "preference",
+        "name": "Preference",
+        "definition": "A desirable but negotiable condition."
+    },
+    {
+        "id": "priority",
+        "name": "Priority",
+        "definition": "Relative importance of competing considerations."
+    },
+    {
+        "id": "utility",
+        "name": "Utility",
+        "definition": "A measure of desirability used to compare options."
+    },
+    {
+        "id": "cost",
+        "name": "Cost",
+        "definition": "Resources or sacrifices associated with a choice."
+    },
+    {
+        "id": "risk",
+        "name": "Risk",
+        "definition": "Potential adverse consequences and associated uncertainty."
+    },
+    {
+        "id": "strategy",
+        "name": "Strategy",
+        "definition": "A general approach for reaching goals."
+    },
+    {
+        "id": "plan",
+        "name": "Plan",
+        "definition": "A proposed sequence or partial ordering of actions."
+    },
+    {
+        "id": "policy",
+        "name": "Policy",
+        "definition": "A principle or rule that guides decisions or actions."
+    },
+    {
+        "id": "obligation",
+        "name": "Obligation",
+        "definition": "Something an actor is required to do."
+    },
+    {
+        "id": "prohibition",
+        "name": "Prohibition",
+        "definition": "Something an actor is forbidden to do."
+    },
+    {
+        "id": "capability",
+        "name": "Capability",
+        "definition": "An ability to achieve a kind of outcome."
+    },
+    {
+        "id": "function",
+        "name": "Function",
+        "definition": "A defined contribution to system behavior or purpose."
+    },
+    {
+        "id": "responsibility",
+        "name": "Responsibility",
+        "definition": "An assigned obligation to achieve or maintain an outcome."
+    },
+    {
+        "id": "service",
+        "name": "Service",
+        "definition": "A capability offered through a defined interface."
+    },
+    {
+        "id": "functional-decomposition",
+        "name": "Functional decomposition",
+        "definition": "Breaking a function into smaller contributions."
+    },
+    {
+        "id": "capability-composition",
+        "name": "Capability composition",
+        "definition": "Combining abilities to deliver a larger outcome."
+    },
+    {
+        "id": "allocation",
+        "name": "Allocation",
+        "definition": "Assigning a function or responsibility to a performer or resource."
+    },
+    {
+        "id": "realization",
+        "name": "Realization",
+        "definition": "Concrete fulfillment of a capability or specification."
+    },
+    {
+        "id": "availability",
+        "name": "Availability",
+        "definition": "Whether a capability can be used in a given context."
+    },
+    {
+        "id": "capacity",
+        "name": "Capacity",
+        "definition": "The amount of work or resources a performer can handle."
+    },
+    {
+        "id": "competence",
+        "name": "Competence",
+        "definition": "Knowledge or skill needed to perform a capability."
+    },
+    {
+        "id": "traversal",
+        "name": "Traversal",
+        "definition": "Follow relations from a starting element."
+    },
+    {
+        "id": "search",
+        "name": "Search",
+        "definition": "Locate relevant elements or statements."
+    },
+    {
+        "id": "pattern-matching",
+        "name": "Pattern matching",
+        "definition": "Find structures that match a specified pattern."
+    },
+    {
+        "id": "classification",
+        "name": "Classification",
+        "definition": "Assign or infer an element's category."
+    },
+    {
+        "id": "dependency-analysis",
+        "name": "Dependency analysis",
+        "definition": "Identify reliance among elements."
+    },
+    {
+        "id": "impact-analysis",
+        "name": "Impact analysis",
+        "definition": "Estimate what a change may affect."
+    },
+    {
+        "id": "explanation",
+        "name": "Explanation",
+        "definition": "Present grounds for a result or decision."
+    },
+    {
+        "id": "inference",
+        "name": "Inference",
+        "definition": "Deriving conclusions from existing information under a set of rules."
+    },
+    {
+        "id": "deduction",
+        "name": "Deduction",
+        "definition": "Derive logically entailed conclusions."
+    },
+    {
+        "id": "induction",
+        "name": "Induction",
+        "definition": "Generalize from particular observations."
+    },
+    {
+        "id": "abduction",
+        "name": "Abduction",
+        "definition": "Propose explanations for observations."
+    },
+    {
+        "id": "prediction",
+        "name": "Prediction",
+        "definition": "Estimate unknown or future conditions."
+    },
+    {
+        "id": "constraint-solving",
+        "name": "Constraint solving",
+        "definition": "Find assignments satisfying constraints."
+    },
+    {
+        "id": "satisfiability-checking",
+        "name": "Satisfiability checking",
+        "definition": "Determine whether conditions can jointly hold."
+    },
+    {
+        "id": "extraction",
+        "name": "Extraction",
+        "definition": "Derive structured information from an existing source."
+    },
+    {
+        "id": "entity-resolution",
+        "name": "Entity resolution",
+        "definition": "Determining which references point to the same entity."
+    },
+    {
+        "id": "ontology-learning",
+        "name": "Ontology learning",
+        "definition": "Discover candidate domain concepts and relationships."
+    },
+    {
+        "id": "knowledge-fusion",
+        "name": "Knowledge fusion",
+        "definition": "Combine information from multiple sources."
+    },
+    {
+        "id": "parsing",
+        "name": "Parsing",
+        "definition": "Read a representation according to a syntax."
+    },
+    {
+        "id": "type-checking",
+        "name": "Type checking",
+        "definition": "Check that values or expressions satisfy expected types."
+    },
+    {
+        "id": "validation",
+        "name": "Validation",
+        "definition": "Check conformance to constraints or intended requirements."
+    },
+    {
+        "id": "consistency-checking",
+        "name": "Consistency checking",
+        "definition": "Check compatibility of assertions under given semantics."
+    },
+    {
+        "id": "verification",
+        "name": "Verification",
+        "definition": "Establish that a model or implementation satisfies specified properties."
+    },
+    {
+        "id": "testing",
+        "name": "Testing",
+        "definition": "Evaluate selected concrete scenarios."
+    },
+    {
+        "id": "proof",
+        "name": "Proof",
+        "definition": "A formal demonstration of a proposition."
+    },
+    {
+        "id": "simulation",
+        "name": "Simulation",
+        "definition": "Using a model to explore what would happen under specified conditions."
+    },
+    {
+        "id": "planning",
+        "name": "Planning",
+        "definition": "Finding a possible sequence or structure of actions to achieve a goal."
+    },
+    {
+        "id": "scheduling",
+        "name": "Scheduling",
+        "definition": "Assigning activities to times and resources."
+    },
+    {
+        "id": "optimization",
+        "name": "Optimization",
+        "definition": "Seeking the best feasible outcome according to a stated objective."
+    },
+    {
+        "id": "decision-making",
+        "name": "Decision-making",
+        "definition": "Choose among available alternatives."
+    },
+    {
+        "id": "execution",
+        "name": "Execution",
+        "definition": "Carrying out an action to produce effects."
+    },
+    {
+        "id": "monitoring",
+        "name": "Monitoring",
+        "definition": "Observe a running system or process."
+    },
+    {
+        "id": "reconciliation",
+        "name": "Reconciliation",
+        "definition": "Comparing states and addressing differences."
+    },
+    {
+        "id": "adaptation",
+        "name": "Adaptation",
+        "definition": "Adjust behavior or model based on new information."
+    },
+    {
+        "id": "mapping",
+        "name": "Mapping",
+        "definition": "A correspondence between elements of two representations."
+    },
+    {
+        "id": "transformation",
+        "name": "Transformation",
+        "definition": "Deriving one model or representation from another."
+    },
+    {
+        "id": "normalization",
+        "name": "Normalization",
+        "definition": "Converting equivalent forms to a consistent form."
+    },
+    {
+        "id": "projection",
+        "name": "Projection",
+        "definition": "A view derived by retaining selected aspects of a model."
+    },
+    {
+        "id": "generation",
+        "name": "Generation",
+        "definition": "Produce artifacts from a model."
+    },
+    {
+        "id": "comparison",
+        "name": "Comparison",
+        "definition": "Identify differences between states or models."
+    },
+    {
+        "id": "merge",
+        "name": "Merge",
+        "definition": "Combine compatible changes or reconcile conflicts."
+    },
+    {
+        "id": "migration",
+        "name": "Migration",
+        "definition": "Moving information to a new form or version while preserving meaning."
+    },
+    {
+        "id": "formal-syntax",
+        "name": "Formal syntax",
+        "definition": "Precisely defined rules for well-formed expressions."
+    },
+    {
+        "id": "formal-semantics",
+        "name": "Formal semantics",
+        "definition": "Precisely defined meaning of valid expressions."
+    },
+    {
+        "id": "specification",
+        "name": "Specification",
+        "definition": "Explicit statement of required or permitted behavior."
+    },
+    {
+        "id": "property-verification",
+        "name": "Property",
+        "qualifier": "verification",
+        "definition": "A statement about a system that can hold or fail."
+    },
+    {
+        "id": "safety",
+        "name": "Safety",
+        "definition": "A property excluding undesirable behavior."
+    },
+    {
+        "id": "liveness",
+        "name": "Liveness",
+        "definition": "A property requiring eventual progress under stated assumptions."
+    },
+    {
+        "id": "reachability",
+        "name": "Reachability",
+        "definition": "Whether a state can be reached from an initial state."
+    },
+    {
+        "id": "satisfiability",
+        "name": "Satisfiability",
+        "definition": "Existence of an interpretation or assignment satisfying a formula."
+    },
+    {
+        "id": "temporal-logic",
+        "name": "Temporal logic",
+        "definition": "Logic expressing properties over states or time."
+    },
+    {
+        "id": "model-checking",
+        "name": "Model checking",
+        "definition": "Systematic exploration or symbolic analysis of modeled behavior against properties."
+    },
+    {
+        "id": "theorem-proving",
+        "name": "Theorem proving",
+        "definition": "Constructing a logical argument for a proposition."
+    },
+    {
+        "id": "counterexample",
+        "name": "Counterexample",
+        "definition": "A concrete witness that a claimed property fails."
+    },
+    {
+        "id": "proof-obligation",
+        "name": "Proof obligation",
+        "definition": "A proposition that must be established to justify a verification step."
+    },
+    {
+        "id": "refinement",
+        "name": "Refinement",
+        "definition": "Making a model more concrete while preserving specified abstract behavior."
+    },
+    {
+        "id": "implementation-conformance",
+        "name": "Implementation conformance",
+        "definition": "Evidence that the realized system satisfies the model."
+    },
+    {
+        "id": "real-world-validity",
+        "name": "Real-world validity",
+        "definition": "Whether assumptions and modeled behavior fit the real system."
+    },
+    {
+        "id": "traceability",
+        "name": "Traceability",
+        "definition": "The ability to follow explicit links between related items."
+    },
+    {
+        "id": "scenario",
+        "name": "Scenario",
+        "definition": "A chosen set of initial conditions and assumptions."
+    },
+    {
+        "id": "scenario-analysis",
+        "name": "Scenario analysis",
+        "definition": "Compare different plausible conditions."
+    },
+    {
+        "id": "sensitivity-analysis",
+        "name": "Sensitivity analysis",
+        "definition": "Determine how changes in inputs affect results."
+    },
+    {
+        "id": "planning-problem",
+        "name": "Planning problem",
+        "definition": "An initial state, available actions and desired goal."
+    },
+    {
+        "id": "plan-search",
+        "name": "Plan search",
+        "definition": "Explore possible action sequences to reach a goal."
+    },
+    {
+        "id": "feasible-solution",
+        "name": "Feasible solution",
+        "definition": "A candidate satisfying relevant constraints."
+    },
+    {
+        "id": "objective-function",
+        "name": "Objective function",
+        "definition": "A measure used to rank feasible outcomes."
+    },
+    {
+        "id": "trade-off",
+        "name": "Trade-off",
+        "definition": "A compromise between competing goals."
+    },
+    {
+        "id": "deterministic-model",
+        "name": "Deterministic model",
+        "definition": "Specified conditions produce a unique modeled result."
+    },
+    {
+        "id": "stochastic-model",
+        "name": "Stochastic model",
+        "definition": "Outcomes or parameters include probability."
+    },
+    {
+        "id": "robustness",
+        "name": "Robustness",
+        "definition": "Performance maintained under varying inputs or disturbances."
+    },
+    {
+        "id": "abstract-model",
+        "name": "Abstract model",
+        "definition": "A representation independent of a particular realization or notation."
+    },
+    {
+        "id": "canonical-model",
+        "name": "Canonical model",
+        "definition": "A common reference representation for a chosen scope."
+    },
+    {
+        "id": "serialization",
+        "name": "Serialization",
+        "definition": "Encoding a model in a transferable representation."
+    },
+    {
+        "id": "deserialization",
+        "name": "Deserialization",
+        "definition": "Reconstructing model data from an encoded representation."
+    },
+    {
+        "id": "view",
+        "name": "View",
+        "definition": "A representation emphasizing selected concerns."
+    },
+    {
+        "id": "viewpoint",
+        "name": "Viewpoint",
+        "definition": "A specification of concerns and conventions for a view."
+    },
+    {
+        "id": "materialization",
+        "name": "Materialization",
+        "definition": "Persisting derived information explicitly."
+    },
+    {
+        "id": "code-generation",
+        "name": "Code generation",
+        "definition": "Producing implementation artifacts from a model."
+    },
+    {
+        "id": "reverse-engineering",
+        "name": "Reverse engineering",
+        "definition": "Extracting a higher-level description from an existing implementation."
+    },
+    {
+        "id": "round-trip-engineering",
+        "name": "Round-trip engineering",
+        "definition": "Maintain correspondence across model and implementation changes."
+    },
+    {
+        "id": "structural-diff",
+        "name": "Structural diff",
+        "definition": "Difference between represented structures."
+    },
+    {
+        "id": "semantic-diff",
+        "name": "Semantic diff",
+        "definition": "A comparison of two versions by meaning."
+    },
+    {
+        "id": "interoperability",
+        "name": "Interoperability",
+        "definition": "Independent systems exchange and use information or capabilities meaningfully."
+    },
+    {
+        "id": "syntactic-compatibility",
+        "name": "Syntactic compatibility",
+        "definition": "Representations can be parsed or exchanged together."
+    },
+    {
+        "id": "semantic-alignment",
+        "name": "Semantic alignment",
+        "definition": "Correspondence between concepts under a shared interpretation."
+    },
+    {
+        "id": "semantic-equivalence",
+        "name": "Semantic equivalence",
+        "definition": "Two representations preserve the same relevant meaning."
+    },
+    {
+        "id": "portability",
+        "name": "Portability",
+        "definition": "Ability to move a model across platforms with acceptable loss or adaptation."
+    },
+    {
+        "id": "compatibility",
+        "name": "Compatibility",
+        "definition": "The ability of multiple things to work together."
+    },
+    {
+        "id": "adapter",
+        "name": "Adapter",
+        "definition": "Something that lets otherwise incompatible things work together."
+    },
+    {
+        "id": "mapping-loss",
+        "name": "Mapping loss",
+        "definition": "Meaning or distinctions not retained by a transformation."
+    },
+    {
+        "id": "stable-identifier",
+        "name": "Stable identifier",
+        "definition": "A durable reference surviving suitable changes."
+    },
+    {
+        "id": "implementation-independence",
+        "name": "Implementation independence",
+        "definition": "Meaning is defined without selecting a concrete platform or performer."
+    },
+    {
+        "id": "executor",
+        "name": "Executor",
+        "definition": "Performer that carries out a supported action."
+    },
+    {
+        "id": "interpreter",
+        "name": "Interpreter",
+        "definition": "Runtime that gives supported model constructs operational meaning."
+    },
+    {
+        "id": "compiler",
+        "name": "Compiler",
+        "definition": "Transformer producing executable artifacts for a target environment."
+    },
+    {
+        "id": "binding",
+        "name": "Binding",
+        "definition": "Association of a model element with a concrete performer or implementation."
+    },
+    {
+        "id": "actuator",
+        "name": "Actuator",
+        "definition": "A mechanism producing physical change."
+    },
+    {
+        "id": "sensor",
+        "name": "Sensor",
+        "definition": "A mechanism observing physical or digital conditions."
+    },
+    {
+        "id": "execution-semantics",
+        "name": "Execution semantics",
+        "definition": "Defined rules for the effects of executing constructs."
+    },
+    {
+        "id": "controller",
+        "name": "Controller",
+        "definition": "Mechanism observing and adjusting a system toward desired conditions."
+    },
+    {
+        "id": "desired-state",
+        "name": "Desired state",
+        "definition": "A specification of how the system should be configured."
+    },
+    {
+        "id": "observed-state",
+        "name": "Observed state",
+        "definition": "A representation derived from actual observations."
+    },
+    {
+        "id": "reconciliation-loop",
+        "name": "Reconciliation loop",
+        "definition": "Repeated observation and authorized adjustment toward desired state."
+    },
+    {
+        "id": "human-execution",
+        "name": "Human execution",
+        "definition": "A human realizes an action through a procedure."
+    },
+    {
+        "id": "agentic-realization",
+        "name": "Agentic realization",
+        "definition": "An agent selects or performs capabilities toward intent within constraints."
+    },
+    {
+        "id": "revision",
+        "name": "Revision",
+        "definition": "An identifiable state of an artifact."
+    },
+    {
+        "id": "versioning",
+        "name": "Versioning",
+        "definition": "Tracking identifiable revisions and their relationships."
+    },
+    {
+        "id": "diff",
+        "name": "Diff",
+        "definition": "A description of changes between revisions."
+    },
+    {
+        "id": "patch",
+        "name": "Patch",
+        "definition": "A specified set of edits."
+    },
+    {
+        "id": "schema-evolution",
+        "name": "Schema evolution",
+        "definition": "Change the admissible structure or values."
+    },
+    {
+        "id": "ontology-evolution",
+        "name": "Ontology evolution",
+        "definition": "Change concepts and semantic relationships."
+    },
+    {
+        "id": "metamodel-evolution",
+        "name": "Metamodel evolution",
+        "definition": "Change the language's available constructs."
+    },
+    {
+        "id": "model-merging",
+        "name": "Model merging",
+        "definition": "Combine changes to models."
+    },
+    {
+        "id": "conflict-resolution",
+        "name": "Conflict resolution",
+        "definition": "Reconcile incompatible changes."
+    },
+    {
+        "id": "deprecation",
+        "name": "Deprecation",
+        "definition": "Mark a construct for gradual retirement."
+    },
+    {
+        "id": "self-modeling",
+        "name": "Self-modeling",
+        "definition": "Represent aspects of the model or system itself."
+    },
+    {
+        "id": "self-modification",
+        "name": "Self-modification",
+        "definition": "Change one's own governing definitions or behavior."
+    },
+    {
+        "id": "authority",
+        "name": "Authority",
+        "definition": "Recognized right to make or approve a decision."
+    },
+    {
+        "id": "ownership",
+        "name": "Ownership",
+        "definition": "Assigned responsibility for an element or definition."
+    },
+    {
+        "id": "permission",
+        "name": "Permission",
+        "definition": "Authorization to perform an operation."
+    },
+    {
+        "id": "delegation",
+        "name": "Delegation",
+        "definition": "Transfer or assignment of a bounded authority."
+    },
+    {
+        "id": "approval",
+        "name": "Approval",
+        "definition": "A recorded decision accepting a proposed action or change."
+    },
+    {
+        "id": "separation-of-duties",
+        "name": "Separation of duties",
+        "definition": "Distribute roles to reduce conflicts or unchecked authority."
+    },
+    {
+        "id": "accountability",
+        "name": "Accountability",
+        "definition": "Responsibility for decisions and outcomes."
+    },
+    {
+        "id": "audit-trail",
+        "name": "Audit trail",
+        "definition": "Traceable record of actions and changes."
+    },
+    {
+        "id": "controlled-evolution",
+        "name": "Controlled evolution",
+        "definition": "Change definitions through bounded, reviewed mechanisms."
+    },
+    {
+        "id": "source-of-authority",
+        "name": "Source of authority",
+        "definition": "The record or actor governing a particular question."
+    },
+    {
+        "id": "policy-enforcement",
+        "name": "Policy enforcement",
+        "definition": "Mechanism checking or preventing prohibited behavior."
+    },
+    {
+        "id": "static-model",
+        "name": "Static model",
+        "definition": "Represents a subject or state without an intrinsic update mechanism."
+    },
+    {
+        "id": "typed-model",
+        "name": "Typed model",
+        "definition": "Defines admissible kinds, structures and values."
+    },
+    {
+        "id": "semantic-model",
+        "name": "Semantic model",
+        "definition": "Defines concepts and relationships with specified meaning."
+    },
+    {
+        "id": "living-model",
+        "name": "Living model",
+        "definition": "Maintains a changing representation using observations, revisions and history."
+    },
+    {
+        "id": "executable-model",
+        "name": "Executable model",
+        "definition": "Has operational semantics or bindings allowing supported behaviors to run."
+    },
+    {
+        "id": "reflective-model",
+        "name": "Reflective model",
+        "definition": "Represents and permits inspection of aspects of its own definitions."
+    },
+    {
+        "id": "self-evolving-model",
+        "name": "Self-evolving model",
+        "definition": "Supports controlled modification of its governing definitions."
+    },
+    {
+        "id": "model-at-runtime",
+        "name": "Model at runtime",
+        "definition": "A representation used during system operation to guide decisions or actions."
+    },
+    {
+        "id": "digital-twin",
+        "name": "Digital twin",
+        "definition": "A digital representation connected to a particular real-world or operational subject."
+    },
+    {
+        "id": "digital-thread",
+        "name": "Digital thread",
+        "definition": "Traceable information linking lifecycle stages and related artifacts."
+    },
+    {
+        "id": "state-estimation",
+        "name": "State estimation",
+        "definition": "Infer relevant state from incomplete or noisy observations."
+    },
+    {
+        "id": "drift",
+        "name": "Drift",
+        "definition": "Difference between expected and observed conditions."
+    },
+    {
+        "id": "feedback-loop",
+        "name": "Feedback loop",
+        "definition": "Cycle in which outcomes influence subsequent behavior."
+    },
+    {
+        "id": "cybernetics",
+        "name": "Cybernetics",
+        "definition": "Study of control, communication and feedback in systems."
+    },
+    {
+        "id": "desired-state-management",
+        "name": "Desired-state management",
+        "definition": "Specify desired conditions and use mechanisms to maintain them."
+    },
+    {
+        "id": "control-action",
+        "name": "Control action",
+        "definition": "A corrective operation issued to a system."
+    },
+    {
+        "id": "model-centric-system",
+        "name": "Model-centric system",
+        "definition": "A system whose shared representations explicitly guide understanding and operation."
+    },
+    {
+        "id": "application-centric-system",
+        "name": "Application-centric system",
+        "definition": "A system in which much domain behavior is embedded in individual applications."
+    },
+    {
+        "id": "business-as-code",
+        "name": "Business as code",
+        "definition": "Version-controlled, machine-readable descriptions of selected organizational rules or capabilities."
+    },
+    {
+        "id": "declarative-management",
+        "name": "Declarative management",
+        "definition": "Specify desired outcomes or conditions rather than every procedural step."
+    },
+    {
+        "id": "spec-driven-development",
+        "name": "Spec-driven development",
+        "definition": "Use explicit specifications to guide and check implementation."
+    },
+    {
+        "id": "operational-model",
+        "name": "Operational model",
+        "definition": "A description used to guide actual work and decisions."
+    },
+    {
+        "id": "sociotechnical-system",
+        "name": "Sociotechnical system",
+        "definition": "A system comprising human, organizational and technical components."
+    },
+    {
+        "id": "institutional-rule",
+        "name": "Institutional rule",
+        "definition": "A rule giving social or organizational meaning to actions or status."
+    },
+    {
+        "id": "knowledge-extraction",
+        "name": "Knowledge extraction",
+        "definition": "Derive candidate structured facts from source material."
+    },
+    {
+        "id": "concept-discovery",
+        "name": "Concept discovery",
+        "definition": "Suggest useful new concepts or relations."
+    },
+    {
+        "id": "grounding",
+        "name": "Grounding",
+        "definition": "Connect an assertion or output to relevant evidence or referents."
+    },
+    {
+        "id": "semantic-retrieval",
+        "name": "Semantic retrieval",
+        "definition": "Retrieve knowledge by meaning or relationships."
+    },
+    {
+        "id": "candidate-change",
+        "name": "Candidate change",
+        "definition": "A proposed edit not yet accepted as authoritative."
+    },
+    {
+        "id": "agentic-planning",
+        "name": "Agentic planning",
+        "definition": "An agent proposes actions toward a goal using context and capabilities."
+    },
+    {
+        "id": "tool-binding",
+        "name": "Tool binding",
+        "definition": "Connect an action description to a callable capability."
+    },
+    {
+        "id": "human-oversight",
+        "name": "Human oversight",
+        "definition": "People evaluate or authorize decisions within defined authority."
+    },
+    {
+        "id": "evidence-backed-review",
+        "name": "Evidence-backed review",
+        "definition": "Evaluate a proposal against traceable sources and checks."
+    },
+    {
+        "id": "top-down-modeling",
+        "name": "Top-down modeling",
+        "definition": "Derive needed structure and behavior from intent."
+    },
+    {
+        "id": "bottom-up-modeling",
+        "name": "Bottom-up modeling",
+        "definition": "Infer structure and purpose from observations or implementations."
+    },
+    {
+        "id": "domain-modeling",
+        "name": "Domain modeling",
+        "definition": "Describe concepts and relationships in their domain context."
+    },
+    {
+        "id": "bounded-context",
+        "name": "Bounded context",
+        "definition": "A scope within which a vocabulary and model have consistent meaning."
+    },
+    {
+        "id": "domain-storytelling",
+        "name": "Domain storytelling",
+        "definition": "Explore domain behavior through narratives of actors and activities."
+    },
+    {
+        "id": "event-centered-modeling",
+        "name": "Event-centered modeling",
+        "definition": "Describe behavior around commands, occurrences and resulting views."
+    },
+    {
+        "id": "capability-based-modeling",
+        "name": "Capability-based modeling",
+        "definition": "Organize a system by the abilities it needs."
+    },
+    {
+        "id": "goal-oriented-modeling",
+        "name": "Goal-oriented modeling",
+        "definition": "Connect requirements and alternatives to desired outcomes."
+    },
+    {
+        "id": "model-based-systems-engineering",
+        "name": "Model-based systems engineering",
+        "definition": "Use linked system models to support requirements, design, analysis and verification."
+    },
+    {
+        "id": "vertical-slice",
+        "name": "Vertical slice",
+        "definition": "An end-to-end portion of a system described across relevant perspectives."
+    },
+    {
+        "id": "progressive-refinement",
+        "name": "Progressive refinement",
+        "definition": "Increase detail where the question or uncertainty warrants it."
+    }
+]

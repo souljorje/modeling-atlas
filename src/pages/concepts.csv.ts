@@ -1,8 +1,10 @@
-import { dataset } from '../build/publication.ts';
+import { topics } from '../build/resolve.ts';
+// One row for each placement.
 export function GET() {
-    const rows = [['id', 'topic', 'name', 'meaning', 'example']];
-    for (const [topic, t] of Object.entries(dataset.topics))
-        for (const r of t.terms || []) rows.push([r.id, topic, r.name, r.meaning, r.example]);
+    const rows = [['id', 'concept', 'topic', 'name', 'meaning', 'example']];
+    for (const t of Object.values(topics))
+        for (const e of t.entries)
+            rows.push([e.id, e.concept, e.topic, e.name, e.meaning, e.example]);
     return new Response(
         rows
             .map((row) => row.map((s) => '"' + s.replaceAll('"', '""') + '"').join(','))

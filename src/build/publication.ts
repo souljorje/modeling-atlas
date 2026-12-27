@@ -6,45 +6,26 @@ import { marked } from 'marked';
 import { plate } from '../illustrations/plates.ts';
 import { icon, sprite } from './sprite.ts';
 import { header } from './header.ts';
-import { pathsFor } from './routes.ts';
 import { bundle } from './bundle.ts';
-import type { Content, PageData, Technology, Topic } from './content.ts';
+import {
+    axes,
+    comparisons,
+    depth,
+    entries,
+    links,
+    order,
+    otherNames,
+    path,
+    paths,
+    technologies,
+    topics,
+} from './resolve.ts';
+import type { Entry, PageData } from './content.ts';
 const read = (p: string) => readFileSync(p, 'utf8');
-// The one place that claims the shape of the JSON content. The assertions below check IDs,
-// references and required fields, not every type.
-const data = <K extends keyof Content>(name: K) =>
-    JSON.parse(read('content/' + name + '.json')) as Content[K];
-const path = data('path'),
-    tech = data('technologies'),
-    comparisons = data('comparisons');
-const pages = import.meta.glob<string>('../../content/topics/*.md', {
-    eager: true,
-    query: '?raw',
-    import: 'default',
-});
-const topics: Record<string, Topic> = {};
-for (const [key, record] of Object.entries(data('topics'))) {
-    const source = pages['../../content/topics/' + key + '.md'];
-    const [, title, question, body] =
-        source.match(/^# (.+)\n+## (.+)\n+([\s\S]+)/) ?? assert.fail(key);
-    topics[key] = Object.assign(record, { title, question, intro: body.trim() });
-}
-const order = path.flatMap((p) => p.topics);
-const axes = data('axes');
-assert.equal(order.at(-1), 'technology-atlas');
-assert.deepEqual([...new Set(Object.values(axes).flat())].sort(), Object.keys(topics).sort());
-for (const [k, t] of Object.entries(topics)) {
-    assert(t.title && t.question && t.intro, k);
-    assert.equal(new Set(t.terms?.map((r) => r.name)).size, t.terms?.length ?? 0, k);
-}
-const terms = Object.values(topics).flatMap((t) => t.terms || []);
-const records: Technology[] = [...terms, ...Object.values(tech).flat()];
-const lookup = new Map(records.map((r) => [r.id, r]));
 const esc = (s: string) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const num = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
-const recordOf = (id: string) => lookup.get(id) ?? assert.fail(id);
-const link = (k: string) => `<a href="#${k}">${esc(recordOf(k).name)}</a>`;
+const link = (e: Entry) => `<a href="#${e.id}">${esc(e.name)}</a>`;
 const labs: Record<string, string> = {
     structure: 'What goes into an order?',
     constraints: 'Can we make it?',
@@ -54,23 +35,14 @@ const labs: Record<string, string> = {
     decisions: 'Plan the next round',
     living: 'Reconnect the display',
 };
-assert.deepEqual([...order].sort(), Object.keys(topics).sort());
-assert.equal(lookup.size, records.length, 'Duplicate concept ID');
-for (const r of records) {
-    assert(/^[a-z0-9-]+$/.test(r.id) && r.name && r.meaning && r.example, r.id);
-    if (r.url) assert(/^https?:/.test(r.url), r.id);
+interface Row {
+    id: string;
+    name: string;
+    meaning: string;
+    example: string;
+    url?: string;
 }
-for (const t of Object.values(topics))
-    for (const k of t.focus || [])
-        assert(
-            t.terms?.some((r) => r.id === k),
-            k,
-        );
-for (const [title, note, ...ids] of comparisons) {
-    assert(title && note && ids.length >= 2);
-    for (const id of ids) assert(lookup.has(id), id);
-}
-function table(rows: Technology[], external = false) {
+function table(rows: Row[], external = false) {
     const cols = external
         ? ['Technology', 'Primary modeling scope', 'Scope and limits']
         : ['Term', 'Meaning', 'Café example'];
@@ -98,23 +70,19 @@ function topic(k: string, guide: boolean) {
     if (!guide) notes = notes.replace(/<div class="practice-instruction">[\s\S]*?<\/div>/g, '');
     const art = guide && chapterArt.has(k) ? '' : plate(k);
     let body = art + (labs[k] ? lab(k) : '');
-    const own = t.terms;
-    if (own) {
+    const own = t.entries;
+    if (own.length) {
         const reference = table(own);
         if (guide)
             body +=
                 '<dl class="key-concepts">' +
-                (t.focus ?? assert.fail(k))
-                    .map((id) => `<dt>${link(id)}</dt><dd>${esc(recordOf(id).meaning)}</dd>`)
-                    .join('') +
+                t.focus.map((e) => `<dt>${link(e)}</dt><dd>${esc(e.meaning)}</dd>`).join('') +
                 '</dl>';
-        const matches = comparisons.filter((c) =>
-            c.slice(2).some((id) => own.some((r) => r.id === id)),
-        );
+        const matches = comparisons.filter((c) => c.entries.some((e) => e.topic === k));
         const compare = matches
             .map(
-                ([title, note, ...ids]) =>
-                    `<details class="contrast"><summary>Compare · ${esc(title)}</summary><p>${esc(note)}</p><dl>${ids.map((id) => `<dt>${link(id)}</dt><dd>${esc(recordOf(id).meaning)}</dd>`).join('')}</dl></details>`,
+                ({ title, note, entries }) =>
+                    `<details class="contrast"><summary>Compare · ${esc(title)}</summary><p>${esc(note)}</p><dl>${entries.map((e) => `<dt>${link(e)}</dt><dd>${esc(e.meaning)}</dd>`).join('')}</dl></details>`,
             )
             .join('');
         body += guide
@@ -125,7 +93,7 @@ function topic(k: string, guide: boolean) {
     } else {
         body += notes;
         if (k === 'technology-atlas')
-            for (const [name, rows] of Object.entries(tech))
+            for (const [name, rows] of technologies)
                 body += `<div class="tech-group"><h3>${esc(name)}</h3>${table(rows, true)}</div>`;
     }
     const title = esc(t.title);
@@ -139,30 +107,13 @@ function topic(k: string, guide: boolean) {
  ${!guide && next ? `<a class="topic-next" href="#${next}">Next · ${esc(topics[next].title)} ${icon('nav-arrow-right')}</a>` : ''}</div></section>`;
 }
 const chapterArt = new Set<string>();
-const relations = data('relations');
-const paths = pathsFor(data('routes'), topics);
-const depth = data('depth');
-for (const [a, label, b] of relations)
-    assert(lookup.has(a) && label && lookup.has(b), a + ' / ' + b);
-for (const k of order) assert(depth[k]?.length === 2, k);
-export const dataset = {
-    version: 1,
-    topics,
-    axes,
-    path,
-    paths,
-    relations,
-    comparisons,
-    depth,
-    technologies: tech,
-};
 export const stylesheet = (guide: boolean) =>
     ['fonts', 'base', 'guide', 'shared', 'edition', 'swiss']
         .filter((k) => guide || k !== 'guide')
         .map((k) => read('src/styles/' + k + '.css'))
         .join('\n');
 export function script(guide: boolean) {
-    const data: PageData = { relations, paths, depth, diagrams: variants(guide) };
+    const data: PageData = { links, otherNames, paths, depth, diagrams: variants(guide) };
     return bundle('src/browser/entries/' + (guide ? 'guide' : 'atlas') + '.ts', data);
 }
 export function render(guide: boolean) {
@@ -212,10 +163,10 @@ export function render(guide: boolean) {
             /<b>\d+<\/b> <span>interactive examples/,
             `<b>${examples}</b> <span>interactive examples`,
         )
-        .replace(/<b>\d+<\/b> <span>concepts/, `<b>${terms.length}</b> <span>concepts`)
+        .replace(/<b>\d+<\/b> <span>concepts/, `<b>${entries.size}</b> <span>concepts`)
         .replace(/<b>\d+<\/b> <span>topics/, `<b>${order.length}</b> <span>topics`)
         .replace(/\d+ interactive examples/, examples + ' interactive examples')
-        .replace(/\d+ concepts/g, terms.length + ' concepts')
+        .replace(/\d+ concepts/g, entries.size + ' concepts')
         .replace(/\d+ topics/g, order.length + ' topics');
     assert.equal((html.match(/class="section(?: lesson-topic)?" /g) || []).length, order.length);
     html = sprite(html) + html;
@@ -227,7 +178,11 @@ export function render(guide: boolean) {
     }
     for (const [, id] of html.matchAll(/\shref="#([^"]+)"/g))
         assert(seen.has(id), 'Missing anchor ' + id);
-    for (const r of records) assert(seen.has(r.id), 'Missing record ' + r.id);
+    const records = [
+        ...entries.keys(),
+        ...technologies.flatMap(([, rows]) => rows.map((r) => r.id)),
+    ];
+    for (const id of records) assert(seen.has(id), 'Missing record ' + id);
     assert(!html.includes('<slot'));
     return html;
 }

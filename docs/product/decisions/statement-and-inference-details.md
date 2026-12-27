@@ -1,16 +1,16 @@
 ---
 type: Decision
 title: Statement, evidence and inference details
-description: The encoding of complex statements, evidence, claim types and inference rules is postponed.
+description: Facts with several roles stay in examples, and the encoding of evidence, claim types and inference rules is postponed.
 tags: [deferred, relationships, content-model]
-generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
+generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-27" }
 ---
 
 # Statement, evidence and inference details
 
 ## Postponed
 
-- How to encode complex statements with roles and qualifiers.
+- How to encode complex statements with roles and qualifiers. For now a fact with several roles stays in an example, by the author's choice.
 - How to store evidence, and which roles a citation can have.
 - A detailed taxonomy of claims.
 - Formal rules for the ends of a relationship, declared inverses and an inference policy.
@@ -25,4 +25,4 @@ generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
 
 ## Related
 
-- [Typed relationships and link coverage](./typed-relationships.md) - Holds the settled part of how statements work.
+- [Add a statement](../../development/content-editing.md#add-a-statement) - Says how binary statements work today.

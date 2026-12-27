@@ -2,74 +2,74 @@
     [
         "Before, after and always",
         "A barista needs milk before steaming it. The milk gets warmer. Afterward it must be hot enough to serve. At every step, the amount of milk must stay nonnegative.",
-        "behavior-precondition",
-        "behavior-effect",
-        "behavior-postcondition",
-        "constraints-invariant"
+        "precondition-in-behavior",
+        "effect-in-behavior",
+        "postcondition-in-behavior",
+        "invariant-in-constraints"
     ],
     [
         "A request and its outcome",
         "A customer can ask for coffee even when the machine is off. Only a successful preparation gives us a drink to record.",
-        "behavior-action",
-        "behavior-event",
-        "time-state",
-        "time-transition"
+        "action-in-behavior",
+        "event-in-behavior",
+        "state-in-time",
+        "transition-in-time"
     ],
     [
         "Which cup?",
         "Cup describes a kind of thing. Two cups may look identical and still have different histories.",
-        "semantics-type",
-        "structure-instance",
-        "structure-identity"
+        "type-in-semantics",
+        "instance-in-structure",
+        "identity-in-structure"
     ],
     [
         "What the café knows",
         "A sensor reading is an observation. The claim that the fridge is empty needs evidence, especially if the sensor might be broken.",
-        "knowledge-observation",
-        "knowledge-claim",
-        "knowledge-evidence",
-        "knowledge-fact"
+        "observation-in-knowledge",
+        "claim-in-knowledge",
+        "evidence-in-knowledge",
+        "fact-in-knowledge"
     ],
     [
         "Checking the rules",
         "Checking one ticket for missing items differs from proving that the ordering process can never accept an empty ticket.",
-        "operations-validation",
-        "operations-verification",
-        "operations-testing"
+        "validation-in-operations",
+        "verification-in-operations",
+        "testing-in-operations"
     ],
     [
         "Trying, choosing and doing",
         "Preview tomorrow’s rush, choose a staffing plan, then assign the shifts. Only the last step changes the actual rota.",
-        "operations-simulation",
-        "operations-planning",
-        "operations-execution"
+        "simulation-in-operations",
+        "planning-in-operations",
+        "execution-in-operations"
     ],
     [
         "Who coordinates the order?",
         "A manager can direct each task, or the team can respond independently to a posted ticket and a ready signal.",
-        "coordination-orchestration",
-        "coordination-choreography"
+        "orchestration-in-coordination",
+        "choreography-in-coordination"
     ],
     [
         "A language for descriptions",
         "The order form specifies fields. A shared vocabulary explains what an order means. A metamodel defines which constructs the form designer can use.",
-        "metamodeling-schema",
-        "semantics-ontology",
-        "metamodeling-metamodel"
+        "schema-in-metamodeling",
+        "ontology-domain-in-semantics",
+        "metamodel-in-metamodeling"
     ],
     [
         "Two clocks",
         "A fault starts at 09:55. The register learns about it at 10:07. Which time matters depends on the question.",
-        "time-valid-time",
-        "time-transaction-time",
-        "time-bitemporality"
+        "valid-time-in-time",
+        "transaction-time-in-time",
+        "bitemporality-in-time"
     ],
     [
         "Different capabilities",
         "A live stock display can receive updates without executing actions. A recipe simulator can execute rules without live stock data.",
-        "living-static-model",
-        "living-typed-model",
-        "living-living-model",
-        "living-executable-model"
+        "static-model-in-living",
+        "typed-model-in-living",
+        "living-model-in-living",
+        "executable-model-in-living"
     ]
 ]

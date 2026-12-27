@@ -3,7 +3,7 @@ type: Guide
 title: Set up the project
 description: What to install, how to run the site while editing and how to check a change.
 tags: [setup, bun, development]
-generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-25" }
+generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-27" }
 ---
 
 # Set up the project
@@ -19,7 +19,7 @@ The quick start in `README.md` installs, builds and previews the site.
 
 Under `bun run dev`, the Learn page, hidden on the published site, opens at `/guide.html`.
 
-The server reads some source files only once, when it starts. Examples are `content/topics.json`, the stylesheets and the page scripts from `src/browser/`. If an edit does not show, restart `bun run dev`.
+The server reads some source files only once, when it starts. Examples are the JSON files in `content/`, the stylesheets and the page scripts from `src/browser/`. If an edit does not show, restart `bun run dev`.
 
 ## Open the build without a server
 
