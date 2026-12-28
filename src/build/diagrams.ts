@@ -5,11 +5,15 @@ const sources = import.meta.glob<string>('../../content/diagrams/*.mmd', {
     import: 'default',
 });
 export function diagram(name: string, label: string) {
+    const attribute = label
+        .replaceAll('&', '&amp;')
+        .replaceAll('"', '&quot;')
+        .replaceAll('<', '&lt;');
     const input = sources['../../content/diagrams/' + name + '.mmd'];
     function draw({ svg, width }: ReturnType<typeof render>, variant: 'wide' | 'narrow') {
         if (!svg || !width) throw Error('Failed to render ' + name);
         return svg
-            .replace('<svg ', `<svg aria-label="${label}" data-layout="${variant}" `)
+            .replace('<svg ', () => `<svg aria-label="${attribute}" data-layout="${variant}" `)
             .replace('max-width:100%;', `--natural:${width}px;`);
     }
     const wide = render(input);

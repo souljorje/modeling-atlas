@@ -1,3 +1,4 @@
+import { dismissConcept } from './concepts.ts';
 import { otherNames } from './data.ts';
 import { child, children, element, instance, optional } from './dom.ts';
 import { closeSettings } from './header.ts';
@@ -7,6 +8,8 @@ interface Entry {
     title: string;
     description: string;
     detail: string;
+    // The part of the description that readers see only at the Formal depth.
+    formal: string;
     kind: Kind;
     group: string;
     // The title and the other names of a concept, ready to match.
@@ -145,6 +148,9 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
         for (let ancestor = target.parentElement; ancestor; ancestor = ancestor.parentElement) {
             if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
         }
+        // A reference entry reached by a link or a search result opens its own fold too.
+        const fold = target.matches('.ref-entry') && target.querySelector('details');
+        if (fold) fold.open = true;
         dialogs.forEach((dialog) => closeDialog(dialog, false));
         closeSettings();
         if (push && hashId(location.hash) !== id) {
@@ -226,6 +232,7 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
         kind: Kind,
         group = '',
         detail = '',
+        formal = '',
     ) {
         if (!node.id || !title || indexedIds.has(node.id)) return;
         indexedIds.add(node.id);
@@ -235,6 +242,7 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
             title,
             description,
             detail,
+            formal,
             kind,
             group,
             names: [title, ...also].map(words),
@@ -247,6 +255,9 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
             node.dataset.searchTitle,
             textOf(node, '.question') || textOf(node, '.intro'),
             'topic',
+            '',
+            '',
+            textOf(node, '.precise p'),
         ),
     );
     children(document, '.chapter', HTMLElement).forEach((node) =>
@@ -260,14 +271,36 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
     );
     children(document, 'tr[data-entry]', HTMLTableRowElement).forEach((node) => {
         const cells = Array.from(node.cells);
-        const technology = !!node.closest('#technology-atlas');
+        const formal = cells[1]?.querySelector('.term-depth');
+        const meaning = Array.from(cells[1]?.childNodes ?? [], (part) =>
+            part === formal ? '' : part.textContent,
+        ).join('');
         addEntry(
             node,
             clean(cells[0]?.textContent),
-            clean(cells[1]?.textContent),
-            technology ? 'technology' : 'concept',
+            clean(meaning),
+            'concept',
             node.closest('section[data-search-title]')?.getAttribute('data-search-title') || '',
             clean(cells[2]?.textContent),
+            clean(formal?.textContent),
+        );
+    });
+    children(document, '.ref-entry', HTMLElement).forEach((node) => {
+        const part = (name: string) =>
+            clean(
+                Array.from(
+                    node.querySelectorAll(`[data-search="${name}"]`),
+                    (n) => n.textContent,
+                ).join(' '),
+            );
+        addEntry(
+            node,
+            part('title'),
+            part('description'),
+            'technology',
+            // The entry's own kind tells a pattern from a tool.
+            textOf(node, '.meta'),
+            part('detail'),
         );
     });
     children(document, '.demo', HTMLElement).forEach((node) =>
@@ -295,7 +328,7 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
         concept: 'Concept',
         topic: 'Topic',
         example: 'Interactive example',
-        technology: 'Technology',
+        technology: 'Technology & patterns',
     };
     function appendHighlighted(node: Element, value: string, query: string) {
         const terms = [
@@ -322,15 +355,26 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
         node.append(document.createTextNode(value.slice(position)));
     }
 
+    // Starts a long text shortly before a word that it explains.
+    function around(text: string, token: string | undefined) {
+        const at = token ? words(text).indexOf(token) : 0;
+        const from = at > 120 ? text.lastIndexOf(' ', at - 60) + 1 : 0;
+        return (from ? '…' : '') + text.slice(from);
+    }
+
     function renderSearch() {
         if (!searchInput || !searchResults) return;
         const query = clean(searchInput.value);
         const tokens = words(query).split(/\s+/).filter(Boolean);
-        let matches = index.filter(
-            (entry) =>
+        // Read on each search, so that a change of depth counts at once.
+        const atFormal = document.documentElement.dataset.depth === 'formal';
+        let matches = index.filter((entry) => {
+            const text = atFormal ? `${entry.search} ${words(entry.formal)}` : entry.search;
+            return (
                 (activeFilter === 'all' || entry.kind === activeFilter) &&
-                tokens.every((token) => entry.search.includes(token)),
-        );
+                tokens.every((token) => text.includes(token))
+            );
+        });
         if (tokens.length) {
             const full = words(query);
             const scoreName = (name: string) =>
@@ -365,7 +409,7 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
                 ? `${total} ${total === 1 ? 'result' : 'results'} for “${query}”${total > shown.length ? ` · Showing the first ${shown.length}; refine your search for more.` : ''}`
                 : activeFilter === 'all'
                   ? `Explore a starting point, or search ${index.length} entries.`
-                  : `${total} ${activeFilter === 'technology' ? 'technologies' : activeFilter + 's'}${total > shown.length ? ` · Showing ${shown.length}; type to narrow the list.` : ''}`;
+                  : `${total} ${activeFilter === 'technology' ? 'technologies and patterns' : activeFilter + 's'}${total > shown.length ? ` · Showing ${shown.length}; type to narrow the list.` : ''}`;
         searchResults.replaceChildren();
         for (const entry of shown) {
             const link = document.createElement('a');
@@ -376,21 +420,33 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
             const title = document.createElement('span');
             appendHighlighted(title, entry.title, query);
             const description = document.createElement('small');
+            const formal = atFormal ? entry.formal : '';
+            const meaning = formal ? `${entry.description} ${formal}` : entry.description;
+            const shownText = words(meaning + ' ' + entry.names.join(' '));
             const useDetail =
                 tokens.length &&
                 entry.detail &&
-                !tokens.every((token) =>
-                    words(entry.description + ' ' + entry.names.join(' ')).includes(token),
-                ) &&
+                !tokens.every((token) => shownText.includes(token)) &&
                 tokens.some((token) => words(entry.detail).includes(token));
-            appendHighlighted(
-                description,
-                (useDetail
-                    ? (entry.kind === 'technology' ? 'Scope: ' : 'Example: ') + entry.detail
-                    : entry.description
-                ).slice(0, 230),
-                query,
-            );
+            let text = meaning;
+            if (useDetail) {
+                const only = tokens.find(
+                    (token) => !shownText.includes(token) && words(entry.detail).includes(token),
+                );
+                const prefix =
+                    entry.kind === 'concept' || entry.kind === 'example'
+                        ? 'Example: '
+                        : 'Details: ';
+                text = prefix + around(entry.detail, only);
+            } else if (formal) {
+                // A match in the Formal text alone would otherwise be cut off.
+                const plain = words(entry.description + ' ' + entry.names.join(' '));
+                const only = tokens.find(
+                    (token) => !plain.includes(token) && words(formal).includes(token),
+                );
+                text = around(meaning, only);
+            }
+            appendHighlighted(description, text.slice(0, 230), query);
             link.append(kind, title, description);
             searchResults.append(link);
         }
@@ -423,8 +479,10 @@ type Kind = 'concept' | 'topic' | 'example' | 'technology';
         renderSearch();
     }
     function openSearch() {
+        // An open concept panel would stay modal over the destination of a result.
+        const opener = dismissConcept() ?? document.activeElement;
         renderSearch();
-        openDialog(searchDialog, searchInput);
+        openDialog(searchDialog, searchInput, opener);
         requestAnimationFrame(() => searchInput?.select());
     }
     byId('search-open')?.addEventListener('click', openSearch);

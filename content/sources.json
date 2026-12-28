@@ -1,53 +1,48 @@
 [
     {
         "id": "gql",
-        "title": "GQL",
+        "title": "GQL Standards: ISO/IEC 39075",
         "url": "https://www.gqlstandards.org/"
     },
     {
         "id": "rdf",
-        "title": "RDF",
+        "title": "W3C: RDF 1.1 Concepts",
         "url": "https://www.w3.org/TR/rdf11-concepts/"
     },
     {
         "id": "rdfs",
-        "title": "RDFS",
+        "title": "W3C: RDF Schema",
         "url": "https://www.w3.org/TR/rdf-schema/"
     },
     {
         "id": "owl",
-        "title": "OWL",
-        "url": "https://www.w3.org/TR/owl-overview/"
+        "title": "W3C: OWL 2 Overview",
+        "url": "https://www.w3.org/TR/owl2-overview/"
     },
     {
         "id": "json-ld",
-        "title": "JSON-LD",
+        "title": "W3C: JSON-LD 1.1",
         "url": "https://www.w3.org/TR/json-ld11/"
     },
     {
         "id": "linkml",
-        "title": "LinkML",
-        "url": "https://linkml.io/"
+        "title": "LinkML documentation",
+        "url": "https://linkml.io/linkml/"
     },
     {
         "id": "mof",
-        "title": "MOF",
-        "url": "https://www.omg.org/spec/MOF/"
+        "title": "IEC: ISO/IEC 19508 (MOF Core)",
+        "url": "https://webstore.iec.ch/en/publication/10693"
     },
     {
         "id": "ecore",
-        "title": "Ecore",
-        "url": "https://eclipse.dev/modeling/emf/"
-    },
-    {
-        "id": "kerml",
-        "title": "KerML",
-        "url": "https://www.omg.org/spec/KerML/"
+        "title": "Eclipse help: EMF overview",
+        "url": "https://help.eclipse.org/latest/topic/org.eclipse.emf.doc/references/overview/EMF.html"
     },
     {
         "id": "typedb-typeql",
-        "title": "TypeDB / TypeQL",
-        "url": "https://typedb.com/docs/"
+        "title": "TypeDB: what is TypeDB",
+        "url": "https://typedb.com/docs/home/what-is-typedb/"
     },
     {
         "id": "neo4j-ontology-graph-specification",
@@ -56,87 +51,82 @@
     },
     {
         "id": "shacl",
-        "title": "SHACL",
+        "title": "W3C: SHACL",
         "url": "https://www.w3.org/TR/shacl/"
     },
     {
         "id": "prov-o",
-        "title": "PROV-O",
+        "title": "W3C: PROV-O",
         "url": "https://www.w3.org/TR/prov-o/"
     },
     {
         "id": "graphiti",
-        "title": "Graphiti",
+        "title": "Graphiti repository",
         "url": "https://github.com/getzep/graphiti"
     },
     {
         "id": "graphify",
-        "title": "Graphify",
+        "title": "Graphify repository",
         "url": "https://github.com/graphify-labs/graphify"
     },
     {
         "id": "github-projections",
-        "title": "GitHub Projections",
+        "title": "GitHub Next: Projections",
         "url": "https://githubnext.com/projects/projections/"
     },
     {
         "id": "kdm",
-        "title": "KDM",
-        "url": "https://www.omg.org/spec/KDM/"
+        "title": "ISO/IEC 19506 (KDM) preview (VDE)",
+        "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec19506%7Bed1.0%7Den.pdf"
     },
     {
         "id": "famix",
-        "title": "FAMIX",
-        "url": "https://modularmoose.org/"
+        "title": "Modular Moose: what is Moose",
+        "url": "https://modularmoose.org/beginners/what-is-moose/"
     },
     {
         "id": "code-property-graph",
-        "title": "Code Property Graph",
+        "title": "Code Property Graph specification",
         "url": "https://cpg.joern.io/"
     },
     {
         "id": "context-mapper",
-        "title": "Context Mapper",
-        "url": "https://contextmapper.org/"
+        "title": "Context Mapper documentation",
+        "url": "https://contextmapper.org/docs/home/"
     },
     {
         "id": "sysml-v2",
-        "title": "SysML v2",
-        "url": "https://www.omg.org/sysml/"
+        "title": "SysML v2 language specification (PDF, 2.1 beta)",
+        "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/master/doc/2a-OMG_Systems_Modeling_Language.pdf"
     },
     {
         "id": "opm",
-        "title": "OPM",
-        "url": "https://www.opm.org.il/"
-    },
-    {
-        "id": "arcadia-capella",
-        "title": "Arcadia / Capella",
-        "url": "https://mbse-capella.org/"
+        "title": "ISO 19450 (OPM) preview (iTeh)",
+        "url": "https://cdn.standards.iteh.ai/samples/84612/fbeb6248f736438785e180262c1f6a53/ISO-19450-2024.pdf"
     },
     {
         "id": "uaf",
-        "title": "UAF",
-        "url": "https://www.omg.org/uaf/"
+        "title": "ISO/IEC 19540-1 (UAF) preview (VDE)",
+        "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec19540-1%7Bed1.0%7Den.pdf"
     },
     {
         "id": "archimate",
-        "title": "ArchiMate",
-        "url": "https://www.opengroup.org/archimate-forum"
+        "title": "The Open Group: ArchiMate overview",
+        "url": "https://www.opengroup.org/archimate-forum/archimate-overview"
     },
     {
         "id": "bpmn",
-        "title": "BPMN",
-        "url": "https://www.omg.org/spec/BPMN/"
+        "title": "ISO/IEC 19510 (BPMN) preview (VDE)",
+        "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec19510%7Bed1.0%7Den.pdf"
     },
     {
         "id": "dmn",
-        "title": "DMN",
-        "url": "https://www.omg.org/spec/DMN/"
+        "title": "Drools: DMN",
+        "url": "https://kie.apache.org/docs/10.1.x/drools/drools/DMN/index.html"
     },
     {
         "id": "scxml",
-        "title": "SCXML",
+        "title": "W3C: SCXML",
         "url": "https://www.w3.org/TR/scxml/"
     },
     {
@@ -146,23 +136,23 @@
     },
     {
         "id": "pddl",
-        "title": "PDDL",
-        "url": "https://planning.wiki/"
+        "title": "Fox and Long: PDDL2.1",
+        "url": "https://arxiv.org/abs/1106.4561"
     },
     {
         "id": "modelica",
-        "title": "Modelica",
+        "title": "Modelica Association",
         "url": "https://modelica.org/"
     },
     {
         "id": "aadl",
-        "title": "AADL",
-        "url": "https://www.aadl.info/"
+        "title": "SEI: Architecture Analysis and Design Language",
+        "url": "https://www.sei.cmu.edu/projects/architecture-analysis-and-design-language-aadl/"
     },
     {
         "id": "web-of-things",
-        "title": "Web of Things",
-        "url": "https://www.w3.org/WoT/"
+        "title": "W3C: Web of Things Thing Description",
+        "url": "https://www.w3.org/TR/wot-thing-description11/"
     },
     {
         "id": "lean",
@@ -171,33 +161,33 @@
     },
     {
         "id": "rocq",
-        "title": "Rocq",
-        "url": "https://rocq-prover.org/"
+        "title": "Rocq: about",
+        "url": "https://rocq-prover.org/about"
     },
     {
         "id": "isabelle",
-        "title": "Isabelle",
-        "url": "https://isabelle.in.tum.de/"
+        "title": "Isabelle overview",
+        "url": "https://isabelle.in.tum.de/overview.html"
     },
     {
         "id": "tla",
-        "title": "TLA+",
-        "url": "https://lamport.azurewebsites.net/tla/tla.html"
+        "title": "Lamport: a high-level view of TLA+",
+        "url": "https://lamport.azurewebsites.net/tla/high-level-view.html"
     },
     {
         "id": "quint",
-        "title": "Quint",
-        "url": "https://quint-lang.org/"
+        "title": "Quint: getting started",
+        "url": "https://quint.sh/docs/getting-started"
     },
     {
         "id": "p",
-        "title": "P",
-        "url": "https://github.com/p-org/P"
+        "title": "P language",
+        "url": "https://p-org.github.io/P/"
     },
     {
         "id": "alloy",
-        "title": "Alloy",
-        "url": "https://alloytools.org/"
+        "title": "Alloy: about",
+        "url": "https://alloytools.org/about.html"
     },
     {
         "id": "dafny",
@@ -206,7 +196,7 @@
     },
     {
         "id": "z3",
-        "title": "Z3",
+        "title": "Z3 repository",
         "url": "https://github.com/Z3Prover/z3"
     },
     {
@@ -221,28 +211,28 @@
     },
     {
         "id": "nasa-fret",
-        "title": "NASA FRET",
-        "url": "https://software.nasa.gov/software/ARC-18066-1"
+        "title": "NASA FRET repository",
+        "url": "https://github.com/NASA-SW-VnV/fret"
     },
     {
         "id": "qvt",
-        "title": "QVT",
-        "url": "https://www.omg.org/spec/QVT/"
+        "title": "Eclipse QVT Operational",
+        "url": "https://projects.eclipse.org/projects/modeling.mmt.qvt-oml"
     },
     {
         "id": "linkml-generators",
-        "title": "LinkML generators",
-        "url": "https://linkml.io/linkml/generators/"
+        "title": "LinkML: generators",
+        "url": "https://linkml.io/linkml/generators/index.html"
     },
     {
         "id": "camunda",
-        "title": "Camunda",
-        "url": "https://camunda.com/"
+        "title": "Camunda: Zeebe overview",
+        "url": "https://docs.camunda.io/docs/components/zeebe/zeebe-overview/"
     },
     {
         "id": "kestra",
-        "title": "Kestra",
-        "url": "https://kestra.io/"
+        "title": "Kestra documentation",
+        "url": "https://kestra.io/docs"
     },
     {
         "id": "sinelabore",
@@ -251,77 +241,647 @@
     },
     {
         "id": "besser",
-        "title": "BESSER",
-        "url": "https://besser-pearl.github.io/"
-    },
-    {
-        "id": "palantir-foundry-aip",
-        "title": "Palantir Foundry / AIP",
-        "url": "https://www.palantir.com/docs/foundry/ontology/overview/"
+        "title": "BESSER repository",
+        "url": "https://github.com/BESSER-PEARL/BESSER"
     },
     {
         "id": "microsoft-fabric-iq",
-        "title": "Microsoft Fabric IQ",
-        "url": "https://learn.microsoft.com/en-us/fabric/iq/"
+        "title": "Microsoft Learn: Fabric IQ",
+        "url": "https://learn.microsoft.com/en-us/fabric/iq/overview"
     },
     {
         "id": "gitops",
-        "title": "GitOps",
-        "url": "https://opengitops.dev/"
+        "title": "OpenGitOps: principles",
+        "url": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
     },
     {
         "id": "argo-cd",
-        "title": "Argo CD",
-        "url": "https://argo-cd.readthedocs.io/"
+        "title": "Argo CD documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
     },
     {
         "id": "flux",
-        "title": "Flux",
-        "url": "https://fluxcd.io/"
+        "title": "Flux documentation",
+        "url": "https://fluxcd.io/flux/"
     },
     {
         "id": "crossplane",
-        "title": "Crossplane",
-        "url": "https://www.crossplane.io/"
+        "title": "Crossplane: what is Crossplane",
+        "url": "https://docs.crossplane.io/latest/whats-crossplane/"
     },
     {
         "id": "eclipse-ditto",
-        "title": "Eclipse Ditto",
-        "url": "https://eclipse.dev/ditto/"
-    },
-    {
-        "id": "paperclip",
-        "title": "Paperclip",
-        "url": "https://github.com/paperclipai/paperclip"
+        "title": "Eclipse Ditto: overview",
+        "url": "https://eclipse.dev/ditto/intro-overview.html"
     },
     {
         "id": "kortix-companyos",
-        "title": "Kortix CompanyOS",
+        "title": "Kortix CompanyOS repository",
         "url": "https://github.com/kortix-ai/CompanyOS"
     },
     {
-        "id": "spec-kit",
-        "title": "Spec Kit",
-        "url": "https://github.com/github/spec-kit"
-    },
-    {
-        "id": "kiro",
-        "title": "Kiro",
-        "url": "https://kiro.dev/"
-    },
-    {
-        "id": "tessl",
-        "title": "Tessl",
-        "url": "https://tessl.io/"
-    },
-    {
-        "id": "syside-sysand",
-        "title": "Syside / Sysand",
-        "url": "https://www.omg.org/sysml/sysmlv2/sysml-tool/"
-    },
-    {
         "id": "eclipse-syson",
-        "title": "Eclipse SysON",
-        "url": "https://eclipse.dev/syson/"
+        "title": "Eclipse SysON project",
+        "url": "https://projects.eclipse.org/projects/modeling.syson"
+    },
+    {
+        "id": "gql-fabric",
+        "title": "Microsoft Fabric: GQL language guide",
+        "url": "https://learn.microsoft.com/en-us/fabric/graph/gql-language-guide"
+    },
+    {
+        "id": "gql-neo4j",
+        "title": "Neo4j: GQL conformance",
+        "url": "https://neo4j.com/docs/cypher-manual/current/appendix/gql-conformance/"
+    },
+    {
+        "id": "rdf-12",
+        "title": "W3C: RDF 1.2 Concepts (draft)",
+        "url": "https://www.w3.org/TR/rdf12-concepts/"
+    },
+    {
+        "id": "property-graphs",
+        "title": "Apache TinkerPop reference",
+        "url": "https://tinkerpop.apache.org/docs/current/reference/"
+    },
+    {
+        "id": "property-graphs-neo4j",
+        "title": "Neo4j: what is a graph database",
+        "url": "https://neo4j.com/docs/getting-started/graph-database/"
+    },
+    {
+        "id": "owl-primer",
+        "title": "W3C: OWL 2 Primer",
+        "url": "https://www.w3.org/TR/owl2-primer/"
+    },
+    {
+        "id": "factum",
+        "title": "Factum",
+        "url": "https://www.factum-orm.com/"
+    },
+    {
+        "id": "factum-mapping",
+        "title": "Factum: mapping",
+        "url": "https://www.factum-orm.com/mapping"
+    },
+    {
+        "id": "factum-reference",
+        "title": "Factum: reference",
+        "url": "https://www.factum-orm.com/reference"
+    },
+    {
+        "id": "linkml-json-schema",
+        "title": "LinkML: JSON Schema generator",
+        "url": "https://linkml.io/linkml/generators/json-schema.html"
+    },
+    {
+        "id": "linkml-shacl",
+        "title": "LinkML: SHACL generator",
+        "url": "https://linkml.io/linkml/generators/shacl.html"
+    },
+    {
+        "id": "linkml-tutorial",
+        "title": "LinkML tutorial: constraints",
+        "url": "https://linkml.io/linkml/intro/tutorial03.html"
+    },
+    {
+        "id": "mof-preview",
+        "title": "ISO/IEC 19508 preview (VDE)",
+        "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec19508%7Bed1.0%7Den.pdf"
+    },
+    {
+        "id": "kerml-spec",
+        "title": "KerML specification (PDF, 1.1 beta)",
+        "url": "https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Release/master/doc/1-Kernel_Modeling_Language.pdf"
+    },
+    {
+        "id": "typedb-card",
+        "title": "TypeQL: cardinality",
+        "url": "https://typedb.com/docs/typeql-reference/annotations/card/"
+    },
+    {
+        "id": "typedb-links",
+        "title": "TypeQL: links",
+        "url": "https://typedb.com/docs/typeql-reference/statements/links/"
+    },
+    {
+        "id": "neo4j-ogs-repo",
+        "title": "Neo4j Ontology Graph Specification repository",
+        "url": "https://github.com/neo4j/ontology-graph-spec"
+    },
+    {
+        "id": "graphql",
+        "title": "GraphQL specification, September 2026",
+        "url": "https://spec.graphql.org/September2026/"
+    },
+    {
+        "id": "graphql-schema",
+        "title": "GraphQL: schemas and types",
+        "url": "https://graphql.org/learn/schema/"
+    },
+    {
+        "id": "graphql-queries",
+        "title": "GraphQL: queries",
+        "url": "https://graphql.org/learn/queries/"
+    },
+    {
+        "id": "shacl-12",
+        "title": "W3C: SHACL 1.2 Core (draft)",
+        "url": "https://www.w3.org/TR/shacl12-core/"
+    },
+    {
+        "id": "graphiti-docs",
+        "title": "Zep: Graphiti documentation",
+        "url": "https://help.getzep.com/graphiti/getting-started/welcome"
+    },
+    {
+        "id": "github-projections-readme",
+        "title": "Projections repository",
+        "url": "https://github.com/githubnext/projections"
+    },
+    {
+        "id": "famix-queries",
+        "title": "Modular Moose: typical queries",
+        "url": "https://modularmoose.org/users/typical-queries/"
+    },
+    {
+        "id": "famix-repo",
+        "title": "Famix repository",
+        "url": "https://github.com/moosetechnology/Famix"
+    },
+    {
+        "id": "cpg-joern",
+        "title": "Joern: Code Property Graph",
+        "url": "https://docs.joern.io/code-property-graph/"
+    },
+    {
+        "id": "cpg-queries",
+        "title": "Joern: call queries",
+        "url": "https://docs.joern.io/cpgql/calls/"
+    },
+    {
+        "id": "context-mapper-map",
+        "title": "Context Mapper: context maps",
+        "url": "https://contextmapper.org/docs/context-map/"
+    },
+    {
+        "id": "context-mapper-generators",
+        "title": "Context Mapper: generators",
+        "url": "https://contextmapper.org/docs/generators/"
+    },
+    {
+        "id": "sysml-v2-release",
+        "title": "SysML v2 release repository (OMG)",
+        "url": "https://github.com/Systems-Modeling/SysML-v2-Release"
+    },
+    {
+        "id": "opm-opcloud",
+        "title": "OPCloud: an OPM tool",
+        "url": "https://www.opcloud.tech/"
+    },
+    {
+        "id": "arcadia",
+        "title": "Capella: the Arcadia method",
+        "url": "https://mbse-capella.org/arcadia.html"
+    },
+    {
+        "id": "capella",
+        "title": "Eclipse Capella",
+        "url": "https://mbse-capella.org/"
+    },
+    {
+        "id": "archimate-archi",
+        "title": "Archi modeling tool",
+        "url": "https://www.archimatetool.com/"
+    },
+    {
+        "id": "kaos",
+        "title": "Van Lamsweerde: Requirements engineering, from craft to discipline (PDF)",
+        "url": "https://webperso.info.ucl.ac.be/~avl/files/avl-fse08.pdf"
+    },
+    {
+        "id": "kaos-refinement",
+        "title": "Van Lamsweerde: Goal-oriented requirements engineering (PDF)",
+        "url": "https://webperso.info.ucl.ac.be/~avl/files/avl-MontereyLNCS.pdf"
+    },
+    {
+        "id": "formal-tropos",
+        "title": "Fuxman and others: Model checking early requirements (PDF)",
+        "url": "https://www.cs.toronto.edu/~afuxman/publications/re01.pdf"
+    },
+    {
+        "id": "formal-tropos-checking",
+        "title": "Fuxman and others: Specifying and analyzing early requirements in Tropos (PDF)",
+        "url": "https://www.cs.toronto.edu/~afuxman/publications/jre04.pdf"
+    },
+    {
+        "id": "dmn-table",
+        "title": "Camunda: decision tables",
+        "url": "https://docs.camunda.io/docs/components/modeler/dmn/decision-table/"
+    },
+    {
+        "id": "dmn-hit-policy",
+        "title": "Camunda: hit policies",
+        "url": "https://docs.camunda.io/docs/components/modeler/dmn/decision-table-hit-policy/"
+    },
+    {
+        "id": "xstate",
+        "title": "Stately: XState",
+        "url": "https://stately.ai/docs/xstate/v5"
+    },
+    {
+        "id": "xstate-machines",
+        "title": "XState: machines",
+        "url": "https://stately.ai/docs/xstate/v5/machines"
+    },
+    {
+        "id": "xstate-guards",
+        "title": "XState: guards",
+        "url": "https://stately.ai/docs/xstate/v5/guards"
+    },
+    {
+        "id": "xstate-persistence",
+        "title": "XState: persistence",
+        "url": "https://stately.ai/docs/xstate/v5/persistence"
+    },
+    {
+        "id": "teml-spec",
+        "title": "TEML specification repository",
+        "url": "https://github.com/teml-org/Teml-spec"
+    },
+    {
+        "id": "pddl-domain",
+        "title": "Planning.wiki: PDDL domains (community wiki)",
+        "url": "https://planning.wiki/ref/pddl/domain"
+    },
+    {
+        "id": "modelica-equations",
+        "title": "Modelica specification 3.6: equations",
+        "url": "https://specification.modelica.org/maint/3.6/equations.html"
+    },
+    {
+        "id": "lean-tactics",
+        "title": "Lean reference: tactics",
+        "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/"
+    },
+    {
+        "id": "rocq-lia",
+        "title": "Rocq reference: lia",
+        "url": "https://rocq-prover.org/doc/master/refman/addendum/micromega.html"
+    },
+    {
+        "id": "isabelle-prog-prove",
+        "title": "Programming and Proving in Isabelle/HOL (PDF)",
+        "url": "https://isabelle.in.tum.de/doc/prog-prove.pdf"
+    },
+    {
+        "id": "tla-example",
+        "title": "TLA+ examples: DieHard",
+        "url": "https://github.com/tlaplus/Examples/blob/master/specifications/DieHard/DieHard.tla"
+    },
+    {
+        "id": "quint-checkers",
+        "title": "Quint: model checkers",
+        "url": "https://quint.sh/docs/model-checkers"
+    },
+    {
+        "id": "p-what",
+        "title": "P: what is P",
+        "url": "https://p-org.github.io/P/whatisP/"
+    },
+    {
+        "id": "p-checker",
+        "title": "P: compiler and checker",
+        "url": "https://p-org.github.io/P/getstarted/usingP/"
+    },
+    {
+        "id": "alloy-spec",
+        "title": "Alloy language reference",
+        "url": "https://alloytools.org/spec.html"
+    },
+    {
+        "id": "dafny-guide",
+        "title": "Dafny guide",
+        "url": "https://dafny.org/latest/OnlineTutorial/guide"
+    },
+    {
+        "id": "z3-guide",
+        "title": "Z3 guide: basic commands",
+        "url": "https://microsoft.github.io/z3guide/docs/logic/basiccommands/"
+    },
+    {
+        "id": "cvc5-quickstart",
+        "title": "cvc5: quickstart",
+        "url": "https://cvc5.github.io/docs/cvc5-1.3.0/examples/quickstart.html"
+    },
+    {
+        "id": "uppaal-queries",
+        "title": "UPPAAL: symbolic queries",
+        "url": "https://docs.uppaal.org/language-reference/query-syntax/symbolic_queries/"
+    },
+    {
+        "id": "nasa-fret-writing",
+        "title": "FRET: writing requirements",
+        "url": "https://github.com/NASA-SW-VnV/fret/blob/master/fret-electron/docs/_media/user-interface/writingReqs.md"
+    },
+    {
+        "id": "imandra",
+        "title": "Imandra documentation",
+        "url": "https://docs.imandra.ai/"
+    },
+    {
+        "id": "imandra-commands",
+        "title": "ImandraX: verification commands",
+        "url": "https://docs.imandra.ai/imandrax/verification/commands/"
+    },
+    {
+        "id": "camunda-processes",
+        "title": "Camunda: processes",
+        "url": "https://docs.camunda.io/docs/components/concepts/processes/"
+    },
+    {
+        "id": "camunda-rules",
+        "title": "Camunda: business rule tasks",
+        "url": "https://docs.camunda.io/docs/components/modeler/bpmn/business-rule-tasks/"
+    },
+    {
+        "id": "camunda-workers",
+        "title": "Camunda: job workers",
+        "url": "https://docs.camunda.io/docs/components/concepts/job-workers/"
+    },
+    {
+        "id": "kestra-flow",
+        "title": "Kestra: flows",
+        "url": "https://kestra.io/docs/workflow-components/flow"
+    },
+    {
+        "id": "kestra-schedule",
+        "title": "Kestra: schedule trigger",
+        "url": "https://kestra.io/docs/workflow-components/triggers/schedule-trigger"
+    },
+    {
+        "id": "besser-generators",
+        "title": "BESSER: generators",
+        "url": "https://besser.readthedocs.io/en/latest/generators.html"
+    },
+    {
+        "id": "palantir-foundry",
+        "title": "Palantir: Ontology overview",
+        "url": "https://www.palantir.com/docs/foundry/ontology/overview"
+    },
+    {
+        "id": "palantir-platform",
+        "title": "Palantir: platform overview",
+        "url": "https://www.palantir.com/docs/foundry/platform-overview/overview"
+    },
+    {
+        "id": "palantir-actions",
+        "title": "Palantir: action types",
+        "url": "https://www.palantir.com/docs/foundry/action-types/overview"
+    },
+    {
+        "id": "palantir-aip",
+        "title": "Palantir: AIP overview",
+        "url": "https://www.palantir.com/docs/foundry/aip/overview"
+    },
+    {
+        "id": "palantir-logic",
+        "title": "Palantir: AIP Logic",
+        "url": "https://www.palantir.com/docs/foundry/logic/overview"
+    },
+    {
+        "id": "fabric-ontology",
+        "title": "Microsoft Learn: ontology (preview)",
+        "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview"
+    },
+    {
+        "id": "fabric-tutorial",
+        "title": "Microsoft Learn: ontology tutorial",
+        "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/tutorial-0-introduction"
+    },
+    {
+        "id": "nvidia-auto-ontology",
+        "title": "NVIDIA Auto Ontology repository",
+        "url": "https://github.com/NVIDIA/auto-ontology"
+    },
+    {
+        "id": "argo-cd-sync",
+        "title": "Argo CD: automated sync",
+        "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"
+    },
+    {
+        "id": "flux-kustomization",
+        "title": "Flux: Kustomization",
+        "url": "https://fluxcd.io/flux/components/kustomize/kustomizations/"
+    },
+    {
+        "id": "crossplane-composition",
+        "title": "Crossplane: get started with composition",
+        "url": "https://docs.crossplane.io/latest/get-started/get-started-with-composition/"
+    },
+    {
+        "id": "ditto-things",
+        "title": "Eclipse Ditto: Things",
+        "url": "https://eclipse.dev/ditto/basic-thing.html"
+    },
+    {
+        "id": "ditto-http",
+        "title": "Eclipse Ditto: HTTP API",
+        "url": "https://eclipse.dev/ditto/httpapi-concepts.html"
+    },
+    {
+        "id": "kortix-guide",
+        "title": "Kortix CompanyOS guide",
+        "url": "https://kortix.com/docs/guide"
+    },
+    {
+        "id": "syside",
+        "title": "Sensmetry: Syside",
+        "url": "https://sensmetry.com/syside/"
+    },
+    {
+        "id": "sysand",
+        "title": "Sysand documentation",
+        "url": "https://docs.sysand.com/client/"
+    },
+    {
+        "id": "sysand-first-steps",
+        "title": "Sysand: first steps",
+        "url": "https://docs.sysand.com/client/getting-started/first-steps/"
+    },
+    {
+        "id": "syson-docs",
+        "title": "SysON documentation",
+        "url": "https://doc.mbse-syson.org/syson/v2026.12.0/index.html"
+    },
+    {
+        "id": "gamma",
+        "title": "Gamma repository",
+        "url": "https://github.com/ftsrg/gamma"
+    },
+    {
+        "id": "opensysml",
+        "title": "OpenSysML repository",
+        "url": "https://github.com/Open-MBEE/OpenSysML"
+    },
+    {
+        "id": "spec42",
+        "title": "Spec42 repository",
+        "url": "https://github.com/elan8/spec42"
+    },
+    {
+        "id": "actor-model",
+        "title": "Hewitt: Actor Model of Computation",
+        "url": "https://arxiv.org/abs/1008.1459"
+    },
+    {
+        "id": "xstate-actors",
+        "title": "XState: actors",
+        "url": "https://stately.ai/docs/xstate/v5/actors"
+    },
+    {
+        "id": "decider",
+        "title": "Chassaing: the Decider pattern",
+        "url": "https://thinkbeforecoding.com/post/2021/12/17/functional-event-sourcing-decider"
+    },
+    {
+        "id": "cqrs",
+        "title": "Fowler: CQRS",
+        "url": "https://martinfowler.com/bliki/CQRS.html"
+    },
+    {
+        "id": "cqrs-young",
+        "title": "Young: CQRS Documents (PDF)",
+        "url": "https://cqrs.wordpress.com/wp-content/uploads/2010/11/cqrs_documents.pdf"
+    },
+    {
+        "id": "event-sourcing",
+        "title": "Fowler: Event Sourcing",
+        "url": "https://martinfowler.com/eaaDev/EventSourcing.html"
+    },
+    {
+        "id": "gitops-site",
+        "title": "OpenGitOps",
+        "url": "https://opengitops.dev/"
+    },
+    {
+        "id": "crossplane-managed",
+        "title": "Crossplane: get started with managed resources",
+        "url": "https://docs.crossplane.io/latest/get-started/get-started-with-managed-resources/"
+    },
+    {
+        "id": "syson-general-view",
+        "title": "SysON: General view",
+        "url": "https://doc.mbse-syson.org/syson/v2026.12.0/user-manual/features/general-view.html"
+    },
+    {
+        "id": "sep-aristotle",
+        "title": "Stanford Encyclopedia of Philosophy: Aristotle",
+        "url": "https://plato.stanford.edu/entries/aristotle/"
+    },
+    {
+        "id": "sep-aristotle-categories",
+        "title": "Stanford Encyclopedia of Philosophy: Aristotle’s Categories",
+        "url": "https://plato.stanford.edu/entries/aristotle-categories/"
+    },
+    {
+        "id": "lorhard-ontology",
+        "title": "Øhrstrøm, Schärfe and Uckelman: Jacob Lorhard’s ontology (2008)",
+        "url": "https://dare.uva.nl/id/2cf2c930-781d-4334-8a4b-dda2999707d4"
+    },
+    {
+        "id": "sep-wolff",
+        "title": "Stanford Encyclopedia of Philosophy: Christian Wolff",
+        "url": "https://plato.stanford.edu/entries/wolff-christian/"
+    },
+    {
+        "id": "sep-logic-ontology",
+        "title": "Stanford Encyclopedia of Philosophy: Logic and Ontology",
+        "url": "https://plato.stanford.edu/entries/logic-ontology/"
+    },
+    {
+        "id": "sep-locke",
+        "title": "Stanford Encyclopedia of Philosophy: John Locke",
+        "url": "https://plato.stanford.edu/entries/locke/"
+    },
+    {
+        "id": "sep-berkeley",
+        "title": "Stanford Encyclopedia of Philosophy: George Berkeley",
+        "url": "https://plato.stanford.edu/entries/berkeley/"
+    },
+    {
+        "id": "sep-peirce-signs",
+        "title": "Stanford Encyclopedia of Philosophy: Peirce’s theory of signs",
+        "url": "https://plato.stanford.edu/entries/peirce-semiotics/"
+    },
+    {
+        "id": "gruber-ontology-1993",
+        "title": "Gruber: A translation approach to portable ontology specifications (1993)",
+        "url": "https://tomgruber.org/writing/ontolingua-kaj-1993/"
+    },
+    {
+        "id": "gruber-ontology-definition",
+        "title": "Gruber: Ontology (definition)",
+        "url": "https://tomgruber.org/writing/definition-of-ontology"
+    },
+    {
+        "id": "guarino-formal-ontology",
+        "title": "Guarino: Formal ontology and information systems (1998)",
+        "url": "https://www.loa.istc.cnr.it/wp-content/uploads/2020/03/FOIS98.pdf"
+    },
+    {
+        "id": "openspec",
+        "title": "OpenSpec",
+        "url": "https://openspec.dev/"
+    },
+    {
+        "id": "openspec-repo",
+        "title": "OpenSpec repository",
+        "url": "https://github.com/Fission-AI/OpenSpec"
+    },
+    {
+        "id": "openspec-concepts",
+        "title": "OpenSpec: concepts",
+        "url": "https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md"
+    },
+    {
+        "id": "llm-wiki",
+        "title": "Karpathy: LLM Wiki",
+        "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+    },
+    {
+        "id": "elixir",
+        "title": "Elixir",
+        "url": "https://elixir-lang.org/"
+    },
+    {
+        "id": "elixir-processes",
+        "title": "Elixir: processes",
+        "url": "https://hexdocs.pm/elixir/processes.html"
+    },
+    {
+        "id": "elixir-genserver",
+        "title": "Elixir: GenServer",
+        "url": "https://hexdocs.pm/elixir/GenServer.html"
+    },
+    {
+        "id": "elixir-supervisor",
+        "title": "Elixir: Supervisor",
+        "url": "https://hexdocs.pm/elixir/Supervisor.html"
+    },
+    {
+        "id": "erlang-otp",
+        "title": "Erlang: OTP design principles",
+        "url": "https://www.erlang.org/doc/system/design_principles.html"
+    },
+    {
+        "id": "erlang-concurrency",
+        "title": "Erlang: concurrent programming",
+        "url": "https://www.erlang.org/doc/system/conc_prog.html"
+    },
+    {
+        "id": "erlang-supervisor",
+        "title": "Erlang: supervisor behaviour",
+        "url": "https://www.erlang.org/doc/system/sup_princ.html"
     }
 ]

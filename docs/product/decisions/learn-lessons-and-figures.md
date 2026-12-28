@@ -38,13 +38,18 @@ Give each figure one question and write its takeaway before drawing it. Three ob
 
 **Interaction:** keep unchanged objects in place, and describe each change in text. Use steps for a sequence, a switch for a condition and direct selection to inspect. Every figure also works as a still image, from the keyboard and with reduced motion.
 
-## Trial
+## Trials
 
 The paper trial with the recall of a milk batch is done. It compared two still figures with a version that reveals the batches, and the author chose the still figures.
 
-The next trial is proposed for a whole chapter: *See the system* with the map. Ask what a dot means, change the purpose of the map, then draw a boundary around the dining room.
+The trial of a whole chapter, *See the system*, is done too:
 
-Go further only if readers can say what changed and what did not, and can answer a new question. Check the figures together in both themes at phone width.
+- A chapter with still figures only was not accepted. The next draft should be interactive.
+- Questions before explanations, the amount of text, the drawings and the examples were not the problem.
+
+The question stays open. Learn comes after the knowledge structure is final.
+
+Go further with a draft only if readers can say what changed and what did not, and can answer a new question. Check the figures together in both themes at phone width.
 
 ## Not chosen
 
@@ -58,7 +63,6 @@ The proposal borrows from three chapters of a Neuraldeep book, in Russian: [What
 
 ## Related
 
-- [Composing inventory and recipes](./composing-two-models.md) - Holds the settled content of the milk recall.
-- [Representation and identity](./representation-and-identity.md) - Holds the settled map example of the chapter trial.
+- [Passages](../../development/content-editing.md#passages) - Says where the milk recall and the map example are told today.
 - [Records](../../development/content-editing.md#records) - Says where the shared example data lives, apart from the story of a lesson.
 - [One visual grammar](./visual-grammar.md) - Holds the settled drawing rules that any figure follows.

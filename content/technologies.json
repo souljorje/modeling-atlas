@@ -1,511 +1,1087 @@
 {
+    "Reusable patterns": [
+        {
+            "id": "actor-model",
+            "name": "Actor model",
+            "kind": "pattern",
+            "purpose": "A way to organize concurrent work as actors that only interact by messages. When an actor gets a message, it can send messages, create actors and decide how to handle the next one.",
+            "limits": "Each actor owns its state, so there is no shared data to lock. In return, you reason about messages that can arrive in different orders, because the model does not fix the order. You also design how to save state and recover from failures.",
+            "uses": [
+                "A machine actor holds the milk stock. Two order actors each send it `brew latte`. It takes the messages one after another, so both cannot spend the same milk.",
+                "In Elixir, a café station can be a process built with `GenServer`. It keeps the milk stock, here 300 ml, as its own state. Requests wait in its mailbox, and it handles one at a time.\n```elixir\ndefmodule Cafe.Station do\n  use GenServer\n\n  def start_link(milk_ml) do\n    GenServer.start_link(__MODULE__, milk_ml,\n      name: __MODULE__)\n  end\n\n  def brew_latte do\n    GenServer.call(__MODULE__, :brew_latte)\n  end\n\n  @impl true\n  def init(milk_ml), do: {:ok, milk_ml}\n\n  @impl true\n  def handle_call(:brew_latte, _from, milk_ml)\n      when milk_ml >= 220 do\n    {:reply, :latte, milk_ml - 220}\n  end\n\n  def handle_call(:brew_latte, _from, milk_ml) do\n    {:reply, :not_enough_milk, milk_ml}\n  end\nend\n\nSupervisor.start_link([{Cafe.Station, 300}],\n  strategy: :one_for_one)\n```\nTwo orders call `Cafe.Station.brew_latte()` at the same moment. The first that the station handles gets `:latte` and leaves 80 ml. The other gets `:not_enough_milk`. Elixir programs rely on supervision too: if the station crashes, its supervisor starts a new process with 300 ml, the initial value. The old stock does not come back by itself."
+            ],
+            "concepts": ["actor", "concurrency", "interaction", "state"],
+            "sources": [
+                "actor-model",
+                "xstate-actors",
+                "elixir-processes",
+                "elixir-genserver",
+                "elixir-supervisor"
+            ],
+            "related": ["xstate", "p", "elixir", "erlang-otp"]
+        },
+        {
+            "id": "decider",
+            "name": "Decider",
+            "kind": "pattern",
+            "purpose": "A way to write decision logic as plain functions. `decide` takes a command and the current state and returns events. `evolve` takes a state and an event and returns the next state.",
+            "limits": "The functions have no side effects, so you can test them with plain values. In return, you express each change as an event. It covers the logic of one kind of decision, and you write the code that runs it, stores events and calls other services.",
+            "uses": [
+                "With 100 ml of milk, `decide(BrewLatte, state)` returns no event, because a latte needs 220 ml. With 2000 ml it returns `LatteBrewed`, and `evolve` lowers the stock to 1780 ml."
+            ],
+            "concepts": ["command", "event", "state", "transition"],
+            "sources": ["decider"],
+            "related": ["event-sourcing", "cqrs"]
+        },
+        {
+            "id": "cqrs",
+            "name": "CQRS",
+            "kind": "pattern",
+            "purpose": "Command Query Responsibility Segregation: use one model to change information and a different model to read it.",
+            "limits": "You can shape and scale reads and writes separately. You then keep two models in step, and the read side may lag behind. Martin Fowler warns that for most systems this adds risky complexity, so use it only in the parts of a system that need it.",
+            "uses": [
+                "`BrewLatte` goes to the order model, which checks the stock. The counter screen reads a separate list of drinks that wait, updated after each change."
+            ],
+            "concepts": ["command", "query", "view", "projection"],
+            "sources": ["cqrs", "cqrs-young"],
+            "related": ["event-sourcing"]
+        },
+        {
+            "id": "event-sourcing",
+            "name": "Event sourcing",
+            "kind": "pattern",
+            "purpose": "Keep every change as an event, in order. You get the current state by applying the events.",
+            "limits": "You can see history, rebuild state and ask what was true earlier. You pay with more parts to run. Calls to outside systems need care when you replay events, and old events must stay usable when the code changes.",
+            "uses": [
+                "The events are `MilkStocked 2000`, `LatteBrewed` and `LatteBrewed`. Applying all three leaves 1560 ml of milk. Applying the first two shows 1780 ml, the stock between the two lattes."
+            ],
+            "concepts": ["event-sourcing", "event", "history", "state"],
+            "sources": ["event-sourcing"]
+        },
+        {
+            "id": "gitops",
+            "name": "GitOps",
+            "kind": "pattern",
+            "purpose": "A way to run systems from files. The desired state is declared, versioned and immutable, kept with its full history, pulled automatically and reconciled again and again.",
+            "limits": "You get a history of each change and correction of drift. Reconciliation can undo a change that someone made by hand. It is a set of four principles, so you need a tool that applies them, and it covers only what you declare.",
+            "uses": [
+                "A café declares two copies of its order service. Someone removes one by hand. A software agent sees the difference and creates it again."
+            ],
+            "concepts": ["desired-state", "reconciliation", "versioning", "drift"],
+            "sources": ["gitops", "gitops-site"],
+            "related": ["argo-cd", "flux"]
+        },
+        {
+            "id": "llm-wiki",
+            "name": "LLM Wiki",
+            "kind": "pattern",
+            "purpose": "A pattern that Andrej Karpathy described in April 2026 for keeping a knowledge base. A language model reads your raw sources, which it never changes, and builds them into a wiki of linked Markdown files that it keeps up to date. A schema file, such as `AGENTS.md`, tells the model how the wiki is organized. You add a source, ask the wiki questions and check it for problems. Karpathy calls these ingest, query and lint.",
+            "limits": "Summaries and links are written once and kept current, so an answer does not start again from the raw files. In return, the wiki needs checks for contradictions, outdated claims and pages that nothing links to. Karpathy describes an idea and not an implementation, so you and your agent choose the folders, the page formats and the tools.",
+            "uses": [
+                "Add the milk supplier's new delivery notice as a source. The model writes a summary page, updates the index and the page about the supplier, notes that the notice contradicts an older delivery day and adds an entry to `log.md`."
+            ],
+            "concepts": ["knowledge-extraction", "knowledge-fusion", "claim"],
+            "sources": ["llm-wiki"]
+        }
+    ],
     "Graph foundations": [
         {
             "id": "gql",
             "name": "GQL",
-            "meaning": "Graph query language standard for property graphs.",
-            "example": "Queries and updates graph data; not a general ontology or behavior language.",
-            "source": "gql"
+            "kind": "standard",
+            "purpose": "The ISO query language for property graphs. You use it to read, add and change nodes and relationships, and to describe graph types.",
+            "limits": "Products support different parts of the standard, so check what your database supports. It has no rules for what a business action may do.",
+            "uses": [
+                "`MATCH (o:Order)-[:CONTAINS]->(d:Drink WHERE d.name = 'Latte') RETURN o` finds every order that contains a latte."
+            ],
+            "concepts": ["query", "pattern-matching", "traversal", "schema"],
+            "sources": ["gql", "gql-fabric", "gql-neo4j"],
+            "related": ["property-graphs"]
         },
         {
             "id": "rdf",
             "name": "RDF",
-            "meaning": "Graph data model with globally identified resources and triples.",
-            "example": "Does not itself define application-specific constraints or actions.",
-            "source": "rdf"
+            "kind": "standard",
+            "purpose": "A W3C data model. Each statement is a triple of subject, predicate and object. Things get global identifiers (IRIs), so graphs from different sources can be joined.",
+            "limits": "RDF alone does not say which data is required or what may happen. Add SHACL for checks. As of December 2026, RDF 1.1 is the W3C Recommendation and RDF 1.2 is still a draft.",
+            "uses": [
+                "Write `ex:Latte ex:milkMl 220 .` to state that a latte uses 220 ml of milk. A second file can add more facts about the same `ex:Latte`."
+            ],
+            "concepts": ["claim", "stable-identifier", "relationship", "interoperability"],
+            "sources": ["rdf", "rdf-12"],
+            "related": ["rdfs", "json-ld", "shacl", "prov-o"]
         },
         {
             "id": "property-graphs",
             "name": "Property graphs",
-            "meaning": "Graph representation with nodes, edges and their properties.",
-            "example": "A family of models, not one portable ontology schema; GQL is a standardized query language."
+            "kind": "model family",
+            "purpose": "A way to hold data as nodes and relationships that both carry key and value properties. Graph databases such as Neo4j and the Apache TinkerPop tools use it.",
+            "limits": "Products differ in how they describe a schema and query data. Plan a mapping when you move a graph from one to another.",
+            "uses": [
+                "A `Latte` node has a `USES` relationship to a `Milk` node, and the relationship carries `ml: 220`."
+            ],
+            "concepts": ["entity", "relationship", "attribute", "representation"],
+            "sources": ["property-graphs", "property-graphs-neo4j"]
         }
     ],
     "Semantic modeling": [
         {
             "id": "rdfs",
             "name": "RDFS",
-            "meaning": "Vocabulary definitions, domains, ranges and subsumption.",
-            "example": "Limited inference compared with more expressive ontology languages.",
-            "source": "rdfs"
+            "kind": "standard",
+            "purpose": "A W3C vocabulary for describing RDF data: classes, properties, subclasses, domains and ranges.",
+            "limits": "A domain or range leads to a new conclusion. It does not reject data. It can express much less than OWL.",
+            "uses": [
+                "State that `ex:serves` has `rdfs:domain ex:Cafe`. From `ex:No7 ex:serves ex:Latte`, a reasoner concludes that `ex:No7` is a café."
+            ],
+            "concepts": ["vocabulary", "subsumption", "entailment", "type"],
+            "sources": ["rdfs"],
+            "related": ["owl"]
         },
         {
             "id": "owl",
             "name": "OWL",
-            "meaning": "Formal ontologies and logical entailment.",
-            "example": "Open-world semantics; not ordinary closed-world data validation or action execution.",
-            "source": "owl"
+            "kind": "standard",
+            "purpose": "A W3C language for ontologies with a formally defined meaning. A reasoner checks them for contradictions and works out what follows from the facts.",
+            "limits": "A missing fact does not count as false, so OWL does not reject incomplete data. You cannot run actions with it.",
+            "uses": [
+                "Say that every `Latte` is a `MilkDrink` with `SubClassOf(:Latte :MilkDrink)`, and that `:drink42` is a `Latte`. A reasoner concludes that `:drink42` is a `MilkDrink`."
+            ],
+            "concepts": ["ontology-domain", "axiom", "entailment", "open-world-assumption"],
+            "sources": ["owl", "owl-primer"],
+            "related": ["shacl"]
         },
         {
             "id": "json-ld",
             "name": "JSON-LD",
-            "meaning": "JSON representation of linked data.",
-            "example": "Serialization and context mapping, not a behavior engine.",
-            "source": "json-ld"
+            "kind": "standard",
+            "purpose": "A W3C format for linked data written as JSON. A context maps short JSON keys to full identifiers.",
+            "limits": "It carries data and its meaning. It does not check values or run behavior.",
+            "uses": [
+                "In `{\"@context\": {\"name\": \"http://schema.org/name\"}, \"name\": \"Latte\"}`, a JSON-LD processor reads the key `name` as `http://schema.org/name`."
+            ],
+            "concepts": ["serialization", "namespace", "mapping", "interoperability"],
+            "sources": ["json-ld"]
+        },
+        {
+            "id": "factum",
+            "name": "Factum",
+            "kind": "tool",
+            "purpose": "A VS Code extension for Object-Role Modeling (ORM 2), free as of December 2026. You draw facts and constraints and read them back as sentences that a domain expert can confirm.",
+            "limits": "A target schema cannot enforce every rule. With the graph database LadybugDB, your application or a validation query must enforce some of them.",
+            "uses": [
+                "Draw a fact between `Order` and `Drink` where each order has exactly one drink. Factum reads it back as a sentence such as \"Each Order is for exactly one Drink\", and its validator checks sample rows against the constraint."
+            ],
+            "concepts": ["attribute", "constraint", "cardinality", "schema", "validation"],
+            "sources": ["factum", "factum-mapping", "factum-reference"]
         }
     ],
     "Metamodeling": [
         {
             "id": "linkml",
             "name": "LinkML",
-            "meaning": "Platform-independent schemas, semantic mappings and generators.",
-            "example": "Generators support different subsets of the source model; not a universal execution runtime.",
-            "source": "linkml"
+            "kind": "language",
+            "purpose": "A language for data schemas, written in YAML. Its generators turn one schema into JSON Schema, SHACL, OWL, SQL, Python classes and other outputs.",
+            "limits": "A target format cannot always express everything in your schema, so details can be lost. Read the page of the generator you use.",
+            "uses": [
+                "Define a class `Drink` with a required `name` and an integer `milk_ml` with `minimum_value: 0`. `gen-json-schema` writes a JSON Schema from it, and `gen-shacl` writes SHACL shapes."
+            ],
+            "concepts": ["schema", "metamodel", "code-generation", "mapping-loss", "validation"],
+            "sources": [
+                "linkml",
+                "linkml-generators",
+                "linkml-json-schema",
+                "linkml-shacl",
+                "linkml-tutorial"
+            ],
+            "related": ["shacl", "owl"]
         },
         {
             "id": "mof",
             "name": "MOF",
-            "meaning": "Standard foundation for metamodels and modeling languages.",
-            "example": "Requires tooling and domain-specific semantics.",
-            "source": "mof"
+            "kind": "standard",
+            "purpose": "An OMG standard for defining metamodels, the models that say what a modeling language may contain. OMG uses it to define its modeling languages. ISO publishes it as ISO/IEC 19508.",
+            "limits": "It describes structure. You supply the meaning of your language and the tools for it.",
+            "uses": [
+                "Define a metamodel with a class `Recipe` that has an integer property `milk`. Models that use it can be exchanged between tools as XMI files."
+            ],
+            "concepts": ["meta-metamodel", "metamodel", "abstract-syntax", "conformance"],
+            "sources": ["mof", "mof-preview"],
+            "related": ["ecore", "qvt"]
         },
         {
             "id": "ecore",
             "name": "Ecore",
-            "meaning": "Metamodeling and model manipulation in an implementation ecosystem.",
-            "example": "Tooling is historically ecosystem-specific; portability requires transformations.",
-            "source": "ecore"
+            "kind": "language",
+            "purpose": "The metamodeling language of the Eclipse Modeling Framework (EMF). You define classes, attributes and references, and EMF can generate Java code from them.",
+            "limits": "EMF is a Java framework. To use the model elsewhere, you export it or write your own code.",
+            "uses": [
+                "Create a class `Recipe` with `EInt` attributes `milk` and `beans`. EMF generates Java interfaces with methods such as `getMilk()` and saves instances as XMI."
+            ],
+            "concepts": ["metamodel", "model", "attribute", "code-generation"],
+            "sources": ["ecore"]
         },
         {
             "id": "kerml",
             "name": "KerML",
-            "meaning": "Foundational semantic modeling language underlying SysML v2.",
-            "example": "Broad kernel language; implementations and analysis capabilities vary.",
-            "source": "kerml"
+            "kind": "standard",
+            "purpose": "An OMG modeling language with formally defined meaning. SysML v2 is built on it.",
+            "limits": "It is a general base language. What you can simulate or check depends on your tool.",
+            "uses": [
+                "`classifier Drink; classifier Latte specializes Drink;` declares that every latte is a drink."
+            ],
+            "concepts": ["modeling-language", "formal-semantics", "subsumption", "type"],
+            "sources": ["sysml-v2-release", "kerml-spec"],
+            "related": ["sysml-v2"]
         }
     ],
     "Typed semantic data": [
         {
             "id": "typedb-typeql",
-            "name": "TypeDB / TypeQL",
-            "meaning": "Typed entities, relations, attributes and expressive graph queries.",
-            "example": "Database-oriented; schema and query semantics are specific to the platform.",
-            "source": "typedb-typeql"
+            "name": "TypeDB",
+            "kind": "platform",
+            "purpose": "A database with a strong type system for entities, relations and attributes. You define the schema and query the data in its own language, TypeQL.",
+            "limits": "TypeQL works with TypeDB. Moving to another database means a new schema and new queries.",
+            "uses": [
+                "`define entity drink, owns name @card(1); attribute name, value string;` declares a type `drink` that has exactly one name. You then insert and match drinks by these types."
+            ],
+            "concepts": ["type", "relationship", "role", "schema", "query"],
+            "sources": ["typedb-typeql", "typedb-card", "typedb-links"]
         },
         {
             "id": "neo4j-ontology-graph-specification",
             "name": "Neo4j Ontology Graph Specification",
-            "meaning": "YAML/JSON graph ontology definitions, structural validation, migration and references.",
-            "example": "Neo4j-oriented; mappings to richer logical ontologies can lose semantics. Introduced November 2026.",
-            "source": "neo4j-ontology-graph-specification"
+            "kind": "format",
+            "purpose": "A YAML or JSON format for writing down the graph model of a Neo4j database: node types, relationship types, properties and rules. Its libraries validate and migrate these files.",
+            "limits": "As of December 2026, the database does not yet enforce the cardinality or `one_of` rules that you write in the model.",
+            "uses": [
+                "Describe a `Drink` node with a key property `name`, and limit a `size` property with `\"one_of\": [\"SMALL\", \"LARGE\"]`. The library reports problems in the model file."
+            ],
+            "concepts": ["schema", "vocabulary", "validation", "migration"],
+            "sources": ["neo4j-ontology-graph-specification", "neo4j-ogs-repo"],
+            "related": ["property-graphs"]
+        },
+        {
+            "id": "graphql",
+            "name": "GraphQL",
+            "kind": "standard",
+            "purpose": "A query language for APIs with a typed schema, plus rules for running the queries. A client asks for exactly the fields it needs.",
+            "limits": "It does not store data or decide what a business action means. Your server code does that. It is not a general programming language.",
+            "uses": [
+                "The schema is `type Drink { name: String! milkMl: Int! } type Query { drink(name: String!): Drink }`. The query `{ drink(name: \"Latte\") { milkMl } }` answers `{\"data\": {\"drink\": {\"milkMl\": 220}}}`."
+            ],
+            "concepts": ["schema", "type", "query", "interface", "contract"],
+            "sources": ["graphql", "graphql-schema", "graphql-queries"]
         }
     ],
     "Constraints and provenance": [
         {
             "id": "shacl",
             "name": "SHACL",
-            "meaning": "Constraint and shape validation of graph data.",
-            "example": "Validation is distinct from full logical inference and business execution.",
-            "source": "shacl"
+            "kind": "standard",
+            "purpose": "A W3C language for checking RDF graphs. You write shapes with conditions, and a processor reports which data does not match.",
+            "limits": "Validation reports problems and never changes the data. Do not count on logical inference unless your processor offers it. As of December 2026, SHACL 1.2 is a working draft.",
+            "uses": [
+                "A shape for `ex:Drink` asks for at least one `ex:milkMl` value of type `xsd:integer`. A latte without one gives a report with `sh:conforms false`."
+            ],
+            "concepts": ["constraint", "validation", "conformance", "closed-world-assumption"],
+            "sources": ["shacl", "shacl-12"]
         },
         {
             "id": "prov-o",
             "name": "PROV-O",
-            "meaning": "Vocabulary for entities, activities, agents and provenance.",
-            "example": "Records origins; does not automatically establish truth.",
-            "source": "prov-o"
+            "kind": "standard",
+            "purpose": "A W3C vocabulary for recording where something came from, in terms of entities, activities and agents.",
+            "limits": "It records statements about origin. You decide whether to trust them.",
+            "uses": [
+                "`ex:cup42 prov:wasGeneratedBy ex:brew42 . ex:brew42 prov:used ex:milkBatch7 ; prov:wasAssociatedWith ex:barista .` A query can trace the cup back to the milk batch and the barista."
+            ],
+            "concepts": ["provenance", "attribution", "derivation", "evidence"],
+            "sources": ["prov-o"]
         }
     ],
     "Living knowledge and extraction": [
         {
             "id": "graphiti",
             "name": "Graphiti",
-            "meaning": "Incremental temporal knowledge graphs, entity and edge extraction.",
-            "example": "Extracted claims require evidence and review; not a general execution model.",
-            "source": "graphiti"
+            "kind": "framework",
+            "purpose": "An open-source Python framework for knowledge graphs that change over time. Each fact has a time range and points back to the data it came from.",
+            "limits": "You supply the graph database, the language model and the embedding model. A model extracts the facts, so review the ones that matter.",
+            "uses": [
+                "Add the text \"Our milk comes from Dairy A\", and later \"Our milk now comes from Dairy B\". Graphiti marks the first fact as no longer valid and keeps it in the history."
+            ],
+            "concepts": ["knowledge-extraction", "validity-interval", "history", "provenance"],
+            "sources": ["graphiti", "graphiti-docs"]
         },
         {
             "id": "graphify",
             "name": "Graphify",
-            "meaning": "Extract relationships from source material for knowledge navigation.",
-            "example": "Extracted or inferred relations need validation; coverage depends on inputs.",
-            "source": "graphify"
+            "kind": "tool",
+            "purpose": "An open-source tool that turns a codebase and its documents into a knowledge graph you can query.",
+            "limits": "It parses code on your machine, but it uses a language model for documents and media. Check the links it marks `INFERRED`.",
+            "uses": [
+                "Run it on the café code, then `graphify path \"inspect\" \"recipes\"` shows how the two connect. Each link says `EXTRACTED` or `INFERRED`."
+            ],
+            "concepts": ["extraction", "dependency-analysis", "traversal", "reverse-engineering"],
+            "sources": ["graphify"]
         },
         {
             "id": "github-projections",
-            "name": "GitHub Projections",
-            "meaning": "Custom extraction, comparison and rendering of structured system views.",
-            "example": "Research project; meaning and completeness depend on extractors and comparators.",
-            "source": "github-projections"
+            "name": "Projections (GitHub Next)",
+            "kind": "tool",
+            "purpose": "A research prototype for your own views of a codebase. An extractor pulls out data, a comparator finds what changed and a renderer draws it.",
+            "limits": "As of December 2026, it is a research prototype that runs on your machine. A view shows only what its extractor picks up.",
+            "uses": [
+                "Build a projection of the database schema. When a change adds a column to the orders table, the view shows the new column."
+            ],
+            "concepts": ["projection", "view", "extraction", "structural-diff"],
+            "sources": ["github-projections", "github-projections-readme"]
         }
     ],
     "Software and domain modeling": [
         {
             "id": "kdm",
             "name": "KDM",
-            "meaning": "Language-independent metamodel for recovering knowledge about existing software.",
-            "example": "Detailed standard; extraction fidelity depends on tooling.",
-            "source": "kdm"
+            "kind": "standard",
+            "purpose": "An OMG metamodel, also ISO/IEC 19506, for describing existing software and its environment, so that tools can exchange what they know about it.",
+            "limits": "It is broad, and not every part fits every platform. You need tools that read your code into it.",
+            "uses": [
+                "One tool reads an old order system into a KDM model. A second tool opens the same model to list which parts depend on the database code."
+            ],
+            "concepts": ["metamodel", "reverse-engineering", "interoperability", "dependency"],
+            "sources": ["kdm"],
+            "related": ["famix"]
         },
         {
             "id": "famix",
             "name": "FAMIX",
-            "meaning": "Language-independent software structure and analysis metamodels.",
-            "example": "Focused on code analysis rather than universal business semantics.",
-            "source": "famix"
+            "kind": "model family",
+            "purpose": "A family of metamodels for source code, used by the Moose analysis platform. There are variants for languages such as Java, Python and TypeScript.",
+            "limits": "It describes code structure for analysis. You write queries in Pharo, and the model does not hold business meaning.",
+            "uses": [
+                "Load a Java project into Moose and run `model allModelClasses select: [ :each | each numberOfMethods > 50 ]` to list very large classes."
+            ],
+            "concepts": ["metamodel", "reverse-engineering", "dependency-analysis", "query"],
+            "sources": ["famix", "famix-queries", "famix-repo"],
+            "related": ["code-property-graph"]
         },
         {
             "id": "code-property-graph",
             "name": "Code Property Graph",
-            "meaning": "Integrated syntax, control-flow and data-flow representation.",
-            "example": "Code-level analysis; does not inherently recover domain intent.",
-            "source": "code-property-graph"
+            "kind": "format",
+            "purpose": "A graph that joins the syntax tree, control flow and data flow of source code, so that tools can query them together. Joern implements it.",
+            "limits": "It describes code. It does not tell you what the business meant the code to do.",
+            "uses": [
+                "In Joern, `cpg.method.name(\"main\").callOut.name.l` lists the names of the calls made inside `main`."
+            ],
+            "concepts": ["representation", "reverse-engineering", "query", "dependency-analysis"],
+            "sources": ["code-property-graph", "cpg-joern", "cpg-queries"]
         },
         {
             "id": "context-mapper",
             "name": "Context Mapper",
-            "meaning": "Textual strategic and tactical domain modeling.",
-            "example": "Domain-specific constructs; not an operational runtime for arbitrary actions.",
-            "source": "context-mapper"
+            "kind": "language",
+            "purpose": "An open-source language and set of tools for writing down bounded contexts and how they relate, as in domain-driven design.",
+            "limits": "It follows its authors' reading of domain-driven design. It describes boundaries and does not run your services.",
+            "uses": [
+                "`ContextMap { contains OrderingContext contains BrewingContext OrderingContext [U]->[D] BrewingContext }` says that Ordering influences Brewing. Generators can draw it as a PlantUML diagram."
+            ],
+            "concepts": ["bounded-context", "domain-modeling", "domain-specific-language-dsl"],
+            "sources": ["context-mapper", "context-mapper-map", "context-mapper-generators"]
         }
     ],
     "Systems and enterprise modeling": [
         {
             "id": "sysml-v2",
             "name": "SysML v2",
-            "meaning": "Integrated requirements, structure, behavior, analysis and verification views.",
-            "example": "Broad formalism; execution and verification depend on tools. Adopted June 2025.",
-            "source": "sysml-v2"
+            "kind": "standard",
+            "purpose": "OMG's language for systems engineering. It covers requirements, structure, behavior, analysis and verification, with a textual and a graphical notation.",
+            "limits": "A SysML model does not run or prove anything by itself. That depends on your tool. As of December 2026, version 2.0 is the final published release.",
+            "uses": [
+                "Write a requirement with `require constraint { milkNeeded <= milkStock }`. A tool that evaluates constraints can then test ten lattes of 220 ml against a stock of 2000 ml."
+            ],
+            "concepts": ["model-based-systems-engineering", "requirement", "constraint", "view"],
+            "sources": ["sysml-v2", "sysml-v2-release"],
+            "related": ["syside", "sysand", "eclipse-syson", "opensysml", "spec42"]
         },
         {
             "id": "opm",
             "name": "OPM",
-            "meaning": "Integrates objects, processes and states in system descriptions.",
-            "example": "Different modeling paradigm; interoperability needs mappings.",
-            "source": "opm"
+            "kind": "standard",
+            "purpose": "Object-Process Methodology, published as ISO 19450. It models a system with objects, their states and the processes that transform them. Each diagram has matching sentences in a kind of English.",
+            "limits": "It has its own notation, so moving a model to another language needs a mapping. As of December 2026, only a preview of the ISO text is open to read.",
+            "uses": [
+                "Draw a process `Brewing` that consumes the objects `Milk` and `Coffee Beans` and results in a `Latte`. A tool such as OPCloud also shows the model as sentences."
+            ],
+            "concepts": ["system", "process", "state", "modeling-language"],
+            "sources": ["opm", "opm-opcloud"]
         },
         {
-            "id": "arcadia-capella",
-            "name": "Arcadia / Capella",
-            "meaning": "Architecture method and modeling workbench for complex systems.",
-            "example": "Prescribes viewpoints and architecture method; not universal runtime execution.",
-            "source": "arcadia-capella"
+            "id": "arcadia",
+            "name": "Arcadia",
+            "kind": "method",
+            "purpose": "A method for designing systems and architectures. It moves from operational needs to system needs, then to a logical and a physical architecture.",
+            "limits": "A method holds no model by itself. You need a tool; Capella is made for this one.",
+            "uses": [
+                "For a café ordering system, first describe what baristas and customers need to do, then what the system must do for them, then its logical parts, then the devices that run them."
+            ],
+            "concepts": [
+                "model-based-systems-engineering",
+                "viewpoint",
+                "allocation",
+                "progressive-refinement"
+            ],
+            "sources": ["arcadia"],
+            "related": ["capella"]
+        },
+        {
+            "id": "capella",
+            "name": "Capella",
+            "kind": "tool",
+            "purpose": "An open-source Eclipse modeling tool built for the Arcadia method.",
+            "limits": "It follows Arcadia's steps and views. It models a design and does not run your system.",
+            "uses": [
+                "Model an activity \"Take an order\", a system function for the order screen and a tablet that hosts it, and link each level to the next."
+            ],
+            "concepts": ["model-based-systems-engineering", "view", "function", "traceability"],
+            "sources": ["capella", "arcadia"]
         },
         {
             "id": "uaf",
             "name": "UAF",
-            "meaning": "Enterprise and systems-of-systems architectural viewpoints.",
-            "example": "Broad framework, not a single execution engine.",
-            "source": "uaf"
+            "kind": "standard",
+            "purpose": "The OMG Unified Architecture Framework, also ISO/IEC 19540. It gives viewpoints and a metamodel for describing enterprises and systems of systems.",
+            "limits": "It is a large framework. It gives views of an enterprise and does not execute anything.",
+            "uses": [
+                "Put the goals of a café chain in a Strategic view, the handling of orders in an Operational view and the machines in a Resources view."
+            ],
+            "concepts": ["viewpoint", "view", "capability", "metamodel"],
+            "sources": ["uaf"]
         },
         {
             "id": "archimate",
             "name": "ArchiMate",
-            "meaning": "Enterprise architecture language relating business, application and technology.",
-            "example": "Primarily architecture communication and analysis.",
-            "source": "archimate"
+            "kind": "standard",
+            "purpose": "The Open Group's language for enterprise architecture. It shows how business processes, organization, information, applications and infrastructure relate.",
+            "limits": "It is for describing and analyzing an architecture. It does not run processes.",
+            "uses": [
+                "Draw the process `Take order`, the point-of-sale application that supports it and the tablet it runs on. The open-source Archi tool can draw this."
+            ],
+            "concepts": ["modeling-language", "view", "relationship", "system"],
+            "sources": ["archimate", "archimate-archi"]
         },
         {
-            "id": "kaos-formal-tropos",
-            "name": "KAOS / Formal Tropos",
-            "meaning": "Goal-oriented requirements and intentional modeling approaches.",
-            "example": "Distinct research methods; no single runtime or official documentation link supplied here."
+            "id": "kaos",
+            "name": "KAOS",
+            "kind": "method",
+            "purpose": "A method for requirements that starts from goals. You refine goals into smaller ones until each can be given to an agent, and you look for obstacles and conflicts.",
+            "limits": "It models what must be achieved and who is responsible. It does not design or run the software.",
+            "uses": [
+                "Refine the goal \"Hand over the drink within 5 minutes of the order\" into \"Take the order within 1 minute\", \"Prepare the drink within 3 minutes\" and \"Hand it over within 1 minute\". Assign them to the cashier, the barista and the server. Then ask what could block each one. \"No milk\" is an obstacle."
+            ],
+            "concepts": ["goal-oriented-modeling", "goal", "requirement", "responsibility"],
+            "sources": ["kaos", "kaos-refinement"],
+            "related": ["formal-tropos"]
+        },
+        {
+            "id": "formal-tropos",
+            "name": "Formal Tropos",
+            "kind": "language",
+            "purpose": "A specification language for early requirements. It describes actors, goals and dependencies, adds rules about time and lets a model checker test them.",
+            "limits": "Its checker, T-Tool, is a research prototype built on NuSMV. Check that you can still run it before you plan on it.",
+            "uses": [
+                "State that a drink is never served before it is paid for. The checker searches for a sequence of steps that breaks the rule and shows it to you."
+            ],
+            "concepts": [
+                "goal-oriented-modeling",
+                "actor",
+                "temporal-logic",
+                "model-checking",
+                "counterexample"
+            ],
+            "sources": ["formal-tropos", "formal-tropos-checking"]
         }
     ],
     "Behavior and decision modeling": [
         {
             "id": "bpmn",
             "name": "BPMN",
-            "meaning": "Process structure, activities, events and coordination.",
-            "example": "Executable subset and integrations depend on engine.",
-            "source": "bpmn"
+            "kind": "standard",
+            "purpose": "An OMG notation, also ISO/IEC 19510, for drawing business processes that business people and developers can both read. Process engines can execute its models.",
+            "limits": "Engines support different parts of it, so check yours. Put larger decision logic in DMN.",
+            "uses": [
+                "A start event `Order received`, a task `Check stock`, a gateway `Enough milk?` that leads to `Brew` or to `Tell the customer`, and an end event."
+            ],
+            "concepts": ["process", "workflow", "branch", "event"],
+            "sources": ["bpmn", "dmn"],
+            "related": ["dmn", "camunda"]
         },
         {
             "id": "dmn",
             "name": "DMN",
-            "meaning": "Decision models and decision tables.",
-            "example": "Decision evaluation, not full workflow or system behavior.",
-            "source": "dmn"
+            "kind": "standard",
+            "purpose": "An OMG standard for describing decisions with diagrams and decision tables, with an XML format for exchange.",
+            "limits": "It covers a decision. The order of work and waiting belong in a process model or in code.",
+            "uses": [
+                "A table takes `drink` and `milk stock` and returns `enough milk`. One rule says: `\"Latte\"` and `>= 220` gives `true`. With the Unique hit policy, at most one rule may match."
+            ],
+            "concepts": ["decision-rule", "business-rule", "condition", "expression"],
+            "sources": ["dmn", "dmn-table", "dmn-hit-policy"],
+            "related": ["camunda"]
         },
         {
             "id": "scxml",
             "name": "SCXML",
-            "meaning": "State machines and executable transition semantics.",
-            "example": "Statechart-focused; effects require runtime bindings.",
-            "source": "scxml"
+            "kind": "standard",
+            "purpose": "A W3C XML format for state machines and statecharts, with defined rules for running them.",
+            "limits": "It defines states and transitions. To act on the outside world, your runtime needs code for it.",
+            "uses": [
+                "With `datamodel=\"ecmascript\"` and `<data id=\"milk\" expr=\"2000\"/>` declared, `<state id=\"ready\"><transition event=\"brew\" cond=\"milk >= 220\" target=\"brewing\"/></state>` moves to `brewing` only when there is enough milk for a latte."
+            ],
+            "concepts": ["state-machine", "transition", "guard", "execution-semantics"],
+            "sources": ["scxml"],
+            "related": ["xstate"]
+        },
+        {
+            "id": "xstate",
+            "name": "XState",
+            "kind": "framework",
+            "purpose": "A JavaScript and TypeScript library for state machines, statecharts and actors. Its actors follow the Actor model.",
+            "limits": "You write the guards and the effects in your own code. To survive a restart, you save the state snapshot and restore it.",
+            "uses": [
+                "A machine in state `ready` has `on: { brew: { target: 'brewing', guard: 'enoughMilk' } }`. Sending `{ type: 'brew' }` to its actor changes the state only if the guard passes."
+            ],
+            "concepts": ["state-machine", "state", "transition", "guard", "execution"],
+            "sources": ["xstate", "xstate-machines", "xstate-guards", "xstate-persistence"]
+        },
+        {
+            "id": "elixir",
+            "name": "Elixir",
+            "kind": "language",
+            "purpose": "A functional programming language that runs on the Erlang virtual machine. Its programs run as many small processes that share no memory and talk by messages, so each process can work as an actor.",
+            "limits": "A process keeps its state in memory. When a supervisor restarts it, it begins again from its initial state, so save what must survive.",
+            "uses": [
+                "Run three drink stations under one supervisor with `strategy: :one_for_one`. The milk station crashes. The supervisor starts a new one, and the other two stations go on working with their state."
+            ],
+            "concepts": ["actor", "concurrency", "state", "resilience"],
+            "sources": ["elixir", "elixir-processes", "elixir-genserver", "elixir-supervisor"],
+            "related": ["erlang-otp"]
+        },
+        {
+            "id": "erlang-otp",
+            "name": "Erlang/OTP",
+            "kind": "platform",
+            "purpose": "The Erlang language with OTP, a set of libraries and design principles. Erlang processes share no data and talk by messages, as actors do. In a supervision tree, worker processes do the work and supervisors restart them.",
+            "limits": "You design the tree: which processes it has and how each is restarted. A restart starts a new process and does not bring back the old state by itself.",
+            "uses": [
+                "Give the counter and the kitchen of the café one supervisor each, under one top supervisor. When the process that prints labels in the kitchen crashes, the kitchen supervisor starts a new one, and the counter keeps taking orders."
+            ],
+            "concepts": ["actor", "concurrency", "resilience"],
+            "sources": ["erlang-otp", "erlang-concurrency", "erlang-supervisor"]
         },
         {
             "id": "teml",
             "name": "TEML",
-            "meaning": "Textual event models, behavior examples and model visualization/diffs.",
-            "example": "Alpha draft; official documentation explicitly says code and test generation are not yet supported.",
-            "source": "teml"
+            "kind": "language",
+            "purpose": "A YAML-based text format for Event Modeling, with steps that show commands, events and views. It draws the model as a picture.",
+            "limits": "As of December 2026, the specification is a beta, and the project says TEML cannot yet generate tests or code.",
+            "uses": [
+                "`slices: [{PlaceOrder: {trigger: {screen: Checkout}, events: [OrderPlaced], views: [OrdersToConfirm]}}]` draws a step where placing an order records an event and updates a to-do list."
+            ],
+            "concepts": ["event", "command", "view", "specification"],
+            "sources": ["teml", "teml-spec"]
         },
         {
             "id": "pddl",
             "name": "PDDL",
-            "meaning": "Planning domains, predicates, preconditions, effects and goals.",
-            "example": "Plans modeled actions; actual environment execution is separate. Link is a community reference.",
-            "source": "pddl"
+            "kind": "language",
+            "purpose": "A family of languages for planning problems: objects, facts, actions with preconditions and effects, and goals.",
+            "limits": "A planner returns a plan from your model. You carry it out in the world yourself. Check which features your planner supports.",
+            "uses": [
+                "`(:action steam-milk :parameters (?c - cup) :precondition (has-milk ?c) :effect (steamed ?c))` with the goal `(steamed cup1)` lets a planner choose this step."
+            ],
+            "concepts": ["planning-problem", "plan-search", "precondition", "effect", "goal"],
+            "sources": ["pddl", "pddl-domain"]
         },
         {
             "id": "modelica",
             "name": "Modelica",
-            "meaning": "Equation-based multi-domain physical system simulation.",
-            "example": "Mathematical simulation, not an enterprise ontology.",
-            "source": "modelica"
+            "kind": "language",
+            "purpose": "A language for simulating physical systems with equations. You connect components without saying which side is the input.",
+            "limits": "It models physics and control. It is not a place for business rules. You need a simulation tool to run it.",
+            "uses": [
+                "Model a milk tank with `der(milk) = -pumpRate;` and simulate how fast it empties while the pump runs."
+            ],
+            "concepts": ["simulation", "formula", "state-variable", "system"],
+            "sources": ["modelica", "modelica-equations"]
         },
         {
             "id": "aadl",
             "name": "AADL",
-            "meaning": "Architecture and analysis of embedded real-time systems.",
-            "example": "Specialized for architecture and analysis of such systems.",
-            "source": "aadl"
+            "kind": "standard",
+            "purpose": "An SAE language for the architecture of real-time, safety-critical embedded systems: threads, processors, devices and their connections.",
+            "limits": "It is made for embedded systems. Analysis tools do the checking.",
+            "uses": [
+                "Describe a milk sensor, the control thread that reads it and the processor it runs on. Then analyze latency and whether the threads can meet their deadlines."
+            ],
+            "concepts": ["system", "interface", "temporal-constraint", "verification"],
+            "sources": ["aadl"]
         },
         {
             "id": "web-of-things",
             "name": "Web of Things",
-            "meaning": "Descriptions of device properties, actions and events for interoperability.",
-            "example": "Interface and integration vocabulary; actual behavior lives in devices.",
-            "source": "web-of-things"
+            "kind": "standard",
+            "purpose": "A W3C standard. A Thing Description is a JSON document that lists a device's properties, actions and events and how to reach them.",
+            "limits": "It describes the interface. The behavior stays in the device.",
+            "uses": [
+                "A coffee machine publishes an action `brew` and an event `milkLow`. Each has a `forms` entry with the address to use."
+            ],
+            "concepts": ["interface", "action", "event", "interoperability"],
+            "sources": ["web-of-things"]
         }
     ],
     "Formal verification": [
         {
             "id": "lean",
             "name": "Lean",
-            "meaning": "Interactive theorem proving and formal mathematics.",
-            "example": "Proofs require formal definitions and proof development.",
-            "source": "lean"
+            "kind": "tool",
+            "purpose": "An open-source proof assistant and programming language.",
+            "limits": "A proof covers the statement you wrote. You write the definitions and the proofs.",
+            "uses": [
+                "`example : 9 * 220 ≤ 2000 := by decide` proves that the milk for nine lattes fits in a stock of 2000 ml."
+            ],
+            "concepts": ["theorem-proving", "proof", "formal-syntax"],
+            "sources": ["lean", "lean-tactics"]
         },
         {
             "id": "rocq",
             "name": "Rocq",
-            "meaning": "Interactive theorem prover and proof assistant.",
-            "example": "Proofs concern the formalized model and assumptions.",
-            "source": "rocq"
+            "kind": "tool",
+            "purpose": "An interactive theorem prover and functional language, formerly called Coq. A small kernel checks each proof, and programs can be exported to OCaml, Haskell or Scheme.",
+            "limits": "A proof is about your formal model and its assumptions. You build the proof with tactics.",
+            "uses": [
+                "After `Require Import Lia.`, state `Goal 9 * 220 <= 2000.` and prove it with the tactic `lia`."
+            ],
+            "concepts": ["theorem-proving", "proof", "code-generation"],
+            "sources": ["rocq", "rocq-lia"]
         },
         {
             "id": "isabelle",
             "name": "Isabelle",
-            "meaning": "Generic proof assistant and formal reasoning environment.",
-            "example": "Requires formalization and supported proof methods.",
-            "source": "isabelle"
+            "kind": "tool",
+            "purpose": "A generic proof assistant. Its most common form, Isabelle/HOL, works in higher-order logic.",
+            "limits": "You formalize the problem first and then guide the proof.",
+            "uses": [
+                "`theorem rev_rev: \"rev (rev xs) = xs\"` is proved by induction on `xs`: reversing a queue of orders twice gives the same queue."
+            ],
+            "concepts": ["theorem-proving", "proof", "formal-semantics"],
+            "sources": ["isabelle", "isabelle-prog-prove"]
         },
         {
             "id": "tla",
             "name": "TLA+",
-            "meaning": "Specification of state transitions and temporal properties.",
-            "example": "Model checking and proofs concern modeled behavior, not automatic production code correctness.",
-            "source": "tla"
+            "kind": "language",
+            "purpose": "A language for describing how a system behaves, at a level above code. The TLC model checker and a proof system test its properties.",
+            "limits": "It checks your specification, not your program. TLC explores a finite version of the model that you set up.",
+            "uses": [
+                "Define `Brew == /\\ milk >= 220 /\\ milk' = milk - 220`. TLC can check that `milk >= 0` holds in every state the model reaches."
+            ],
+            "concepts": [
+                "specification",
+                "invariant",
+                "model-checking",
+                "temporal-logic",
+                "state-machine"
+            ],
+            "sources": ["tla", "tla-example"]
         },
         {
             "id": "quint",
             "name": "Quint",
-            "meaning": "Executable specifications and state-machine analysis.",
-            "example": "Bounded checking does not establish every unbounded property.",
-            "source": "quint"
+            "kind": "language",
+            "purpose": "A specification language for state machines with a syntax close to programming. You can simulate a specification or verify it.",
+            "limits": "A simulation with no violation is not a proof. As of December 2026, `quint verify` uses Apalache by default, which checks only up to a set number of steps.",
+            "uses": [
+                "Write `action brew = all { milk >= 220, milk' = milk - 220 }` and an invariant that says `milk >= 0`. `quint run` tries many runs, and `quint verify` uses a model checker."
+            ],
+            "concepts": ["specification", "invariant", "model-checking", "simulation"],
+            "sources": ["quint", "quint-checkers"],
+            "related": ["tla"]
         },
         {
             "id": "p",
             "name": "P",
-            "meaning": "Modeling and systematic testing of communicating state machines.",
-            "example": "Focus on distributed and event-driven behavior.",
-            "source": "p"
+            "kind": "language",
+            "purpose": "A language of communicating state machines, or actors, for distributed and event-driven systems. Its checker explores message orders and failures.",
+            "limits": "As of December 2026, `p check` explores one schedule by default; ask for more with `-s`. A pass does not prove that no bug exists. It tests your P model.",
+            "uses": [
+                "Two order machines ask a brewing machine for a latte when there is milk for one. Run `p check -s 100` to search many message orders for a case where both get one."
+            ],
+            "concepts": ["state-machine", "concurrency", "testing", "safety"],
+            "sources": ["p", "p-what", "p-checker"]
         },
         {
             "id": "alloy",
             "name": "Alloy",
-            "meaning": "Relational specification and bounded instance/counterexample analysis.",
-            "example": "Bounded exploration is not an unrestricted proof.",
-            "source": "alloy"
+            "kind": "language",
+            "purpose": "A language and analyzer for models made of objects and relations. It searches for examples and for counterexamples.",
+            "limits": "It searches only up to the size you set. Finding no counterexample does not prove the claim for larger sizes.",
+            "uses": [
+                "`sig Order { drink: one Drink }` gives each order one drink. A `check` of a claim `for 5` looks for a counterexample with up to five objects of each kind."
+            ],
+            "concepts": [
+                "specification",
+                "cardinality",
+                "counterexample",
+                "satisfiability-checking"
+            ],
+            "sources": ["alloy", "alloy-spec"]
         },
         {
             "id": "dafny",
             "name": "Dafny",
-            "meaning": "Verification-aware programming language with contracts.",
-            "example": "Requires code and specifications in its supported verification framework.",
-            "source": "dafny"
+            "kind": "language",
+            "purpose": "A programming language with a built-in verifier. You state what must hold before and after a method, and Dafny checks that the code meets it. It compiles to C#, Java, JavaScript, Go and Python.",
+            "limits": "You write the code and its specification in Dafny. The proof says only what the specification says.",
+            "uses": [
+                "`method Brew(milk: int) returns (rest: int) requires milk >= 220 ensures rest == milk - 220 && rest >= 0 { rest := milk - 220; }` verifies. Without `requires`, Dafny reports that `rest >= 0` may not hold."
+            ],
+            "concepts": ["contract", "precondition", "postcondition", "implementation-conformance"],
+            "sources": ["dafny", "dafny-guide"]
         },
         {
             "id": "z3",
             "name": "Z3",
-            "meaning": "SMT solver for logical constraints.",
-            "example": "A solver component; the problem must be encoded correctly.",
-            "source": "z3"
+            "kind": "tool",
+            "purpose": "An SMT solver from Microsoft Research. It decides whether a set of logical conditions can all be true.",
+            "limits": "You translate your problem into conditions. For some problems it answers `unknown`.",
+            "uses": [
+                "Run `(declare-const lattes Int) (assert (>= lattes 10)) (assert (<= (* 220 lattes) 2000)) (check-sat)`. Z3 answers `unsat`: ten lattes do not fit in 2000 ml."
+            ],
+            "concepts": ["satisfiability", "constraint-solving", "constraint"],
+            "sources": ["z3", "z3-guide"],
+            "related": ["cvc5"]
         },
         {
             "id": "cvc5",
             "name": "cvc5",
-            "meaning": "SMT solving across supported theories.",
-            "example": "Not a complete domain-modeling environment.",
-            "source": "cvc5"
+            "kind": "tool",
+            "purpose": "An open-source solver for SMT problems: logical conditions over numbers and other theories.",
+            "limits": "You encode the problem yourself. It is a solver, so bring your own way to model the domain.",
+            "uses": [
+                "Run `(set-option :produce-models true) (set-logic ALL) (declare-const lattes Int) (assert (>= lattes 9)) (assert (<= (* 220 lattes) 2000)) (check-sat) (get-value (lattes))`. With whole numbers, the only answer is 9."
+            ],
+            "concepts": ["satisfiability", "constraint-solving", "constraint"],
+            "sources": ["cvc5", "cvc5-quickstart"]
         },
         {
             "id": "uppaal",
             "name": "UPPAAL",
-            "meaning": "Modeling and verification of timed automata.",
-            "example": "Specialized model and analysis assumptions.",
-            "source": "uppaal"
+            "kind": "tool",
+            "purpose": "A tool for modeling and checking systems as networks of timed automata, which are state machines with clocks.",
+            "limits": "As of December 2026, it is free for non-commercial academic use, and commercial use needs a license. It checks the model you build.",
+            "uses": [
+                "`A[] not deadlock` checks that a café machine model can never get stuck. `A[] Machine.Brewing imply x <= 30` checks that clock `x` stays at 30 or less while the machine brews."
+            ],
+            "concepts": ["model-checking", "temporal-constraint", "liveness", "safety"],
+            "sources": ["uppaal", "uppaal-queries"]
         },
         {
             "id": "nasa-fret",
             "name": "NASA FRET",
-            "meaning": "Structured natural language requirements with formal interpretation.",
-            "example": "Requirements formalization does not automatically verify implementation.",
-            "source": "nasa-fret"
+            "kind": "tool",
+            "purpose": "An open-source NASA tool for writing requirements in a restricted English, called FRETish, and turning them into formal logic.",
+            "limits": "It makes requirements precise. To check code or a design against them, you need other tools.",
+            "uses": [
+                "Enter \"the brewer shall always satisfy milk >= 0\". FRET shows the matching formula in formal logic."
+            ],
+            "concepts": ["requirement", "temporal-logic", "formal-semantics"],
+            "sources": ["nasa-fret", "nasa-fret-writing"]
+        },
+        {
+            "id": "imandra",
+            "name": "Imandra",
+            "kind": "tool",
+            "purpose": "A cloud reasoning engine and theorem prover, ImandraX. You write functions and ask it to prove properties or to find examples.",
+            "limits": "Its search is limited by how far it unrolls recursion, so some goals stay open without your help.",
+            "uses": [
+                "`verify (fun n -> n < 10 || n * 220 > 2000)` asks for a proof that ten or more lattes always need more than 2000 ml. If the proof fails, Imandra tries to find a counterexample."
+            ],
+            "concepts": ["theorem-proving", "property-verification", "counterexample"],
+            "sources": ["imandra", "imandra-commands"]
         }
     ],
     "Model transformation and realization": [
         {
             "id": "qvt",
             "name": "QVT",
-            "meaning": "Standard for model-to-model transformations.",
-            "example": "Requires mappings and compatible metamodels.",
-            "source": "qvt"
-        },
-        {
-            "id": "linkml-generators",
-            "name": "LinkML generators",
-            "meaning": "Generate schemas, types, ontology representations and other outputs.",
-            "example": "Not every target preserves every source feature.",
-            "source": "linkml-generators"
+            "kind": "standard",
+            "purpose": "An OMG standard for transforming one model into another. It works on models whose metamodels follow MOF.",
+            "limits": "You write the mappings, and you need a tool that supports them. Eclipse implements the Operational Mappings language.",
+            "uses": [
+                "Map each class of a data model to a database table: the class `Order` with the attribute `drink` becomes a table `Order` with a column `drink`."
+            ],
+            "concepts": ["transformation", "mapping", "metamodel"],
+            "sources": ["qvt", "mof-preview"]
         },
         {
             "id": "camunda",
             "name": "Camunda",
-            "meaning": "Process orchestration and decision execution.",
-            "example": "Operational capabilities require integrations and deployment.",
-            "source": "camunda"
+            "kind": "platform",
+            "purpose": "A platform for running processes. Its engine, Zeebe, executes BPMN processes, and a process can call DMN decisions.",
+            "limits": "You write job workers that do the real work, and you connect and operate the services around the engine.",
+            "uses": [
+                "A business rule task asks a DMN table whether the café can make the drink. Then a job worker that you wrote starts the machine."
+            ],
+            "concepts": ["orchestration", "process", "execution", "decision-rule"],
+            "sources": ["camunda", "camunda-processes", "camunda-rules", "camunda-workers"]
         },
         {
             "id": "kestra",
             "name": "Kestra",
-            "meaning": "Declarative workflows and task orchestration.",
-            "example": "Workflow runtime, not general semantic modeling.",
-            "source": "kestra"
+            "kind": "platform",
+            "purpose": "An open-source orchestration platform. You describe a workflow, its tasks and its triggers in a YAML file.",
+            "limits": "It runs and coordinates tasks. It has no model of what your business terms mean.",
+            "uses": [
+                "A flow has a task of type `io.kestra.plugin.core.log.Log` with the message `Check the milk`, and a `Schedule` trigger with `cron: \"0 6 * * *\"`. Kestra runs it each morning."
+            ],
+            "concepts": ["workflow", "orchestration", "trigger", "task"],
+            "sources": ["kestra", "kestra-flow", "kestra-schedule"]
         },
         {
             "id": "sinelabore",
             "name": "Sinelabore",
-            "meaning": "State-machine-oriented code generation.",
-            "example": "Targets supported behavior notation and languages.",
-            "source": "sinelabore"
+            "kind": "tool",
+            "purpose": "A code generator that turns state diagrams in UML or SysML v2 text into C, C++, Rust and other languages, with no runtime library.",
+            "limits": "It generates the state machine. Your own code calls it and does the real work.",
+            "uses": [
+                "Draw a brewing machine with the states `Ready` and `Brewing`, generate C and call the generated handler when a button is pressed."
+            ],
+            "concepts": ["code-generation", "state-machine", "transformation"],
+            "sources": ["sinelabore"]
         },
         {
             "id": "besser",
             "name": "BESSER",
-            "meaning": "Model-based software engineering and low-code generation.",
-            "example": "Generated functionality depends on supported models and generators.",
-            "source": "besser"
+            "kind": "platform",
+            "purpose": "An open-source low-code platform in Python. You write models in its B-UML language and generate code from them.",
+            "limits": "You get what its generators support. You write the rest.",
+            "uses": [
+                "Model a class `Drink` with a name and a milk amount, then generate SQL table definitions and a FastAPI backend from it."
+            ],
+            "concepts": ["model", "code-generation", "modeling-language"],
+            "sources": ["besser", "besser-generators"]
         }
     ],
     "Operational ontologies and AI": [
         {
-            "id": "palantir-foundry-aip",
-            "name": "Palantir Foundry / AIP",
-            "meaning": "Operational ontology connecting domain objects, relationships and actions to data and applications.",
-            "example": "Platform-specific runtime and integration model.",
-            "source": "palantir-foundry-aip"
+            "id": "palantir-foundry",
+            "name": "Palantir Foundry",
+            "kind": "platform",
+            "purpose": "Palantir's data operations platform. Its Ontology presents company data as objects, links and actions that applications use.",
+            "limits": "It is a commercial platform, and the Ontology lives inside it.",
+            "uses": [
+                "An action type `Assign Employee` changes the role of an `Employee` object, for example from barista to shift lead, and can send a notification."
+            ],
+            "concepts": ["operational-model", "action", "entity", "permission"],
+            "sources": ["palantir-foundry", "palantir-platform", "palantir-actions"],
+            "related": ["palantir-aip"]
+        },
+        {
+            "id": "palantir-aip",
+            "name": "Palantir AIP",
+            "kind": "platform",
+            "purpose": "Palantir's platform for connecting AI to company data and operations. In AIP Logic you build functions that use a language model, without writing code.",
+            "limits": "It is commercial and works with data in Palantir's platform. Test and monitor what a model returns.",
+            "uses": [
+                "An AIP Logic function takes an order object and a customer's email, compares them with earlier cases and recommends a solution."
+            ],
+            "concepts": ["tool-binding", "human-oversight", "operational-model", "grounding"],
+            "sources": ["palantir-aip", "palantir-logic", "palantir-platform"]
         },
         {
             "id": "microsoft-fabric-iq",
             "name": "Microsoft Fabric IQ",
-            "meaning": "Business context and semantic relationships for data and AI experiences.",
-            "example": "Platform-dependent; not an open universal executable ontology.",
-            "source": "microsoft-fabric-iq"
+            "kind": "platform",
+            "purpose": "A part of Microsoft Fabric that gives business data a shared meaning through semantic models and an ontology.",
+            "limits": "It works inside Microsoft Fabric. As of December 2026, its ontology item is in preview, and the old ontology experience retires on January 31, 2027.",
+            "uses": [
+                "Define the entity types `Store`, `Drink` and `Sale`, bind them to your data and ask which drink earns the most across all stores."
+            ],
+            "concepts": ["semantic-retrieval", "ontology-domain", "binding", "grounding"],
+            "sources": ["microsoft-fabric-iq", "fabric-ontology", "fabric-tutorial"]
         },
         {
             "id": "nvidia-auto-ontology",
             "name": "NVIDIA Auto Ontology",
-            "meaning": "Emerging ontology discovery topic from the exploration brief.",
-            "example": "Specific product scope and primary documentation not independently established in this edition."
+            "kind": "tool",
+            "purpose": "An open-source library that drafts an ontology from database schemas, keys, query history and sample values. People check it, and agents use it through MCP, a command line or a REST API.",
+            "limits": "Experts must edit and certify the draft. As of December 2026, its first use is turning questions into SQL on structured data.",
+            "uses": [
+                "Point it at a café order database, correct and certify the concepts it drafts, then let an agent ask a question. The answer comes back with the SQL and the steps."
+            ],
+            "concepts": ["ontology-learning", "semantic-retrieval", "grounding", "human-oversight"],
+            "sources": ["nvidia-auto-ontology"]
         }
     ],
     "Declarative operations and digital twins": [
         {
-            "id": "gitops",
-            "name": "GitOps",
-            "meaning": "Versioned declarative desired state and automatic reconciliation principles.",
-            "example": "Scope is declared operational resources and supported controllers.",
-            "source": "gitops"
-        },
-        {
             "id": "argo-cd",
             "name": "Argo CD",
-            "meaning": "Reconciles declared application deployment state.",
-            "example": "Specialized operational domain.",
-            "source": "argo-cd"
+            "kind": "tool",
+            "purpose": "A GitOps continuous delivery tool that keeps a Kubernetes cluster in line with what a Git repository declares.",
+            "limits": "It works with Kubernetes. It reports differences. As of December 2026, automatic sync and self-healing are off until you turn them on.",
+            "uses": [
+                "An Application points to the folder of the café order service with automated sync and `selfHeal: true`. If someone changes the number of copies by hand, Argo CD restores the value from Git."
+            ],
+            "concepts": ["desired-state", "reconciliation", "drift", "declarative-management"],
+            "sources": ["argo-cd", "argo-cd-sync"],
+            "related": ["flux"]
         },
         {
             "id": "flux",
             "name": "Flux",
-            "meaning": "Continuous delivery and reconciliation using declarative resources.",
-            "example": "Specialized operational domain.",
-            "source": "flux"
+            "kind": "tool",
+            "purpose": "A set of Kubernetes controllers for GitOps. They keep a cluster in step with sources such as Git repositories.",
+            "limits": "It works with Kubernetes. It removes deleted resources from the cluster when you set `prune: true`.",
+            "uses": [
+                "A `GitRepository` checks the café repository every 5 minutes, and a `Kustomization` applies its folder with `prune: true`. If you delete the manifest of a Deployment in Git, Flux removes that Deployment from the cluster."
+            ],
+            "concepts": [
+                "desired-state",
+                "reconciliation",
+                "reconciliation-loop",
+                "declarative-management"
+            ],
+            "sources": ["flux", "flux-kustomization"]
         },
         {
             "id": "crossplane",
             "name": "Crossplane",
-            "meaning": "Declarative infrastructure and composed resources.",
-            "example": "External effects depend on providers and permissions.",
-            "source": "crossplane"
+            "kind": "framework",
+            "purpose": "A framework for building your own control plane. You design new resource types and state what each one creates.",
+            "limits": "It runs on Kubernetes. To manage an outside service, you need a provider for it and its credentials.",
+            "uses": [
+                "Define an `App` type. When a developer creates an `App` named `cafe-orders` with the image `nginx`, Crossplane creates its Deployment and Service."
+            ],
+            "concepts": ["desired-state", "controller", "declarative-management", "abstraction"],
+            "sources": ["crossplane", "crossplane-composition", "crossplane-managed"]
         },
         {
             "id": "eclipse-ditto",
             "name": "Eclipse Ditto",
-            "meaning": "Digital twin framework for connected devices and their state.",
-            "example": "Does not automatically provide a complete physical simulation.",
-            "source": "eclipse-ditto"
+            "kind": "framework",
+            "purpose": "An open-source framework for digital twins. Each device is a Thing with attributes and features that applications read and change through an API.",
+            "limits": "It does not run software on devices or define how they talk. Your devices must already be connected.",
+            "uses": [
+                "A coffee machine is a Thing with a feature `milkTank`. A dashboard reads `/things/cafe:machine/features/milkTank/properties/level` to show the milk level."
+            ],
+            "concepts": ["digital-twin", "observed-state", "interface", "sensor"],
+            "sources": ["eclipse-ditto", "ditto-things", "ditto-http"]
         }
     ],
     "Agentic organizations and specification-driven engineering": [
         {
-            "id": "paperclip",
-            "name": "Paperclip",
-            "meaning": "Organization and coordination of agent work, goals and governance.",
-            "example": "Operational agent coordination, not a general-purpose formal system language.",
-            "source": "paperclip"
-        },
-        {
             "id": "kortix-companyos",
             "name": "Kortix CompanyOS",
-            "meaning": "Repository-defined agents, rules, permissions, triggers and connectors.",
-            "example": "Executes supported agent configurations; not a complete formal company model.",
-            "source": "kortix-companyos"
+            "kind": "platform",
+            "purpose": "An open-source platform for a company's AI agents. Agents, skills and permissions are files in a Git repository, and each session runs on its own cloud computer.",
+            "limits": "Its files cover agents and what they may do, which is only a part of how a company works. As of December 2026, the default `worker` agent is allowed to merge its own changes, although its instructions tell it to wait for you. Remove that permission if a person must approve every change.",
+            "uses": [
+                "In `kortix.yaml`, a trigger with `on: { cron: \"0 3 * * *\" }` starts a stock-check agent every night."
+            ],
+            "concepts": ["business-as-code", "agent", "permission", "trigger"],
+            "sources": ["kortix-companyos", "kortix-guide"]
         },
         {
-            "id": "spec-kit",
-            "name": "Spec Kit",
-            "meaning": "Specification-guided software development workflow.",
-            "example": "Specifications and generated implementation still require review and verification.",
-            "source": "spec-kit"
-        },
-        {
-            "id": "kiro",
-            "name": "Kiro",
-            "meaning": "Specification-oriented development and agent tooling.",
-            "example": "Development workflow rather than formal modeling semantics.",
-            "source": "kiro"
-        },
-        {
-            "id": "tessl",
-            "name": "Tessl",
-            "meaning": "Specification and context-oriented agentic software engineering.",
-            "example": "Scope and execution depend on its tooling; not a general modeling language.",
-            "source": "tessl"
+            "id": "openspec",
+            "name": "OpenSpec",
+            "kind": "tool",
+            "purpose": "An open-source tool for spec-driven development with coding assistants. You and the assistant agree in plain Markdown files on what to build before it writes code.",
+            "limits": "It guides the assistant, so you still review the plan and test the code. As of December 2026, the step that checks the code against the plan is not in the default setup. Installing with npm needs Node.js 22.20.0 or later, and there is a standalone installer too.",
+            "uses": [
+                "Run `/openspec-propose refuse-short-milk`. OpenSpec makes a folder for the change with a proposal, specs, a design and a task list. The spec says: \"The order screen SHALL refuse a latte when less than 220 ml of milk is left.\" After `/openspec-apply-change` has worked through the tasks, `/openspec-archive-change` moves the folder to the archive and adds the requirement to the main specs."
+            ],
+            "concepts": [
+                "spec-driven-development",
+                "specification",
+                "requirement",
+                "acceptance-criterion"
+            ],
+            "sources": ["openspec", "openspec-repo", "openspec-concepts"]
         }
     ],
     "Modern systems-modeling tooling": [
         {
-            "id": "syside-sysand",
-            "name": "Syside / Sysand",
-            "meaning": "Modern modeling, automation and package management in the SysML v2 ecosystem.",
-            "example": "Tool-specific features and analysis support vary; official ecosystem directory.",
-            "source": "syside-sysand"
+            "id": "syside",
+            "name": "Syside",
+            "kind": "tool",
+            "purpose": "Sensmetry's SysML v2 tooling: a VS Code extension for editing and diagrams, and tools for use from a command line or Python.",
+            "limits": "As of December 2026, the free VS Code extension covers text editing and validation. Diagrams, the Python library and the command line tool need a paid plan.",
+            "uses": [
+                "Open a `.sysml` file of the café in VS Code. Syside validates the text and draws diagrams from it."
+            ],
+            "concepts": ["model-based-systems-engineering", "validation", "concrete-syntax"],
+            "sources": ["syside"]
+        },
+        {
+            "id": "sysand",
+            "name": "Sysand",
+            "kind": "tool",
+            "purpose": "A package manager for SysML v2 and KerML projects.",
+            "limits": "It manages packages. You edit and check models with other tools.",
+            "uses": [
+                "Run `sysand init`, include your model files, add a library with `sysand add` and run `sysand build` to make a `.kpar` archive that others can use."
+            ],
+            "concepts": ["dependency", "versioning", "portability"],
+            "sources": ["sysand", "sysand-first-steps"]
         },
         {
             "id": "eclipse-syson",
             "name": "Eclipse SysON",
-            "meaning": "Web-based systems modeling tooling.",
-            "example": "Supports a particular modeling ecosystem.",
-            "source": "eclipse-syson"
+            "kind": "tool",
+            "purpose": "An open-source web tool for editing SysML v2 models with graphical, textual and form-based editors.",
+            "limits": "As of December 2026, Eclipse lists the project as incubating, and SysON's documentation calls its General view experimental.",
+            "uses": ["Add a part for the espresso machine and see it in the General view diagram."],
+            "concepts": ["model-based-systems-engineering", "view", "concrete-syntax"],
+            "sources": ["eclipse-syson", "syson-docs", "syson-general-view"]
         },
         {
-            "id": "verified-mbse-imandra-gamma-opensysml-spec42",
-            "name": "Verified MBSE / Imandra / Gamma / OpenSysML / Spec42",
-            "meaning": "Additional names from the exploration brief, spanning verification, execution or systems-modeling tooling.",
-            "example": "Identity, feature scope and primary documentation of this group not fully verified; retained as follow-up research rather than asserting specific capabilities."
+            "id": "gamma",
+            "name": "Gamma",
+            "kind": "framework",
+            "purpose": "A research framework on Eclipse for systems made of communicating statecharts. You can compose, check and generate code for them.",
+            "limits": "It translates your model for other verification tools, which you install. The answers depend on those tools.",
+            "uses": [
+                "Compose a statechart for the order screen and one for the machine, ask through UPPAAL whether a drink can be served without payment, and generate Java code."
+            ],
+            "concepts": ["state-machine", "model-checking", "code-generation", "transformation"],
+            "sources": ["gamma"],
+            "related": ["uppaal", "imandra"]
+        },
+        {
+            "id": "opensysml",
+            "name": "OpenSysML",
+            "kind": "tool",
+            "purpose": "An open-source implementation of SysML v2 and KerML in Go, with a language server and a runtime that executes models.",
+            "limits": "As of December 2026, the project claims no conformance certification.",
+            "uses": [
+                "Give it a café model with a state machine and a requirement. Its runtime advances the state machine and reports whether the requirement holds."
+            ],
+            "concepts": ["execution", "interpreter", "requirement", "verification"],
+            "sources": ["opensysml"]
+        },
+        {
+            "id": "spec42",
+            "name": "Spec42",
+            "kind": "tool",
+            "purpose": "Open-source tooling for SysML v2 and KerML that runs locally: editor support, diagrams and a command that checks models.",
+            "limits": "Its documentation covers editing, diagrams and checks. Plan on another tool to execute a model.",
+            "uses": [
+                "Run `spec42 check` on a café model in your build pipeline and read the findings as SARIF or JUnit."
+            ],
+            "concepts": ["validation", "consistency-checking", "view"],
+            "sources": ["spec42"]
         }
     ]
 }

@@ -1,75 +1,95 @@
 [
-    [
-        "Before, after and always",
-        "A barista needs milk before steaming it. The milk gets warmer. Afterward it must be hot enough to serve. At every step, the amount of milk must stay nonnegative.",
-        "precondition-in-behavior",
-        "effect-in-behavior",
-        "postcondition-in-behavior",
-        "invariant-in-constraints"
-    ],
-    [
-        "A request and its outcome",
-        "A customer can ask for coffee even when the machine is off. Only a successful preparation gives us a drink to record.",
-        "action-in-behavior",
-        "event-in-behavior",
-        "state-in-time",
-        "transition-in-time"
-    ],
-    [
-        "Which cup?",
-        "Cup describes a kind of thing. Two cups may look identical and still have different histories.",
-        "type-in-semantics",
-        "instance-in-structure",
-        "identity-in-structure"
-    ],
-    [
-        "What the café knows",
-        "A sensor reading is an observation. The claim that the fridge is empty needs evidence, especially if the sensor might be broken.",
-        "observation-in-knowledge",
-        "claim-in-knowledge",
-        "evidence-in-knowledge",
-        "fact-in-knowledge"
-    ],
-    [
-        "Checking the rules",
-        "Checking one ticket for missing items differs from proving that the ordering process can never accept an empty ticket.",
-        "validation-in-operations",
-        "verification-in-operations",
-        "testing-in-operations"
-    ],
-    [
-        "Trying, choosing and doing",
-        "Preview tomorrow’s rush, choose a staffing plan, then assign the shifts. Only the last step changes the actual rota.",
-        "simulation-in-operations",
-        "planning-in-operations",
-        "execution-in-operations"
-    ],
-    [
-        "Who coordinates the order?",
-        "A manager can direct each task, or the team can respond independently to a posted ticket and a ready signal.",
-        "orchestration-in-coordination",
-        "choreography-in-coordination"
-    ],
-    [
-        "A language for descriptions",
-        "The order form specifies fields. A shared vocabulary explains what an order means. A metamodel defines which constructs the form designer can use.",
-        "schema-in-metamodeling",
-        "ontology-domain-in-semantics",
-        "metamodel-in-metamodeling"
-    ],
-    [
-        "Two clocks",
-        "A fault starts at 09:55. The register learns about it at 10:07. Which time matters depends on the question.",
-        "valid-time-in-time",
-        "transaction-time-in-time",
-        "bitemporality-in-time"
-    ],
-    [
-        "Different capabilities",
-        "A live stock display can receive updates without executing actions. A recipe simulator can execute rules without live stock data.",
-        "static-model-in-living",
-        "typed-model-in-living",
-        "living-model-in-living",
-        "executable-model-in-living"
-    ]
+    {
+        "id": "before-after-always",
+        "title": "Before, after and always",
+        "note": "A barista needs milk before steaming it. The milk gets warmer. Afterward it must be hot enough to serve. At every step, the amount of milk must stay nonnegative.",
+        "placements": [
+            "precondition-in-behavior",
+            "effect-in-behavior",
+            "postcondition-in-behavior",
+            "invariant-in-constraints"
+        ]
+    },
+    {
+        "id": "request-and-outcome",
+        "title": "A request and its outcome",
+        "note": "A customer can ask for coffee even when the machine is off. Only a successful preparation gives us a drink to record.",
+        "placements": [
+            "action-in-behavior",
+            "event-in-behavior",
+            "state-in-time",
+            "transition-in-time"
+        ]
+    },
+    {
+        "id": "which-cup",
+        "title": "Which cup?",
+        "note": "Cup describes a kind of thing. Two cups may look identical and still have different histories.",
+        "placements": ["type-in-semantics", "instance-in-structure", "identity-in-structure"]
+    },
+    {
+        "id": "what-the-cafe-knows",
+        "title": "What the café knows",
+        "note": "Reading the milk sensor is an observation. What it shows is the observation result. The claim that the fridge is empty needs evidence, especially if the sensor might be broken.",
+        "placements": [
+            "observation-in-knowledge",
+            "observation-result-in-knowledge",
+            "claim-in-knowledge",
+            "evidence-in-knowledge",
+            "fact-in-knowledge"
+        ]
+    },
+    {
+        "id": "checking-the-rules",
+        "title": "Checking the rules",
+        "note": "Checking one ticket for missing items differs from proving that the ordering process can never accept an empty ticket.",
+        "placements": [
+            "validation-in-operations",
+            "verification-in-operations",
+            "testing-in-operations"
+        ]
+    },
+    {
+        "id": "trying-choosing-doing",
+        "title": "Trying, choosing and doing",
+        "note": "Preview tomorrow’s rush, choose a staffing plan, then assign the shifts. Only the last step changes the actual rota.",
+        "placements": [
+            "simulation-in-operations",
+            "planning-in-operations",
+            "execution-in-operations"
+        ]
+    },
+    {
+        "id": "who-coordinates",
+        "title": "Who coordinates the order?",
+        "note": "A manager can direct each task, or the team can respond independently to a posted ticket and a ready signal.",
+        "placements": ["orchestration-in-coordination", "choreography-in-coordination"]
+    },
+    {
+        "id": "language-for-descriptions",
+        "title": "A language for descriptions",
+        "note": "The order form specifies fields. A shared vocabulary explains what an order means. A metamodel defines which constructs the form designer can use.",
+        "placements": [
+            "schema-in-metamodeling",
+            "ontology-domain-in-semantics",
+            "metamodel-in-metamodeling"
+        ]
+    },
+    {
+        "id": "two-clocks",
+        "title": "Two clocks",
+        "note": "A fault starts at 09:55. The register learns about it at 10:07. Which time matters depends on the question.",
+        "placements": ["valid-time-in-time", "transaction-time-in-time", "bitemporality-in-time"]
+    },
+    {
+        "id": "different-capabilities",
+        "title": "Different capabilities",
+        "note": "A live stock display can receive updates without executing actions. A recipe simulator can execute rules without live stock data.",
+        "placements": [
+            "static-model-in-living",
+            "typed-model-in-living",
+            "living-model-in-living",
+            "executable-model-in-living"
+        ]
+    }
 ]

@@ -1,9 +1,7 @@
-import plateRows from '../../content/plates.json' with { type: 'json' };
-import type { Plates } from '../build/content.ts';
+import { plates } from '../build/resolve.ts';
 import { cafe } from './cafe.ts';
 import { paper } from './paper.ts';
 import { status } from './status.ts';
-const plates: Plates = plateRows;
 export const objects: Record<string, string> = { ...cafe, ...paper, ...status };
 export function illustration(key: string) {
     if (!Object.hasOwn(objects, key)) throw Error('Missing illustration ' + key);
@@ -15,8 +13,9 @@ function reference(key: string) {
     return `<svg viewBox="0 0 120 114" aria-hidden="true"><use href="#art-${key}"/></svg>`;
 }
 export function plate(id: string) {
-    if (plates[id]?.length !== 3) throw Error('Expected three illustrations for ' + id);
-    const parts = plates[id].map(
+    const row = plates[id];
+    if (!row) throw Error('No illustrations for ' + id);
+    const parts = row.map(
         ([key, label]) =>
             `<div>${reference(key)}<span>${label.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</span></div>`,
     );

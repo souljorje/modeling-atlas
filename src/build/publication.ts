@@ -20,6 +20,7 @@ import {
     technologies,
     topics,
 } from './resolve.ts';
+import type { ReferenceEntry } from './resolve.ts';
 import type { Entry, PageData } from './content.ts';
 const read = (p: string) => readFileSync(p, 'utf8');
 const esc = (s: string) =>
@@ -35,30 +36,65 @@ const labs: Record<string, string> = {
     decisions: 'Plan the next round',
     living: 'Reconnect the display',
 };
-interface Row {
-    id: string;
-    name: string;
-    meaning: string;
-    example: string;
-    url?: string;
-}
-function table(rows: Row[], external = false) {
-    const cols = external
-        ? ['Technology', 'Primary modeling scope', 'Scope and limits']
-        : ['Term', 'Meaning', 'Café example'];
-    return `<table class="terms${external ? ' tech-table' : ''}"><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows
+const note = (text?: string, kind = 'term-note') =>
+    text ? ` <span class="${kind}">${esc(text)}</span>` : '';
+function table(rows: Entry[]) {
+    return `<table class="terms"><thead><tr>${['Term', 'Meaning', 'Café example'].map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows
         .map((r) => {
-            const title = external
-                ? r.url
-                    ? `<a class="tech-link" target="_blank" rel="noopener noreferrer" href="${esc(r.url)}">${esc(r.name)}${icon('arrow-up-right')}</a>`
-                    : esc(r.name)
-                : `<button class="inspect">${esc(r.name)}${icon('plus')}</button>`;
-            return `<tr data-entry id="${r.id}">${[title, esc(r.meaning), esc(r.example)].map((v) => `<td>${v}</td>`).join('')}</tr>`;
+            const title = `<button class="inspect">${esc(r.name)}${icon('plus')}</button>`;
+            const meaning = esc(r.meaning) + note(r.clarification) + note(r.depth, 'term-depth');
+            return `<tr data-entry id="${r.id}">${[title, meaning, esc(r.example)].map((v) => `<td>${v}</td>`).join('')}</tr>`;
         })
         .join('')}</tbody></table>`;
 }
+const code = (s: string) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const external = (url: string, label: string) =>
+    `<a class="tech-link" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)}${icon('arrow-up-right')}</a>`;
+const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+// A worked use: text, with code on its own lines between ``` fences.
+const worked = (use: string) =>
+    use
+        .split(/(?:^|\n)```\w*(?:\n|$)/)
+        .map((part, i) =>
+            i % 2 ? `<pre><code>${esc(part)}</code></pre>` : part ? `<p>${code(part)}</p>` : '',
+        )
+        .join('\n');
+// One technology or pattern. The search reads the parts marked with data-search.
+function reference(r: ReferenceEntry) {
+    const rows: [term: string, value: string, search?: string][] = [
+        ['Limits', `<p>${code(r.limits)}</p>`, 'detail'],
+        ['Worked use', r.uses.map(worked).join('\n'), 'detail'],
+        ['Concepts', list(r.conceptLinks.map(link))],
+        ...(r.related.length
+            ? [
+                  [
+                      'Related',
+                      list(r.related.map((e) => `<a href="#${e.id}">${esc(e.name)}</a>`)),
+                  ] as [string, string],
+              ]
+            : []),
+        ['Sources', list(r.links.map((s) => external(s.url, s.title)))],
+    ];
+    return `<article class="ref-entry" data-entry id="${r.id}"><div><h4 data-search="title">${external(r.links[0].url, r.name)}</h4><span class="meta">${esc(r.kind)}</span></div><div><p data-search="description">${code(r.purpose)}</p><details class="reference-details"><summary>Limits, use and sources<span class="sr-only"> for ${esc(r.name)}</span></summary><dl>${rows.map(([term, value, search]) => `<dt>${term}</dt><dd${search ? ` data-search="${search}"` : ''}>${value}</dd>`).join('')}</dl></details></div></article>`;
+}
 function lab(k: string) {
     return `<section class="lab demo" id="shift-${k}" data-lens="${k}"><span class="meta">Café No. 7 · Shared shift</span><h3>${labs[k]}</h3><div class="lab-stock"></div><div class="lab-controls"></div><p role="status" class="lab-note"></p><details class="inspect-state"><summary>Inspect model</summary><div class="snapshot"></div></details><details class="whatif"><summary>What if…</summary><label>Change <select><option value="machine">Toggle the machine</option><option value="sensor">Toggle the milk sensor</option><option value="low">Leave 100 ml of milk</option><option value="Espresso">Make espresso instead</option><option value="refill">Refill both ingredients</option></select></label><p role="status"></p></details><small>Changes follow you through the shared shift. Reset starts a fresh shift. Other exercises run separately.</small></section>`;
+}
+// A passage in Markdown. `### Title {#id}` makes an anchor, and `![Label](diagram:name "Caption")`
+// draws content/diagrams/name.mmd. Readers see it at every reading depth.
+function passage(markdown: string) {
+    const source = markdown
+        .replace(/^### (.+) \{#([a-z0-9-]+)\}$/gm, '<h3 id="$2">$1</h3>\n')
+        .replace(
+            /^!\[([^\]]+)\]\(diagram:([a-z0-9-]+) "([^"]+)"\)$/gm,
+            (_, label: string, name: string, caption: string) =>
+                `<figure class="figure" id="figure-${name}"><div aria-label="Scrollable diagram" class="diagram-surface wide" role="region" tabindex="0">${diagram(name, label)}</div><figcaption class="caption">${esc(caption)}</figcaption><div class="diagram-controls"><span class="scroll-hint">Scroll horizontally to explore</span><button aria-haspopup="dialog" class="icon-button" aria-label="Expand diagram" data-diagram="figure-${name}" type="button"><slot name="icon-expand"></slot></button></div></figure>\n`,
+        );
+    const html = marked
+        .parse(source, { async: false })
+        .replaceAll('<table>', '<div class="table-scroll"><table class="matrix">')
+        .replaceAll('</table>', '</table></div>');
+    return `<div class="passage">${html}</div>`;
 }
 function topic(k: string, guide: boolean) {
     const t = topics[k],
@@ -69,14 +105,23 @@ function topic(k: string, guide: boolean) {
     );
     if (!guide) notes = notes.replace(/<div class="practice-instruction">[\s\S]*?<\/div>/g, '');
     const art = guide && chapterArt.has(k) ? '' : plate(k);
-    let body = art + (labs[k] ? lab(k) : '');
+    // A marker line moves the rest of the passage after the terms of the topic.
+    const [before, after] = (t.passage?.split('<!-- after-terms -->') ?? []).map((part) =>
+        part.trim() ? passage(part.trim()) : '',
+    );
+    let body = (before ?? '') + art + (labs[k] ? lab(k) : '');
     const own = t.entries;
     if (own.length) {
         const reference = table(own);
         if (guide)
             body +=
                 '<dl class="key-concepts">' +
-                t.focus.map((e) => `<dt>${link(e)}</dt><dd>${esc(e.meaning)}</dd>`).join('') +
+                t.focus
+                    .map(
+                        (e) =>
+                            `<dt>${link(e)}</dt><dd>${esc(e.meaning) + note(e.clarification)}</dd>`,
+                    )
+                    .join('') +
                 '</dl>';
         const matches = comparisons.filter((c) => c.entries.some((e) => e.topic === k));
         const compare = matches
@@ -88,13 +133,14 @@ function topic(k: string, guide: boolean) {
         body += guide
             ? notes +
               `<details class="reference-details"><summary>Concept reference · ${own.length} terms</summary>${reference}</details>` +
-              compare
-            : reference + compare + notes;
+              compare +
+              (after ?? '')
+            : reference + compare + (after ?? '') + notes;
     } else {
-        body += notes;
+        body += notes + (after ?? '');
         if (k === 'technology-atlas')
             for (const [name, rows] of technologies)
-                body += `<div class="tech-group"><h3>${esc(name)}</h3>${table(rows, true)}</div>`;
+                body += `<div class="ref-group"><h3>${esc(name)}</h3>${rows.map(reference).join('')}</div>`;
     }
     const title = esc(t.title);
     const dimensions = Object.keys(axes)
@@ -113,7 +159,13 @@ export const stylesheet = (guide: boolean) =>
         .map((k) => read('src/styles/' + k + '.css'))
         .join('\n');
 export function script(guide: boolean) {
-    const data: PageData = { links, otherNames, paths, depth, diagrams: variants(guide) };
+    const data: PageData = {
+        links,
+        otherNames,
+        paths,
+        depth,
+        diagrams: variants(guide),
+    };
     return bundle('src/browser/entries/' + (guide ? 'guide' : 'atlas') + '.ts', data);
 }
 export function render(guide: boolean) {
@@ -158,15 +210,17 @@ export function render(guide: boolean) {
         );
     let html = expand(page + read('src/templates/dialogs.html'));
     const examples = (html.match(/class="[^"]*\bdemo(?: |")/g) || []).length;
+    // A concept that several topics present counts once.
+    const conceptCount = new Set([...entries.values()].map((e) => e.concept)).size;
     html = html
         .replace(
             /<b>\d+<\/b> <span>interactive examples/,
             `<b>${examples}</b> <span>interactive examples`,
         )
-        .replace(/<b>\d+<\/b> <span>concepts/, `<b>${entries.size}</b> <span>concepts`)
+        .replace(/<b>\d+<\/b> <span>concepts/, `<b>${conceptCount}</b> <span>concepts`)
         .replace(/<b>\d+<\/b> <span>topics/, `<b>${order.length}</b> <span>topics`)
         .replace(/\d+ interactive examples/, examples + ' interactive examples')
-        .replace(/\d+ concepts/g, entries.size + ' concepts')
+        .replace(/\d+ concepts/g, conceptCount + ' concepts')
         .replace(/\d+ topics/g, order.length + ' topics');
     assert.equal((html.match(/class="section(?: lesson-topic)?" /g) || []).length, order.length);
     html = sprite(html) + html;

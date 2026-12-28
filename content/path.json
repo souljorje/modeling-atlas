@@ -37,7 +37,7 @@
     },
     {
         "title": "Synthesis",
-        "intro": "Methods, shared principles and a separate reference to the technologies that implement parts of this landscape.",
+        "intro": "Methods, shared principles and a separate reference to the technologies and reusable patterns that put parts of this landscape to work.",
         "topics": ["methodology", "conceptual-map", "technology-atlas"]
     }
 ]

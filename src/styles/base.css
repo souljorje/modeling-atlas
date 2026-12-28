@@ -1794,12 +1794,62 @@ kbd {
 .tech-intro {
     margin-bottom: 22px;
 }
-.tech-group {
+.ref-group {
     margin: 36px 0 44px;
 }
-.tech-group h3 {
+.ref-group > h3 {
     font-size: 23px;
     margin-bottom: 20px;
+}
+.ref-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    column-gap: 24px;
+    padding: 20px 0 6px;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+.ref-entry > * > h4 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+.ref-entry .reference-details {
+    margin-top: 6px;
+    border: 0;
+}
+.ref-entry dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--secondary);
+    margin-top: 14px;
+}
+.ref-entry dd {
+    margin: 4px 0 0;
+}
+.ref-entry dd p + p {
+    margin-top: 8px;
+}
+.ref-entry ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.ref-entry li {
+    padding: 4px 0;
+}
+.ref-entry code {
+    font-size: 0.875em;
+}
+.ref-entry pre code {
+    font-size: inherit;
+}
+.ref-entry dl {
+    margin: 0 0 14px;
+}
+.ref-entry:target {
+    background: var(--soft);
+    box-shadow: 0 0 0 6px var(--soft);
 }
 .tech-link {
     font-weight: 500;
@@ -1808,12 +1858,6 @@ kbd {
     width: 13px;
     height: 13px;
     margin-left: 5px;
-}
-.tech-table th:first-child {
-    width: 24%;
-}
-.tech-table th:nth-child(2) {
-    width: 38%;
 }
 .footer {
     padding: 42px 0 55px;
@@ -1917,7 +1961,7 @@ dialog[open] {
     display: flex;
     gap: 8px;
     padding: 0 24px 18px;
-    overflow: auto;
+    flex-wrap: wrap;
     flex-shrink: 0;
 }
 .search-filters button {
@@ -2372,8 +2416,11 @@ dialog[open] {
         font-size: 11px;
         font-family: var(--font-mono);
     }
-    .tech-table td:last-child::before {
-        content: 'Scope · ';
+    .ref-entry {
+        display: block;
+    }
+    .ref-entry .reference-details {
+        margin-top: 8px;
     }
     .terms tr.flash,
     .terms tr:target {
@@ -2763,7 +2810,8 @@ dialog[open] {
     .terms {
         font-size: 11px;
     }
-    .terms tr {
+    .terms tr,
+    .ref-entry {
         break-inside: avoid;
     }
     .figure,

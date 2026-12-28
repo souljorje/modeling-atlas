@@ -12,6 +12,7 @@ generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-27" }
 
 - **One source, many views.** Both reading experiences and the downloads come from the same content.
 - **One definition for each meaning.** Topics that share a meaning share its definition and keep their own examples. Different meanings of one name stay separate.
+- **Plain words.** A definition is one short sentence for readers who are not technical. Specialist names stay findable.
 - **The example illustrates; it does not define.** The café makes ideas tangible. The intent is that another domain, such as a factory, could be explored without changing what the concepts mean. The site does not offer this today.
 - **Reading order and classification are separate.** Where a topic appears in the text says nothing about what kind of thing it is.
 - **Connections are curated.** Labeled links are editorial choices, not automatic logical conclusions.

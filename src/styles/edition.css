@@ -245,11 +245,11 @@
 html[data-depth='simple'] .concept-panel h3 + p {
     font-size: 20px;
 }
-html[data-depth='simple'] .terms:not(.tech-table) td:nth-child(2),
-html[data-depth='simple'] .terms:not(.tech-table) th:nth-child(2) {
+html[data-depth='simple'] .terms td:nth-child(2),
+html[data-depth='simple'] .terms th:nth-child(2) {
     display: none;
 }
-html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
+html[data-depth='simple'] .terms td:last-child {
     font-size: 16px;
     color: var(--ink);
 }
@@ -297,4 +297,51 @@ html[data-depth='simple'] .terms:not(.tech-table) td:last-child {
     .view-diagram svg[data-layout='narrow'] {
         display: block;
     }
+}
+
+/* Clarification and depth of one placement. */
+.term-note,
+.term-depth {
+    display: block;
+    margin-top: 6px;
+}
+.term-depth {
+    display: none;
+}
+[data-depth='formal'] .term-depth {
+    display: block;
+}
+/* Longer text of a topic, at every reading depth. */
+.passage {
+    max-width: 72ch;
+    margin-top: 34px;
+    overflow-wrap: anywhere;
+}
+.passage h3 {
+    margin: 36px 0 12px;
+}
+.passage h4 {
+    margin: 24px 0 8px;
+}
+.passage ul,
+.passage ol {
+    padding-left: 22px;
+    margin: 16px 0;
+}
+.passage pre,
+.ref-entry pre {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 18px 0;
+    padding: 18px 24px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow-x: auto;
+}
+.passage .table-scroll {
+    margin: 16px 0;
+}
+.passage .table-scroll .matrix {
+    margin-top: 0;
 }

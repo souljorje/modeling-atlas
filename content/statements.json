@@ -1,227 +1,2330 @@
 [
     {
+        "id": "entity-property-property-structural",
         "subject": "entity",
         "type": "property",
         "object": "property-structural"
     },
     {
+        "id": "relationship-connection-entity",
         "subject": "relationship",
         "type": "connection",
         "object": "entity"
     },
     {
+        "id": "identity-distinction-instance",
         "subject": "identity",
         "type": "distinction",
         "object": "instance"
     },
     {
+        "id": "instance-instance-type",
         "subject": "instance",
         "type": "instance",
         "object": "type"
     },
     {
+        "id": "cardinality-constraint-relationship",
         "subject": "cardinality",
         "type": "constraint",
         "object": "relationship"
     },
     {
+        "id": "property-structural-assignment-value-data",
         "subject": "property-structural",
         "type": "assignment",
         "object": "value-data"
     },
     {
+        "id": "ontology-domain-definition-concept",
         "subject": "ontology-domain",
         "type": "definition",
         "object": "concept"
     },
     {
+        "id": "model-conformance-metamodel",
         "subject": "model",
         "type": "conformance",
         "object": "metamodel"
     },
     {
+        "id": "schema-constraint-model",
         "subject": "schema",
         "type": "constraint",
         "object": "model"
     },
     {
+        "id": "precondition-constraint-action",
         "subject": "precondition",
         "type": "constraint",
         "object": "action"
     },
     {
+        "id": "precondition-evaluation-state",
         "subject": "precondition",
         "type": "evaluation",
         "object": "state"
     },
     {
+        "id": "action-output-effect",
         "subject": "action",
         "type": "output",
         "object": "effect"
     },
     {
+        "id": "action-output-event",
         "subject": "action",
         "type": "output",
         "object": "event"
     },
     {
+        "id": "effect-change-state",
         "subject": "effect",
         "type": "change",
         "object": "state"
     },
     {
+        "id": "postcondition-constraint-state",
         "subject": "postcondition",
         "type": "constraint",
         "object": "state"
     },
     {
+        "id": "invariant-constraint-state",
         "subject": "invariant",
         "type": "constraint",
         "object": "state"
     },
     {
+        "id": "invariant-subtype-constraint",
         "subject": "invariant",
         "type": "subtype",
         "object": "constraint"
     },
     {
+        "id": "transition-part-state-machine",
         "subject": "transition",
         "type": "part",
         "object": "state-machine"
     },
     {
+        "id": "event-trigger-transition",
         "subject": "event",
         "type": "trigger",
         "object": "transition"
     },
     {
-        "subject": "event",
+        "id": "event-record-property-timestamp",
+        "subject": "event-record",
         "type": "property",
         "object": "timestamp"
     },
     {
+        "id": "bitemporality-tracking-valid-time",
         "subject": "bitemporality",
         "type": "tracking",
         "object": "valid-time"
     },
     {
+        "id": "bitemporality-tracking-transaction-time",
         "subject": "bitemporality",
         "type": "tracking",
         "object": "transaction-time"
     },
     {
+        "id": "evidence-evidence-claim",
         "subject": "evidence",
         "type": "evidence",
         "object": "claim"
     },
     {
+        "id": "observation-output-evidence",
         "subject": "observation",
         "type": "output",
         "object": "evidence"
     },
     {
+        "id": "provenance-origin-claim",
         "subject": "provenance",
         "type": "origin",
         "object": "claim"
     },
     {
+        "id": "inference-output-claim",
         "subject": "inference",
         "type": "output",
         "object": "claim"
     },
     {
+        "id": "planning-aim-goal",
         "subject": "planning",
         "type": "aim",
         "object": "goal"
     },
     {
+        "id": "planning-selection-action",
         "subject": "planning",
         "type": "selection",
         "object": "action"
     },
     {
+        "id": "validation-check-constraint",
         "subject": "validation",
         "type": "check",
         "object": "constraint"
     },
     {
+        "id": "verification-proof-invariant",
         "subject": "verification",
         "type": "proof",
         "object": "invariant"
     },
     {
+        "id": "simulation-exploration-transition",
         "subject": "simulation",
         "type": "exploration",
         "object": "transition"
     },
     {
+        "id": "execution-realization-action",
         "subject": "execution",
         "type": "realization",
         "object": "action"
     },
     {
+        "id": "projection-derivation-model",
         "subject": "projection",
         "type": "derivation",
         "object": "model"
     },
     {
+        "id": "reconciliation-comparison-desired-state",
         "subject": "reconciliation",
         "type": "comparison",
         "object": "desired-state"
     },
     {
+        "id": "reconciliation-comparison-observed-state",
         "subject": "reconciliation",
         "type": "comparison",
         "object": "observed-state"
     },
     {
+        "id": "digital-twin-input-observation",
         "subject": "digital-twin",
         "type": "input",
         "object": "observation"
     },
     {
+        "id": "living-model-input-observation",
         "subject": "living-model",
         "type": "input",
         "object": "observation"
     },
     {
+        "id": "executable-model-enablement-execution",
         "subject": "executable-model",
         "type": "enablement",
         "object": "execution"
     },
     {
+        "id": "choreography-coordination-process",
         "subject": "choreography",
         "type": "coordination",
         "object": "process"
     },
     {
+        "id": "orchestration-direction-process",
         "subject": "orchestration",
         "type": "direction",
         "object": "process"
     },
     {
+        "id": "simulation-exploration-scenario",
         "subject": "simulation",
         "type": "exploration",
         "object": "scenario"
     },
     {
+        "id": "specification-representation-invariant",
         "subject": "specification",
         "type": "representation",
         "object": "invariant"
     },
     {
-        "subject": "diff",
-        "type": "version-comparison",
-        "object": "model"
-    },
-    {
+        "id": "authority-grant-permission",
         "subject": "authority",
         "type": "grant",
         "object": "permission"
     },
     {
+        "id": "grounding-dependency-evidence",
         "subject": "grounding",
         "type": "dependency",
         "object": "evidence"
+    },
+    {
+        "id": "model-dependency-abstraction",
+        "subject": "model",
+        "type": "dependency",
+        "object": "abstraction"
+    },
+    {
+        "id": "representation-reference-referent",
+        "subject": "representation",
+        "type": "reference",
+        "object": "referent"
+    },
+    {
+        "id": "representation-property-fidelity",
+        "subject": "representation",
+        "type": "property",
+        "object": "fidelity"
+    },
+    {
+        "id": "representation-property-granularity",
+        "subject": "representation",
+        "type": "property",
+        "object": "granularity"
+    },
+    {
+        "id": "emergence-dependency-interaction",
+        "subject": "emergence",
+        "type": "dependency",
+        "object": "interaction"
+    },
+    {
+        "id": "purpose-constraint-abstraction",
+        "subject": "purpose",
+        "type": "constraint",
+        "object": "abstraction"
+    },
+    {
+        "id": "epistemology-study-belief",
+        "subject": "epistemology",
+        "type": "study",
+        "object": "belief"
+    },
+    {
+        "id": "mereology-study-composition",
+        "subject": "mereology",
+        "type": "study",
+        "object": "composition"
+    },
+    {
+        "id": "ontology-philosophical-study-category",
+        "subject": "ontology-philosophical",
+        "type": "study",
+        "object": "category"
+    },
+    {
+        "id": "ontology-domain-questions-ontology-philosophical",
+        "subject": "ontology-domain",
+        "type": "questions",
+        "object": "ontology-philosophical"
+    },
+    {
+        "id": "symbol-subtype-representation",
+        "subject": "symbol",
+        "type": "subtype",
+        "object": "representation"
+    },
+    {
+        "id": "symbol-dependency-interpretation",
+        "subject": "symbol",
+        "type": "dependency",
+        "object": "interpretation"
+    },
+    {
+        "id": "mapping-subtype-correspondence",
+        "subject": "mapping",
+        "type": "subtype",
+        "object": "correspondence"
+    },
+    {
+        "id": "correlation-contrast-causality",
+        "subject": "correlation",
+        "type": "contrast",
+        "object": "causality"
+    },
+    {
+        "id": "system-property-boundary",
+        "subject": "system",
+        "type": "property",
+        "object": "boundary"
+    },
+    {
+        "id": "environment-constraint-system",
+        "subject": "environment",
+        "type": "constraint",
+        "object": "system"
+    },
+    {
+        "id": "subsystem-part-system",
+        "subject": "subsystem",
+        "type": "part",
+        "object": "system"
+    },
+    {
+        "id": "system-of-systems-subtype-system",
+        "subject": "system-of-systems",
+        "type": "subtype",
+        "object": "system"
+    },
+    {
+        "id": "interaction-part-system",
+        "subject": "interaction",
+        "type": "part",
+        "object": "system"
+    },
+    {
+        "id": "interaction-part-mechanism",
+        "subject": "interaction",
+        "type": "part",
+        "object": "mechanism"
+    },
+    {
+        "id": "flow-change-stock",
+        "subject": "flow",
+        "type": "change",
+        "object": "stock"
+    },
+    {
+        "id": "flow-property-throughput",
+        "subject": "flow",
+        "type": "property",
+        "object": "throughput"
+    },
+    {
+        "id": "bottleneck-constraint-throughput",
+        "subject": "bottleneck",
+        "type": "constraint",
+        "object": "throughput"
+    },
+    {
+        "id": "equilibrium-subtype-state",
+        "subject": "equilibrium",
+        "type": "subtype",
+        "object": "state"
+    },
+    {
+        "id": "feedback-part-feedback-loop",
+        "subject": "feedback",
+        "type": "part",
+        "object": "feedback-loop"
+    },
+    {
+        "id": "meta-metamodel-definition-metamodel",
+        "subject": "meta-metamodel",
+        "type": "definition",
+        "object": "metamodel"
+    },
+    {
+        "id": "metamodel-definition-modeling-language",
+        "subject": "metamodel",
+        "type": "definition",
+        "object": "modeling-language"
+    },
+    {
+        "id": "abstract-syntax-part-modeling-language",
+        "subject": "abstract-syntax",
+        "type": "part",
+        "object": "modeling-language"
+    },
+    {
+        "id": "concrete-syntax-part-modeling-language",
+        "subject": "concrete-syntax",
+        "type": "part",
+        "object": "modeling-language"
+    },
+    {
+        "id": "semantics-part-modeling-language",
+        "subject": "semantics",
+        "type": "part",
+        "object": "modeling-language"
+    },
+    {
+        "id": "concrete-syntax-representation-abstract-syntax",
+        "subject": "concrete-syntax",
+        "type": "representation",
+        "object": "abstract-syntax"
+    },
+    {
+        "id": "profile-derivation-modeling-language",
+        "subject": "profile",
+        "type": "derivation",
+        "object": "modeling-language"
+    },
+    {
+        "id": "metalanguage-representation-modeling-language",
+        "subject": "metalanguage",
+        "type": "representation",
+        "object": "modeling-language"
+    },
+    {
+        "id": "validation-check-conformance",
+        "subject": "validation",
+        "type": "check",
+        "object": "conformance"
+    },
+    {
+        "id": "reflective-model-dependency-reflection",
+        "subject": "reflective-model",
+        "type": "dependency",
+        "object": "reflection"
+    },
+    {
+        "id": "attribute-subtype-property-structural",
+        "subject": "attribute",
+        "type": "subtype",
+        "object": "property-structural"
+    },
+    {
+        "id": "association-subtype-relationship",
+        "subject": "association",
+        "type": "subtype",
+        "object": "relationship"
+    },
+    {
+        "id": "composition-subtype-relationship",
+        "subject": "composition",
+        "type": "subtype",
+        "object": "relationship"
+    },
+    {
+        "id": "structural-aggregation-subtype-aggregation",
+        "subject": "structural-aggregation",
+        "type": "subtype",
+        "object": "aggregation"
+    },
+    {
+        "id": "data-aggregation-subtype-aggregation",
+        "subject": "data-aggregation",
+        "type": "subtype",
+        "object": "aggregation"
+    },
+    {
+        "id": "reference-reference-entity",
+        "subject": "reference",
+        "type": "reference",
+        "object": "entity"
+    },
+    {
+        "id": "identifier-subtype-reference",
+        "subject": "identifier",
+        "type": "subtype",
+        "object": "reference"
+    },
+    {
+        "id": "identifier-distinction-entity",
+        "subject": "identifier",
+        "type": "distinction",
+        "object": "entity"
+    },
+    {
+        "id": "role-part-relationship",
+        "subject": "role",
+        "type": "part",
+        "object": "relationship"
+    },
+    {
+        "id": "relationship-property-arity",
+        "subject": "relationship",
+        "type": "property",
+        "object": "arity"
+    },
+    {
+        "id": "population-subtype-collection",
+        "subject": "population",
+        "type": "subtype",
+        "object": "collection"
+    },
+    {
+        "id": "fact-type-connection-role",
+        "subject": "fact-type",
+        "type": "connection",
+        "object": "role"
+    },
+    {
+        "id": "predicate-part-fact-type",
+        "subject": "predicate",
+        "type": "part",
+        "object": "fact-type"
+    },
+    {
+        "id": "population-conformance-fact-type",
+        "subject": "population",
+        "type": "conformance",
+        "object": "fact-type"
+    },
+    {
+        "id": "fact-oriented-modeling-input-fact-type",
+        "subject": "fact-oriented-modeling",
+        "type": "input",
+        "object": "fact-type"
+    },
+    {
+        "id": "datatype-subtype-type",
+        "subject": "datatype",
+        "type": "subtype",
+        "object": "type"
+    },
+    {
+        "id": "enumeration-constraint-value-data",
+        "subject": "enumeration",
+        "type": "constraint",
+        "object": "value-data"
+    },
+    {
+        "id": "specialization-subtype-type",
+        "subject": "specialization",
+        "type": "subtype",
+        "object": "type"
+    },
+    {
+        "id": "generalization-output-type",
+        "subject": "generalization",
+        "type": "output",
+        "object": "type"
+    },
+    {
+        "id": "substitutability-dependency-contract",
+        "subject": "substitutability",
+        "type": "dependency",
+        "object": "contract"
+    },
+    {
+        "id": "taxonomy-connection-category",
+        "subject": "taxonomy",
+        "type": "connection",
+        "object": "category"
+    },
+    {
+        "id": "vocabulary-representation-concept",
+        "subject": "vocabulary",
+        "type": "representation",
+        "object": "concept"
+    },
+    {
+        "id": "predicate-output-proposition",
+        "subject": "predicate",
+        "type": "output",
+        "object": "proposition"
+    },
+    {
+        "id": "axiom-subtype-proposition",
+        "subject": "axiom",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "disjointness-constraint-category",
+        "subject": "disjointness",
+        "type": "constraint",
+        "object": "category"
+    },
+    {
+        "id": "taxonomy-dependency-subsumption",
+        "subject": "taxonomy",
+        "type": "dependency",
+        "object": "subsumption"
+    },
+    {
+        "id": "namespace-distinction-identifier",
+        "subject": "namespace",
+        "type": "distinction",
+        "object": "identifier"
+    },
+    {
+        "id": "extension-derivation-intension",
+        "subject": "extension",
+        "type": "derivation",
+        "object": "intension"
+    },
+    {
+        "id": "denotation-dependency-interpretation",
+        "subject": "denotation",
+        "type": "dependency",
+        "object": "interpretation"
+    },
+    {
+        "id": "assertion-subtype-proposition",
+        "subject": "assertion",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "requiredness-subtype-constraint",
+        "subject": "requiredness",
+        "type": "subtype",
+        "object": "constraint"
+    },
+    {
+        "id": "mandatory-participation-subtype-requiredness",
+        "subject": "mandatory-participation",
+        "type": "subtype",
+        "object": "requiredness"
+    },
+    {
+        "id": "uniqueness-subtype-constraint",
+        "subject": "uniqueness",
+        "type": "subtype",
+        "object": "constraint"
+    },
+    {
+        "id": "referential-integrity-subtype-constraint",
+        "subject": "referential-integrity",
+        "type": "subtype",
+        "object": "constraint"
+    },
+    {
+        "id": "range-constraint-value-data",
+        "subject": "range",
+        "type": "constraint",
+        "object": "value-data"
+    },
+    {
+        "id": "pattern-constraint-value-data",
+        "subject": "pattern",
+        "type": "constraint",
+        "object": "value-data"
+    },
+    {
+        "id": "cardinality-constraint-subtype-constraint",
+        "subject": "cardinality-constraint",
+        "type": "subtype",
+        "object": "constraint"
+    },
+    {
+        "id": "cardinality-constraint-constraint-cardinality",
+        "subject": "cardinality-constraint",
+        "type": "constraint",
+        "object": "cardinality"
+    },
+    {
+        "id": "expression-part-formula",
+        "subject": "expression",
+        "type": "part",
+        "object": "formula"
+    },
+    {
+        "id": "formula-representation-constraint",
+        "subject": "formula",
+        "type": "representation",
+        "object": "constraint"
+    },
+    {
+        "id": "integrity-rule-constraint-state",
+        "subject": "integrity-rule",
+        "type": "constraint",
+        "object": "state"
+    },
+    {
+        "id": "derivation-rule-output-proposition",
+        "subject": "derivation-rule",
+        "type": "output",
+        "object": "proposition"
+    },
+    {
+        "id": "classification-input-classification-rule",
+        "subject": "classification",
+        "type": "input",
+        "object": "classification-rule"
+    },
+    {
+        "id": "decision-rule-selection-action",
+        "subject": "decision-rule",
+        "type": "selection",
+        "object": "action"
+    },
+    {
+        "id": "production-rule-trigger-action",
+        "subject": "production-rule",
+        "type": "trigger",
+        "object": "action"
+    },
+    {
+        "id": "default-subtype-value-data",
+        "subject": "default",
+        "type": "subtype",
+        "object": "value-data"
+    },
+    {
+        "id": "exception-constraint-policy",
+        "subject": "exception",
+        "type": "constraint",
+        "object": "policy"
+    },
+    {
+        "id": "actor-realization-action",
+        "subject": "actor",
+        "type": "realization",
+        "object": "action"
+    },
+    {
+        "id": "agent-subtype-actor",
+        "subject": "agent",
+        "type": "subtype",
+        "object": "actor"
+    },
+    {
+        "id": "command-trigger-action",
+        "subject": "command",
+        "type": "trigger",
+        "object": "action"
+    },
+    {
+        "id": "parameter-assignment-argument-input",
+        "subject": "parameter",
+        "type": "assignment",
+        "object": "argument-input"
+    },
+    {
+        "id": "guard-constraint-transition",
+        "subject": "guard",
+        "type": "constraint",
+        "object": "transition"
+    },
+    {
+        "id": "guard-constraint-branch",
+        "subject": "guard",
+        "type": "constraint",
+        "object": "branch"
+    },
+    {
+        "id": "side-effect-subtype-effect",
+        "subject": "side-effect",
+        "type": "subtype",
+        "object": "effect"
+    },
+    {
+        "id": "action-output-outcome",
+        "subject": "action",
+        "type": "output",
+        "object": "outcome"
+    },
+    {
+        "id": "action-property-failure-mode",
+        "subject": "action",
+        "type": "property",
+        "object": "failure-mode"
+    },
+    {
+        "id": "compensation-subtype-action",
+        "subject": "compensation",
+        "type": "subtype",
+        "object": "action"
+    },
+    {
+        "id": "intervention-subtype-action",
+        "subject": "intervention",
+        "type": "subtype",
+        "object": "action"
+    },
+    {
+        "id": "contract-constraint-action",
+        "subject": "contract",
+        "type": "constraint",
+        "object": "action"
+    },
+    {
+        "id": "atomicity-constraint-effect",
+        "subject": "atomicity",
+        "type": "constraint",
+        "object": "effect"
+    },
+    {
+        "id": "idempotence-constraint-effect",
+        "subject": "idempotence",
+        "type": "constraint",
+        "object": "effect"
+    },
+    {
+        "id": "precondition-subtype-condition",
+        "subject": "precondition",
+        "type": "subtype",
+        "object": "condition"
+    },
+    {
+        "id": "postcondition-subtype-condition",
+        "subject": "postcondition",
+        "type": "subtype",
+        "object": "condition"
+    },
+    {
+        "id": "guard-subtype-condition",
+        "subject": "guard",
+        "type": "subtype",
+        "object": "condition"
+    },
+    {
+        "id": "state-variable-subtype-property-structural",
+        "subject": "state-variable",
+        "type": "subtype",
+        "object": "property-structural"
+    },
+    {
+        "id": "initial-state-subtype-state",
+        "subject": "initial-state",
+        "type": "subtype",
+        "object": "state"
+    },
+    {
+        "id": "terminal-state-subtype-state",
+        "subject": "terminal-state",
+        "type": "subtype",
+        "object": "state"
+    },
+    {
+        "id": "snapshot-tracking-state",
+        "subject": "snapshot",
+        "type": "tracking",
+        "object": "state"
+    },
+    {
+        "id": "transition-change-state",
+        "subject": "transition",
+        "type": "change",
+        "object": "state"
+    },
+    {
+        "id": "state-part-state-machine",
+        "subject": "state",
+        "type": "part",
+        "object": "state-machine"
+    },
+    {
+        "id": "state-machine-representation-lifecycle",
+        "subject": "state-machine",
+        "type": "representation",
+        "object": "lifecycle"
+    },
+    {
+        "id": "history-tracking-state",
+        "subject": "history",
+        "type": "tracking",
+        "object": "state"
+    },
+    {
+        "id": "event-record-part-history",
+        "subject": "event-record",
+        "type": "part",
+        "object": "history"
+    },
+    {
+        "id": "event-record-tracking-event",
+        "subject": "event-record",
+        "type": "tracking",
+        "object": "event"
+    },
+    {
+        "id": "validity-interval-property-duration",
+        "subject": "validity-interval",
+        "type": "property",
+        "object": "duration"
+    },
+    {
+        "id": "valid-time-contrast-transaction-time",
+        "subject": "valid-time",
+        "type": "contrast",
+        "object": "transaction-time"
+    },
+    {
+        "id": "event-sourcing-input-event-record",
+        "subject": "event-sourcing",
+        "type": "input",
+        "object": "event-record"
+    },
+    {
+        "id": "temporal-constraint-subtype-constraint",
+        "subject": "temporal-constraint",
+        "type": "subtype",
+        "object": "constraint"
+    },
+    {
+        "id": "temporal-constraint-constraint-sequence",
+        "subject": "temporal-constraint",
+        "type": "constraint",
+        "object": "sequence"
+    },
+    {
+        "id": "trace-tracking-event",
+        "subject": "trace",
+        "type": "tracking",
+        "object": "event"
+    },
+    {
+        "id": "fact-subtype-proposition",
+        "subject": "fact",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "claim-subtype-proposition",
+        "subject": "claim",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "hypothesis-subtype-proposition",
+        "subject": "hypothesis",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "belief-subtype-proposition",
+        "subject": "belief",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "observation-output-observation-result",
+        "subject": "observation",
+        "type": "output",
+        "object": "observation-result"
+    },
+    {
+        "id": "attribution-part-provenance",
+        "subject": "attribution",
+        "type": "part",
+        "object": "provenance"
+    },
+    {
+        "id": "belief-property-confidence",
+        "subject": "belief",
+        "type": "property",
+        "object": "confidence"
+    },
+    {
+        "id": "stochastic-model-representation-uncertainty",
+        "subject": "stochastic-model",
+        "type": "representation",
+        "object": "uncertainty"
+    },
+    {
+        "id": "abduction-output-hypothesis",
+        "subject": "abduction",
+        "type": "output",
+        "object": "hypothesis"
+    },
+    {
+        "id": "consistency-checking-detection-contradiction",
+        "subject": "consistency-checking",
+        "type": "detection",
+        "object": "contradiction"
+    },
+    {
+        "id": "truth-maintenance-change-belief",
+        "subject": "truth-maintenance",
+        "type": "change",
+        "object": "belief"
+    },
+    {
+        "id": "truth-maintenance-output-retraction",
+        "subject": "truth-maintenance",
+        "type": "output",
+        "object": "retraction"
+    },
+    {
+        "id": "objective-subtype-goal",
+        "subject": "objective",
+        "type": "subtype",
+        "object": "goal"
+    },
+    {
+        "id": "requirement-constraint-realization",
+        "subject": "requirement",
+        "type": "constraint",
+        "object": "realization"
+    },
+    {
+        "id": "acceptance-criterion-check-requirement",
+        "subject": "acceptance-criterion",
+        "type": "check",
+        "object": "requirement"
+    },
+    {
+        "id": "decision-making-input-value-guiding",
+        "subject": "decision-making",
+        "type": "input",
+        "object": "value-guiding"
+    },
+    {
+        "id": "preference-contrast-requirement",
+        "subject": "preference",
+        "type": "contrast",
+        "object": "requirement"
+    },
+    {
+        "id": "utility-representation-preference",
+        "subject": "utility",
+        "type": "representation",
+        "object": "preference"
+    },
+    {
+        "id": "scheduling-input-priority",
+        "subject": "scheduling",
+        "type": "input",
+        "object": "priority"
+    },
+    {
+        "id": "action-property-cost",
+        "subject": "action",
+        "type": "property",
+        "object": "cost"
+    },
+    {
+        "id": "scenario-analysis-exploration-risk",
+        "subject": "scenario-analysis",
+        "type": "exploration",
+        "object": "risk"
+    },
+    {
+        "id": "strategy-aim-goal",
+        "subject": "strategy",
+        "type": "aim",
+        "object": "goal"
+    },
+    {
+        "id": "action-part-plan",
+        "subject": "action",
+        "type": "part",
+        "object": "plan"
+    },
+    {
+        "id": "planning-output-plan",
+        "subject": "planning",
+        "type": "output",
+        "object": "plan"
+    },
+    {
+        "id": "policy-enforcement-dependency-policy",
+        "subject": "policy-enforcement",
+        "type": "dependency",
+        "object": "policy"
+    },
+    {
+        "id": "decision-policy-subtype-policy",
+        "subject": "decision-policy",
+        "type": "subtype",
+        "object": "policy"
+    },
+    {
+        "id": "obligation-constraint-actor",
+        "subject": "obligation",
+        "type": "constraint",
+        "object": "actor"
+    },
+    {
+        "id": "prohibition-constraint-action",
+        "subject": "prohibition",
+        "type": "constraint",
+        "object": "action"
+    },
+    {
+        "id": "permission-contrast-prohibition",
+        "subject": "permission",
+        "type": "contrast",
+        "object": "prohibition"
+    },
+    {
+        "id": "traversal-input-relationship",
+        "subject": "traversal",
+        "type": "input",
+        "object": "relationship"
+    },
+    {
+        "id": "semantic-retrieval-subtype-search",
+        "subject": "semantic-retrieval",
+        "type": "subtype",
+        "object": "search"
+    },
+    {
+        "id": "pattern-matching-input-pattern",
+        "subject": "pattern-matching",
+        "type": "input",
+        "object": "pattern"
+    },
+    {
+        "id": "classification-input-category",
+        "subject": "classification",
+        "type": "input",
+        "object": "category"
+    },
+    {
+        "id": "dependency-analysis-input-dependency",
+        "subject": "dependency-analysis",
+        "type": "input",
+        "object": "dependency"
+    },
+    {
+        "id": "impact-analysis-exploration-candidate-change",
+        "subject": "impact-analysis",
+        "type": "exploration",
+        "object": "candidate-change"
+    },
+    {
+        "id": "explanation-input-derivation",
+        "subject": "explanation",
+        "type": "input",
+        "object": "derivation"
+    },
+    {
+        "id": "deduction-application-derivation-rule",
+        "subject": "deduction",
+        "type": "application",
+        "object": "derivation-rule"
+    },
+    {
+        "id": "deduction-subtype-inference",
+        "subject": "deduction",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "induction-subtype-inference",
+        "subject": "induction",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "abduction-subtype-inference",
+        "subject": "abduction",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "deduction-dependency-entailment",
+        "subject": "deduction",
+        "type": "dependency",
+        "object": "entailment"
+    },
+    {
+        "id": "deduction-input-premise",
+        "subject": "deduction",
+        "type": "input",
+        "object": "premise"
+    },
+    {
+        "id": "simulation-output-prediction",
+        "subject": "simulation",
+        "type": "output",
+        "object": "prediction"
+    },
+    {
+        "id": "constraint-solving-input-constraint",
+        "subject": "constraint-solving",
+        "type": "input",
+        "object": "constraint"
+    },
+    {
+        "id": "constraint-solving-output-feasible-solution",
+        "subject": "constraint-solving",
+        "type": "output",
+        "object": "feasible-solution"
+    },
+    {
+        "id": "satisfiability-checking-check-satisfiability",
+        "subject": "satisfiability-checking",
+        "type": "check",
+        "object": "satisfiability"
+    },
+    {
+        "id": "knowledge-extraction-subtype-extraction",
+        "subject": "knowledge-extraction",
+        "type": "subtype",
+        "object": "extraction"
+    },
+    {
+        "id": "ontology-learning-output-concept",
+        "subject": "ontology-learning",
+        "type": "output",
+        "object": "concept"
+    },
+    {
+        "id": "knowledge-fusion-input-claim",
+        "subject": "knowledge-fusion",
+        "type": "input",
+        "object": "claim"
+    },
+    {
+        "id": "parsing-input-concrete-syntax",
+        "subject": "parsing",
+        "type": "input",
+        "object": "concrete-syntax"
+    },
+    {
+        "id": "parsing-output-abstract-syntax",
+        "subject": "parsing",
+        "type": "output",
+        "object": "abstract-syntax"
+    },
+    {
+        "id": "type-checking-subtype-validation",
+        "subject": "type-checking",
+        "type": "subtype",
+        "object": "validation"
+    },
+    {
+        "id": "type-checking-check-type",
+        "subject": "type-checking",
+        "type": "check",
+        "object": "type"
+    },
+    {
+        "id": "testing-detection-failure-mode",
+        "subject": "testing",
+        "type": "detection",
+        "object": "failure-mode"
+    },
+    {
+        "id": "theorem-proving-output-proof",
+        "subject": "theorem-proving",
+        "type": "output",
+        "object": "proof"
+    },
+    {
+        "id": "decision-making-selection-action",
+        "subject": "decision-making",
+        "type": "selection",
+        "object": "action"
+    },
+    {
+        "id": "monitoring-input-observation",
+        "subject": "monitoring",
+        "type": "input",
+        "object": "observation"
+    },
+    {
+        "id": "monitoring-detection-drift",
+        "subject": "monitoring",
+        "type": "detection",
+        "object": "drift"
+    },
+    {
+        "id": "adaptation-input-feedback",
+        "subject": "adaptation",
+        "type": "input",
+        "object": "feedback"
+    },
+    {
+        "id": "code-generation-subtype-generation",
+        "subject": "code-generation",
+        "type": "subtype",
+        "object": "generation"
+    },
+    {
+        "id": "comparison-output-diff",
+        "subject": "comparison",
+        "type": "output",
+        "object": "diff"
+    },
+    {
+        "id": "structural-diff-subtype-diff",
+        "subject": "structural-diff",
+        "type": "subtype",
+        "object": "diff"
+    },
+    {
+        "id": "semantic-diff-subtype-comparison",
+        "subject": "semantic-diff",
+        "type": "subtype",
+        "object": "comparison"
+    },
+    {
+        "id": "model-merging-subtype-merge",
+        "subject": "model-merging",
+        "type": "subtype",
+        "object": "merge"
+    },
+    {
+        "id": "conflict-resolution-part-merge",
+        "subject": "conflict-resolution",
+        "type": "part",
+        "object": "merge"
+    },
+    {
+        "id": "mapping-application-application-mapping",
+        "subject": "mapping-application",
+        "type": "application",
+        "object": "mapping"
+    },
+    {
+        "id": "projection-operation-output-projection",
+        "subject": "projection-operation",
+        "type": "output",
+        "object": "projection"
+    },
+    {
+        "id": "projection-operation-subtype-transformation",
+        "subject": "projection-operation",
+        "type": "subtype",
+        "object": "transformation"
+    },
+    {
+        "id": "normalization-subtype-transformation",
+        "subject": "normalization",
+        "type": "subtype",
+        "object": "transformation"
+    },
+    {
+        "id": "migration-subtype-transformation",
+        "subject": "migration",
+        "type": "subtype",
+        "object": "transformation"
+    },
+    {
+        "id": "serialization-subtype-transformation",
+        "subject": "serialization",
+        "type": "subtype",
+        "object": "transformation"
+    },
+    {
+        "id": "deserialization-contrast-serialization",
+        "subject": "deserialization",
+        "type": "contrast",
+        "object": "serialization"
+    },
+    {
+        "id": "query-evaluation-answer-query",
+        "subject": "query-evaluation",
+        "type": "answer",
+        "object": "query"
+    },
+    {
+        "id": "structured-query-subtype-query",
+        "subject": "structured-query",
+        "type": "subtype",
+        "object": "query"
+    },
+    {
+        "id": "planning-answer-planning-problem",
+        "subject": "planning",
+        "type": "answer",
+        "object": "planning-problem"
+    },
+    {
+        "id": "plan-search-part-planning",
+        "subject": "plan-search",
+        "type": "part",
+        "object": "planning"
+    },
+    {
+        "id": "optimization-selection-feasible-solution",
+        "subject": "optimization",
+        "type": "selection",
+        "object": "feasible-solution"
+    },
+    {
+        "id": "optimization-input-objective-function",
+        "subject": "optimization",
+        "type": "input",
+        "object": "objective-function"
+    },
+    {
+        "id": "sensitivity-analysis-exploration-scenario",
+        "subject": "sensitivity-analysis",
+        "type": "exploration",
+        "object": "scenario"
+    },
+    {
+        "id": "scenario-analysis-exploration-scenario",
+        "subject": "scenario-analysis",
+        "type": "exploration",
+        "object": "scenario"
+    },
+    {
+        "id": "formal-syntax-constraint-expression",
+        "subject": "formal-syntax",
+        "type": "constraint",
+        "object": "expression"
+    },
+    {
+        "id": "formal-semantics-definition-expression",
+        "subject": "formal-semantics",
+        "type": "definition",
+        "object": "expression"
+    },
+    {
+        "id": "specification-representation-property-verification",
+        "subject": "specification",
+        "type": "representation",
+        "object": "property-verification"
+    },
+    {
+        "id": "safety-subtype-property-verification",
+        "subject": "safety",
+        "type": "subtype",
+        "object": "property-verification"
+    },
+    {
+        "id": "liveness-subtype-property-verification",
+        "subject": "liveness",
+        "type": "subtype",
+        "object": "property-verification"
+    },
+    {
+        "id": "reachability-subtype-property-verification",
+        "subject": "reachability",
+        "type": "subtype",
+        "object": "property-verification"
+    },
+    {
+        "id": "temporal-logic-representation-temporal-constraint",
+        "subject": "temporal-logic",
+        "type": "representation",
+        "object": "temporal-constraint"
+    },
+    {
+        "id": "model-checking-check-property-verification",
+        "subject": "model-checking",
+        "type": "check",
+        "object": "property-verification"
+    },
+    {
+        "id": "model-checking-output-counterexample",
+        "subject": "model-checking",
+        "type": "output",
+        "object": "counterexample"
+    },
+    {
+        "id": "proof-obligation-subtype-proposition",
+        "subject": "proof-obligation",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "refinement-subtype-transformation",
+        "subject": "refinement",
+        "type": "subtype",
+        "object": "transformation"
+    },
+    {
+        "id": "testing-check-implementation-conformance",
+        "subject": "testing",
+        "type": "check",
+        "object": "implementation-conformance"
+    },
+    {
+        "id": "loop-invariant-proof-partial-correctness",
+        "subject": "loop-invariant",
+        "type": "proof",
+        "object": "partial-correctness"
+    },
+    {
+        "id": "loop-variant-proof-termination",
+        "subject": "loop-variant",
+        "type": "proof",
+        "object": "termination"
+    },
+    {
+        "id": "partial-correctness-part-total-correctness",
+        "subject": "partial-correctness",
+        "type": "part",
+        "object": "total-correctness"
+    },
+    {
+        "id": "termination-part-total-correctness",
+        "subject": "termination",
+        "type": "part",
+        "object": "total-correctness"
+    },
+    {
+        "id": "termination-subtype-liveness",
+        "subject": "termination",
+        "type": "subtype",
+        "object": "liveness"
+    },
+    {
+        "id": "total-correctness-subtype-property-verification",
+        "subject": "total-correctness",
+        "type": "subtype",
+        "object": "property-verification"
+    },
+    {
+        "id": "loop-dependency-condition",
+        "subject": "loop",
+        "type": "dependency",
+        "object": "condition"
+    },
+    {
+        "id": "workflow-subtype-process",
+        "subject": "workflow",
+        "type": "subtype",
+        "object": "process"
+    },
+    {
+        "id": "task-part-workflow",
+        "subject": "task",
+        "type": "part",
+        "object": "workflow"
+    },
+    {
+        "id": "actor-realization-procedure",
+        "subject": "actor",
+        "type": "realization",
+        "object": "procedure"
+    },
+    {
+        "id": "protocol-constraint-interaction",
+        "subject": "protocol",
+        "type": "constraint",
+        "object": "interaction"
+    },
+    {
+        "id": "synchronization-constraint-concurrency",
+        "subject": "synchronization",
+        "type": "constraint",
+        "object": "concurrency"
+    },
+    {
+        "id": "handoff-change-responsibility",
+        "subject": "handoff",
+        "type": "change",
+        "object": "responsibility"
+    },
+    {
+        "id": "deadlock-subtype-failure-mode",
+        "subject": "deadlock",
+        "type": "subtype",
+        "object": "failure-mode"
+    },
+    {
+        "id": "service-subtype-capability",
+        "subject": "service",
+        "type": "subtype",
+        "object": "capability"
+    },
+    {
+        "id": "service-dependency-interface",
+        "subject": "service",
+        "type": "dependency",
+        "object": "interface"
+    },
+    {
+        "id": "realization-fulfillment-capability",
+        "subject": "realization",
+        "type": "fulfillment",
+        "object": "capability"
+    },
+    {
+        "id": "functional-decomposition-input-function",
+        "subject": "functional-decomposition",
+        "type": "input",
+        "object": "function"
+    },
+    {
+        "id": "capability-composition-input-capability",
+        "subject": "capability-composition",
+        "type": "input",
+        "object": "capability"
+    },
+    {
+        "id": "allocation-grant-responsibility",
+        "subject": "allocation",
+        "type": "grant",
+        "object": "responsibility"
+    },
+    {
+        "id": "competence-enablement-capability",
+        "subject": "competence",
+        "type": "enablement",
+        "object": "capability"
+    },
+    {
+        "id": "capability-property-availability",
+        "subject": "capability",
+        "type": "property",
+        "object": "availability"
+    },
+    {
+        "id": "executor-property-capacity",
+        "subject": "executor",
+        "type": "property",
+        "object": "capacity"
+    },
+    {
+        "id": "task-input-resource",
+        "subject": "task",
+        "type": "input",
+        "object": "resource"
+    },
+    {
+        "id": "scheduling-input-resource",
+        "subject": "scheduling",
+        "type": "input",
+        "object": "resource"
+    },
+    {
+        "id": "deterministic-model-subtype-model",
+        "subject": "deterministic-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "stochastic-model-subtype-model",
+        "subject": "stochastic-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "deterministic-model-contrast-stochastic-model",
+        "subject": "deterministic-model",
+        "type": "contrast",
+        "object": "stochastic-model"
+    },
+    {
+        "id": "closed-world-assumption-subtype-assumption",
+        "subject": "closed-world-assumption",
+        "type": "subtype",
+        "object": "assumption"
+    },
+    {
+        "id": "open-world-assumption-subtype-assumption",
+        "subject": "open-world-assumption",
+        "type": "subtype",
+        "object": "assumption"
+    },
+    {
+        "id": "open-world-assumption-contrast-closed-world-assumption",
+        "subject": "open-world-assumption",
+        "type": "contrast",
+        "object": "closed-world-assumption"
+    },
+    {
+        "id": "monotonic-reasoning-subtype-inference",
+        "subject": "monotonic-reasoning",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "non-monotonic-reasoning-subtype-inference",
+        "subject": "non-monotonic-reasoning",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "monotonic-reasoning-contrast-non-monotonic-reasoning",
+        "subject": "monotonic-reasoning",
+        "type": "contrast",
+        "object": "non-monotonic-reasoning"
+    },
+    {
+        "id": "probabilistic-reasoning-subtype-inference",
+        "subject": "probabilistic-reasoning",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "fuzzy-logic-subtype-inference",
+        "subject": "fuzzy-logic",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "paraconsistent-reasoning-subtype-inference",
+        "subject": "paraconsistent-reasoning",
+        "type": "subtype",
+        "object": "inference"
+    },
+    {
+        "id": "soundness-constraint-inference",
+        "subject": "soundness",
+        "type": "constraint",
+        "object": "inference"
+    },
+    {
+        "id": "completeness-constraint-inference",
+        "subject": "completeness",
+        "type": "constraint",
+        "object": "inference"
+    },
+    {
+        "id": "premise-subtype-proposition",
+        "subject": "premise",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "quantifier-part-formula",
+        "subject": "quantifier",
+        "type": "part",
+        "object": "formula"
+    },
+    {
+        "id": "necessary-condition-subtype-condition",
+        "subject": "necessary-condition",
+        "type": "subtype",
+        "object": "condition"
+    },
+    {
+        "id": "sufficient-condition-subtype-condition",
+        "subject": "sufficient-condition",
+        "type": "subtype",
+        "object": "condition"
+    },
+    {
+        "id": "necessary-condition-contrast-sufficient-condition",
+        "subject": "necessary-condition",
+        "type": "contrast",
+        "object": "sufficient-condition"
+    },
+    {
+        "id": "counterfactual-subtype-proposition",
+        "subject": "counterfactual",
+        "type": "subtype",
+        "object": "proposition"
+    },
+    {
+        "id": "abstract-model-subtype-model",
+        "subject": "abstract-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "canonical-model-subtype-model",
+        "subject": "canonical-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "projection-subtype-view",
+        "subject": "projection",
+        "type": "subtype",
+        "object": "view"
+    },
+    {
+        "id": "viewpoint-definition-view",
+        "subject": "viewpoint",
+        "type": "definition",
+        "object": "view"
+    },
+    {
+        "id": "reverse-engineering-output-abstract-model",
+        "subject": "reverse-engineering",
+        "type": "output",
+        "object": "abstract-model"
+    },
+    {
+        "id": "round-trip-engineering-subtype-synchronization",
+        "subject": "round-trip-engineering",
+        "type": "subtype",
+        "object": "synchronization"
+    },
+    {
+        "id": "model-composition-input-model",
+        "subject": "model-composition",
+        "type": "input",
+        "object": "model"
+    },
+    {
+        "id": "semantic-alignment-enablement-model-composition",
+        "subject": "semantic-alignment",
+        "type": "enablement",
+        "object": "model-composition"
+    },
+    {
+        "id": "abstract-model-property-implementation-independence",
+        "subject": "abstract-model",
+        "type": "property",
+        "object": "implementation-independence"
+    },
+    {
+        "id": "interoperability-subtype-compatibility",
+        "subject": "interoperability",
+        "type": "subtype",
+        "object": "compatibility"
+    },
+    {
+        "id": "version-compatibility-subtype-compatibility",
+        "subject": "version-compatibility",
+        "type": "subtype",
+        "object": "compatibility"
+    },
+    {
+        "id": "syntactic-compatibility-subtype-compatibility",
+        "subject": "syntactic-compatibility",
+        "type": "subtype",
+        "object": "compatibility"
+    },
+    {
+        "id": "semantic-alignment-output-correspondence",
+        "subject": "semantic-alignment",
+        "type": "output",
+        "object": "correspondence"
+    },
+    {
+        "id": "semantic-equivalence-subtype-equivalence",
+        "subject": "semantic-equivalence",
+        "type": "subtype",
+        "object": "equivalence"
+    },
+    {
+        "id": "implementation-independence-enablement-portability",
+        "subject": "implementation-independence",
+        "type": "enablement",
+        "object": "portability"
+    },
+    {
+        "id": "transformation-output-mapping-loss",
+        "subject": "transformation",
+        "type": "output",
+        "object": "mapping-loss"
+    },
+    {
+        "id": "stable-identifier-subtype-identifier",
+        "subject": "stable-identifier",
+        "type": "subtype",
+        "object": "identifier"
+    },
+    {
+        "id": "adapter-enablement-compatibility",
+        "subject": "adapter",
+        "type": "enablement",
+        "object": "compatibility"
+    },
+    {
+        "id": "versioning-tracking-revision",
+        "subject": "versioning",
+        "type": "tracking",
+        "object": "revision"
+    },
+    {
+        "id": "patch-output-revision",
+        "subject": "patch",
+        "type": "output",
+        "object": "revision"
+    },
+    {
+        "id": "schema-evolution-change-schema",
+        "subject": "schema-evolution",
+        "type": "change",
+        "object": "schema"
+    },
+    {
+        "id": "ontology-evolution-change-ontology-domain",
+        "subject": "ontology-evolution",
+        "type": "change",
+        "object": "ontology-domain"
+    },
+    {
+        "id": "metamodel-evolution-change-metamodel",
+        "subject": "metamodel-evolution",
+        "type": "change",
+        "object": "metamodel"
+    },
+    {
+        "id": "self-modeling-output-model",
+        "subject": "self-modeling",
+        "type": "output",
+        "object": "model"
+    },
+    {
+        "id": "controlled-evolution-constraint-self-modification",
+        "subject": "controlled-evolution",
+        "type": "constraint",
+        "object": "self-modification"
+    },
+    {
+        "id": "self-evolving-model-dependency-self-modification",
+        "subject": "self-evolving-model",
+        "type": "dependency",
+        "object": "self-modification"
+    },
+    {
+        "id": "ownership-subtype-responsibility",
+        "subject": "ownership",
+        "type": "subtype",
+        "object": "responsibility"
+    },
+    {
+        "id": "delegation-grant-authority",
+        "subject": "delegation",
+        "type": "grant",
+        "object": "authority"
+    },
+    {
+        "id": "approval-dependency-authority",
+        "subject": "approval",
+        "type": "dependency",
+        "object": "authority"
+    },
+    {
+        "id": "separation-of-duties-constraint-role",
+        "subject": "separation-of-duties",
+        "type": "constraint",
+        "object": "role"
+    },
+    {
+        "id": "accountability-dependency-responsibility",
+        "subject": "accountability",
+        "type": "dependency",
+        "object": "responsibility"
+    },
+    {
+        "id": "audit-trail-tracking-action",
+        "subject": "audit-trail",
+        "type": "tracking",
+        "object": "action"
+    },
+    {
+        "id": "controlled-evolution-dependency-approval",
+        "subject": "controlled-evolution",
+        "type": "dependency",
+        "object": "approval"
+    },
+    {
+        "id": "digital-thread-enablement-traceability",
+        "subject": "digital-thread",
+        "type": "enablement",
+        "object": "traceability"
+    },
+    {
+        "id": "executor-realization-action",
+        "subject": "executor",
+        "type": "realization",
+        "object": "action"
+    },
+    {
+        "id": "interpreter-realization-action",
+        "subject": "interpreter",
+        "type": "realization",
+        "object": "action"
+    },
+    {
+        "id": "compiler-realization-transformation",
+        "subject": "compiler",
+        "type": "realization",
+        "object": "transformation"
+    },
+    {
+        "id": "binding-connection-executor",
+        "subject": "binding",
+        "type": "connection",
+        "object": "executor"
+    },
+    {
+        "id": "tool-binding-subtype-binding",
+        "subject": "tool-binding",
+        "type": "subtype",
+        "object": "binding"
+    },
+    {
+        "id": "execution-semantics-definition-execution",
+        "subject": "execution-semantics",
+        "type": "definition",
+        "object": "execution"
+    },
+    {
+        "id": "actuator-output-effect",
+        "subject": "actuator",
+        "type": "output",
+        "object": "effect"
+    },
+    {
+        "id": "sensor-realization-observation",
+        "subject": "sensor",
+        "type": "realization",
+        "object": "observation"
+    },
+    {
+        "id": "controller-realization-reconciliation-loop",
+        "subject": "controller",
+        "type": "realization",
+        "object": "reconciliation-loop"
+    },
+    {
+        "id": "reconciliation-loop-aim-desired-state",
+        "subject": "reconciliation-loop",
+        "type": "aim",
+        "object": "desired-state"
+    },
+    {
+        "id": "desired-state-contrast-observed-state",
+        "subject": "desired-state",
+        "type": "contrast",
+        "object": "observed-state"
+    },
+    {
+        "id": "observed-state-derivation-observation",
+        "subject": "observed-state",
+        "type": "derivation",
+        "object": "observation"
+    },
+    {
+        "id": "reconciliation-loop-subtype-feedback-loop",
+        "subject": "reconciliation-loop",
+        "type": "subtype",
+        "object": "feedback-loop"
+    },
+    {
+        "id": "human-execution-subtype-execution",
+        "subject": "human-execution",
+        "type": "subtype",
+        "object": "execution"
+    },
+    {
+        "id": "agentic-realization-subtype-realization",
+        "subject": "agentic-realization",
+        "type": "subtype",
+        "object": "realization"
+    },
+    {
+        "id": "static-model-subtype-model",
+        "subject": "static-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "typed-model-subtype-model",
+        "subject": "typed-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "semantic-model-subtype-model",
+        "subject": "semantic-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "living-model-subtype-model",
+        "subject": "living-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "executable-model-subtype-model",
+        "subject": "executable-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "reflective-model-subtype-model",
+        "subject": "reflective-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "self-evolving-model-subtype-model",
+        "subject": "self-evolving-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "model-at-runtime-subtype-model",
+        "subject": "model-at-runtime",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "static-model-contrast-living-model",
+        "subject": "static-model",
+        "type": "contrast",
+        "object": "living-model"
+    },
+    {
+        "id": "state-estimation-input-observation",
+        "subject": "state-estimation",
+        "type": "input",
+        "object": "observation"
+    },
+    {
+        "id": "cybernetics-study-feedback-loop",
+        "subject": "cybernetics",
+        "type": "study",
+        "object": "feedback-loop"
+    },
+    {
+        "id": "desired-state-management-aim-desired-state",
+        "subject": "desired-state-management",
+        "type": "aim",
+        "object": "desired-state"
+    },
+    {
+        "id": "control-action-subtype-action",
+        "subject": "control-action",
+        "type": "subtype",
+        "object": "action"
+    },
+    {
+        "id": "control-action-change-state",
+        "subject": "control-action",
+        "type": "change",
+        "object": "state"
+    },
+    {
+        "id": "model-centric-system-subtype-system",
+        "subject": "model-centric-system",
+        "type": "subtype",
+        "object": "system"
+    },
+    {
+        "id": "application-centric-system-subtype-system",
+        "subject": "application-centric-system",
+        "type": "subtype",
+        "object": "system"
+    },
+    {
+        "id": "sociotechnical-system-subtype-system",
+        "subject": "sociotechnical-system",
+        "type": "subtype",
+        "object": "system"
+    },
+    {
+        "id": "model-centric-system-contrast-application-centric-system",
+        "subject": "model-centric-system",
+        "type": "contrast",
+        "object": "application-centric-system"
+    },
+    {
+        "id": "business-as-code-representation-business-rule",
+        "subject": "business-as-code",
+        "type": "representation",
+        "object": "business-rule"
+    },
+    {
+        "id": "declarative-management-input-desired-state",
+        "subject": "declarative-management",
+        "type": "input",
+        "object": "desired-state"
+    },
+    {
+        "id": "spec-driven-development-input-specification",
+        "subject": "spec-driven-development",
+        "type": "input",
+        "object": "specification"
+    },
+    {
+        "id": "operational-model-subtype-model",
+        "subject": "operational-model",
+        "type": "subtype",
+        "object": "model"
+    },
+    {
+        "id": "concept-discovery-output-candidate-change",
+        "subject": "concept-discovery",
+        "type": "output",
+        "object": "candidate-change"
+    },
+    {
+        "id": "evidence-backed-review-check-candidate-change",
+        "subject": "evidence-backed-review",
+        "type": "check",
+        "object": "candidate-change"
+    },
+    {
+        "id": "evidence-backed-review-input-evidence",
+        "subject": "evidence-backed-review",
+        "type": "input",
+        "object": "evidence"
+    },
+    {
+        "id": "agentic-planning-subtype-planning",
+        "subject": "agentic-planning",
+        "type": "subtype",
+        "object": "planning"
+    },
+    {
+        "id": "human-oversight-constraint-agent",
+        "subject": "human-oversight",
+        "type": "constraint",
+        "object": "agent"
+    },
+    {
+        "id": "top-down-modeling-contrast-bottom-up-modeling",
+        "subject": "top-down-modeling",
+        "type": "contrast",
+        "object": "bottom-up-modeling"
+    },
+    {
+        "id": "top-down-modeling-input-intent",
+        "subject": "top-down-modeling",
+        "type": "input",
+        "object": "intent"
+    },
+    {
+        "id": "bottom-up-modeling-input-observation",
+        "subject": "bottom-up-modeling",
+        "type": "input",
+        "object": "observation"
+    },
+    {
+        "id": "domain-modeling-input-domain",
+        "subject": "domain-modeling",
+        "type": "input",
+        "object": "domain"
+    },
+    {
+        "id": "bounded-context-constraint-vocabulary",
+        "subject": "bounded-context",
+        "type": "constraint",
+        "object": "vocabulary"
+    },
+    {
+        "id": "domain-storytelling-representation-process",
+        "subject": "domain-storytelling",
+        "type": "representation",
+        "object": "process"
+    },
+    {
+        "id": "event-centered-modeling-input-event",
+        "subject": "event-centered-modeling",
+        "type": "input",
+        "object": "event"
+    },
+    {
+        "id": "capability-based-modeling-input-capability",
+        "subject": "capability-based-modeling",
+        "type": "input",
+        "object": "capability"
+    },
+    {
+        "id": "goal-oriented-modeling-input-goal",
+        "subject": "goal-oriented-modeling",
+        "type": "input",
+        "object": "goal"
+    },
+    {
+        "id": "model-based-systems-engineering-input-model",
+        "subject": "model-based-systems-engineering",
+        "type": "input",
+        "object": "model"
+    },
+    {
+        "id": "vertical-slice-part-system",
+        "subject": "vertical-slice",
+        "type": "part",
+        "object": "system"
+    },
+    {
+        "id": "system-property-topology",
+        "subject": "system",
+        "type": "property",
+        "object": "topology"
+    },
+    {
+        "id": "system-property-connectivity",
+        "subject": "system",
+        "type": "property",
+        "object": "connectivity"
+    },
+    {
+        "id": "interpretation-dependency-context",
+        "subject": "interpretation",
+        "type": "dependency",
+        "object": "context"
+    },
+    {
+        "id": "entity-resolution-input-reference",
+        "subject": "entity-resolution",
+        "type": "input",
+        "object": "reference"
+    },
+    {
+        "id": "polymorphic-interpretation-dependency-type",
+        "subject": "polymorphic-interpretation",
+        "type": "dependency",
+        "object": "type"
     }
 ]

@@ -28,6 +28,27 @@
         "examples": ["cafe-referent-in-philosophy"]
     },
     {
+        "id": "symbol-in-philosophy",
+        "concept": "symbol",
+        "topic": "philosophy",
+        "order": 4.1,
+        "examples": ["cafe-symbol-in-philosophy"]
+    },
+    {
+        "id": "interpretation-in-philosophy",
+        "concept": "interpretation",
+        "topic": "philosophy",
+        "order": 4.2,
+        "examples": ["cafe-interpretation-in-philosophy"]
+    },
+    {
+        "id": "correspondence-in-philosophy",
+        "concept": "correspondence",
+        "topic": "philosophy",
+        "order": 4.3,
+        "examples": ["cafe-correspondence-in-philosophy"]
+    },
+    {
         "id": "ontology-philosophical-in-philosophy",
         "concept": "ontology-philosophical",
         "topic": "philosophy",
@@ -70,6 +91,13 @@
         "examples": ["cafe-causality-in-philosophy"]
     },
     {
+        "id": "correlation-in-philosophy",
+        "concept": "correlation",
+        "topic": "philosophy",
+        "order": 9.5,
+        "examples": ["cafe-correlation-in-philosophy"]
+    },
+    {
         "id": "emergence-in-philosophy",
         "concept": "emergence",
         "topic": "philosophy",
@@ -103,6 +131,13 @@
         "topic": "philosophy",
         "order": 15,
         "examples": ["cafe-fidelity-in-philosophy"]
+    },
+    {
+        "id": "granularity-in-philosophy",
+        "concept": "granularity",
+        "topic": "philosophy",
+        "order": 15.5,
+        "examples": ["cafe-granularity-in-philosophy"]
     },
     {
         "id": "system-in-systems",
@@ -145,6 +180,13 @@
         "topic": "systems",
         "order": 6,
         "examples": ["cafe-interaction-in-systems"]
+    },
+    {
+        "id": "mechanism-in-systems",
+        "concept": "mechanism",
+        "topic": "systems",
+        "order": 9.5,
+        "examples": ["cafe-mechanism-in-systems"]
     },
     {
         "id": "interface-in-systems",
@@ -326,7 +368,8 @@
         "concept": "identity",
         "topic": "structure",
         "order": 3,
-        "examples": ["cafe-identity-in-structure"]
+        "examples": ["cafe-identity-in-structure"],
+        "clarification": "An identifier is only a name for the thing, and a reference points to it. Two things can be equivalent and still be two."
     },
     {
         "id": "property-structural-in-structure",
@@ -364,6 +407,13 @@
         "examples": ["cafe-association-in-structure"]
     },
     {
+        "id": "identifier-in-structure",
+        "concept": "identifier",
+        "topic": "structure",
+        "order": 8.5,
+        "examples": ["cafe-identifier-in-structure"]
+    },
+    {
         "id": "reference-in-structure",
         "concept": "reference",
         "topic": "structure",
@@ -389,7 +439,15 @@
         "concept": "aggregation",
         "topic": "structure",
         "order": 12,
-        "examples": ["cafe-aggregation-in-structure"]
+        "examples": ["cafe-aggregation-in-structure"],
+        "clarification": "In structure this means grouping members, who remain themselves."
+    },
+    {
+        "id": "structural-aggregation-in-structure",
+        "concept": "structural-aggregation",
+        "topic": "structure",
+        "order": 12.5,
+        "examples": ["cafe-structural-aggregation-in-structure"]
     },
     {
         "id": "collection-in-structure",
@@ -425,6 +483,27 @@
         "topic": "structure",
         "order": 17,
         "examples": ["cafe-topology-in-structure"]
+    },
+    {
+        "id": "fact-type-in-structure",
+        "concept": "fact-type",
+        "topic": "structure",
+        "order": 18,
+        "examples": ["cafe-fact-type-in-structure"]
+    },
+    {
+        "id": "population-in-structure",
+        "concept": "population",
+        "topic": "structure",
+        "order": 19,
+        "examples": ["cafe-population-in-structure"]
+    },
+    {
+        "id": "fact-oriented-modeling-in-structure",
+        "concept": "fact-oriented-modeling",
+        "topic": "structure",
+        "order": 20,
+        "examples": ["cafe-fact-oriented-modeling-in-structure"]
     },
     {
         "id": "concept-in-semantics",
@@ -525,6 +604,27 @@
         "examples": ["cafe-ontology-domain-in-semantics"]
     },
     {
+        "id": "intension-in-semantics",
+        "concept": "intension",
+        "topic": "semantics",
+        "order": 14.1,
+        "examples": ["cafe-intension-in-semantics"]
+    },
+    {
+        "id": "extension-in-semantics",
+        "concept": "extension",
+        "topic": "semantics",
+        "order": 14.2,
+        "examples": ["cafe-extension-in-semantics"]
+    },
+    {
+        "id": "denotation-in-semantics",
+        "concept": "denotation",
+        "topic": "semantics",
+        "order": 14.3,
+        "examples": ["cafe-denotation-in-semantics"]
+    },
+    {
         "id": "predicate-in-semantics",
         "concept": "predicate",
         "topic": "semantics",
@@ -550,14 +650,16 @@
         "concept": "disjointness",
         "topic": "semantics",
         "order": 18,
-        "examples": ["cafe-disjointness-in-semantics"]
+        "examples": ["cafe-disjointness-in-semantics"],
+        "depth": "The two categories have an empty intersection: A ∩ B = ∅."
     },
     {
         "id": "subsumption-in-semantics",
         "concept": "subsumption",
         "topic": "semantics",
         "order": 19,
-        "examples": ["cafe-subsumption-in-semantics"]
+        "examples": ["cafe-subsumption-in-semantics"],
+        "depth": "Concept A subsumes concept B when every possible instance of B is an instance of A."
     },
     {
         "id": "namespace-in-semantics",
@@ -593,6 +695,13 @@
         "topic": "constraints",
         "order": 4,
         "examples": ["cafe-requiredness-in-constraints"]
+    },
+    {
+        "id": "mandatory-participation-in-constraints",
+        "concept": "mandatory-participation",
+        "topic": "constraints",
+        "order": 4.5,
+        "examples": ["cafe-mandatory-participation-in-constraints"]
     },
     {
         "id": "uniqueness-in-constraints",
@@ -746,7 +855,8 @@
         "concept": "event",
         "topic": "behavior",
         "order": 6,
-        "examples": ["cafe-event-in-behavior"]
+        "examples": ["cafe-event-in-behavior"],
+        "clarification": "An event is not its record. One event can have no record, several records or a wrong one."
     },
     {
         "id": "trigger-in-behavior",
@@ -763,11 +873,11 @@
         "examples": ["cafe-parameter-in-behavior"]
     },
     {
-        "id": "argument-in-behavior",
-        "concept": "argument",
+        "id": "argument-input-in-behavior",
+        "concept": "argument-input",
         "topic": "behavior",
         "order": 9,
-        "examples": ["cafe-argument-in-behavior"]
+        "examples": ["cafe-argument-input-in-behavior"]
     },
     {
         "id": "precondition-in-behavior",
@@ -826,6 +936,13 @@
         "examples": ["cafe-compensation-in-behavior"]
     },
     {
+        "id": "intervention-in-behavior",
+        "concept": "intervention",
+        "topic": "behavior",
+        "order": 17.5,
+        "examples": ["cafe-intervention-in-behavior"]
+    },
+    {
         "id": "contract-in-behavior",
         "concept": "contract",
         "topic": "behavior",
@@ -844,7 +961,8 @@
         "concept": "idempotence",
         "topic": "behavior",
         "order": 20,
-        "examples": ["cafe-idempotence-in-behavior"]
+        "examples": ["cafe-idempotence-in-behavior"],
+        "depth": "For the effect that matters, applying the operation twice gives the same result as applying it once: f(f(x)) = f(x)."
     },
     {
         "id": "process-in-coordination",
@@ -1015,6 +1133,13 @@
         "examples": ["cafe-history-in-time"]
     },
     {
+        "id": "trace-in-time",
+        "concept": "trace",
+        "topic": "time",
+        "order": 9.5,
+        "examples": ["cafe-trace-in-time"]
+    },
+    {
         "id": "event-in-time",
         "concept": "event",
         "topic": "time",
@@ -1096,14 +1221,30 @@
         "concept": "fact",
         "topic": "knowledge",
         "order": 3,
-        "examples": ["cafe-fact-in-knowledge"]
+        "examples": ["cafe-fact-in-knowledge"],
+        "clarification": "Some systems call a statement entered without a supporting rule a fact. Such a fact can still be wrong about the world."
     },
     {
         "id": "observation-in-knowledge",
         "concept": "observation",
         "topic": "knowledge",
         "order": 4,
-        "examples": ["cafe-observation-in-knowledge"]
+        "examples": ["cafe-observation-in-knowledge"],
+        "clarification": "The act is the observation. What it gives you, such as 4 °C, is the observation result."
+    },
+    {
+        "id": "observation-result-in-knowledge",
+        "concept": "observation-result",
+        "topic": "knowledge",
+        "order": 4.5,
+        "examples": ["cafe-observation-result-in-knowledge"]
+    },
+    {
+        "id": "event-record-in-knowledge",
+        "concept": "event-record",
+        "topic": "knowledge",
+        "order": 4.7,
+        "examples": ["cafe-event-record-in-knowledge"]
     },
     {
         "id": "evidence-in-knowledge",
@@ -1215,7 +1356,8 @@
         "concept": "monotonic-reasoning",
         "topic": "reasoning-foundations",
         "order": 3,
-        "examples": ["cafe-monotonic-reasoning-in-reasoning-foundations"]
+        "examples": ["cafe-monotonic-reasoning-in-reasoning-foundations"],
+        "depth": "If a conclusion follows from a set of premises, it also follows from any larger set."
     },
     {
         "id": "non-monotonic-reasoning-in-reasoning-foundations",
@@ -1250,21 +1392,59 @@
         "concept": "entailment",
         "topic": "reasoning-foundations",
         "order": 8,
-        "examples": ["cafe-entailment-in-reasoning-foundations"]
+        "examples": ["cafe-entailment-in-reasoning-foundations"],
+        "depth": "The conclusion is true in every interpretation that makes all the premises true."
+    },
+    {
+        "id": "premise-in-reasoning-foundations",
+        "concept": "premise",
+        "topic": "reasoning-foundations",
+        "order": 8.1,
+        "examples": ["cafe-premise-in-reasoning-foundations"]
+    },
+    {
+        "id": "quantifier-in-reasoning-foundations",
+        "concept": "quantifier",
+        "topic": "reasoning-foundations",
+        "order": 8.2,
+        "examples": ["cafe-quantifier-in-reasoning-foundations"]
+    },
+    {
+        "id": "necessary-condition-in-reasoning-foundations",
+        "concept": "necessary-condition",
+        "topic": "reasoning-foundations",
+        "order": 8.3,
+        "examples": ["cafe-necessary-condition-in-reasoning-foundations"]
+    },
+    {
+        "id": "sufficient-condition-in-reasoning-foundations",
+        "concept": "sufficient-condition",
+        "topic": "reasoning-foundations",
+        "order": 8.4,
+        "examples": ["cafe-sufficient-condition-in-reasoning-foundations"]
+    },
+    {
+        "id": "counterfactual-in-reasoning-foundations",
+        "concept": "counterfactual",
+        "topic": "reasoning-foundations",
+        "order": 8.5,
+        "examples": ["cafe-counterfactual-in-reasoning-foundations"]
     },
     {
         "id": "soundness-in-reasoning-foundations",
         "concept": "soundness",
         "topic": "reasoning-foundations",
         "order": 9,
-        "examples": ["cafe-soundness-in-reasoning-foundations"]
+        "examples": ["cafe-soundness-in-reasoning-foundations"],
+        "depth": "Whatever the method derives from the premises is entailed by them."
     },
     {
         "id": "completeness-in-reasoning-foundations",
         "concept": "completeness",
         "topic": "reasoning-foundations",
         "order": 10,
-        "examples": ["cafe-completeness-in-reasoning-foundations"]
+        "examples": ["cafe-completeness-in-reasoning-foundations"],
+        "depth": "Whatever the premises entail, within the stated fragment, the method can derive."
     },
     {
         "id": "intent-in-intent",
@@ -1470,6 +1650,20 @@
         "examples": ["cafe-query-in-operations"]
     },
     {
+        "id": "query-evaluation-in-operations",
+        "concept": "query-evaluation",
+        "topic": "operations",
+        "order": 1.1,
+        "examples": ["cafe-query-evaluation-in-operations"]
+    },
+    {
+        "id": "structured-query-in-operations",
+        "concept": "structured-query",
+        "topic": "operations",
+        "order": 1.2,
+        "examples": ["cafe-structured-query-in-operations"]
+    },
+    {
         "id": "traversal-in-operations",
         "concept": "traversal",
         "topic": "operations",
@@ -1502,7 +1696,15 @@
         "concept": "aggregation",
         "topic": "operations",
         "order": 6,
-        "examples": ["cafe-aggregation-in-operations"]
+        "examples": ["cafe-aggregation-in-operations"],
+        "clarification": "For data this means summarizing values. A headcount no longer tells who was counted."
+    },
+    {
+        "id": "data-aggregation-in-operations",
+        "concept": "data-aggregation",
+        "topic": "operations",
+        "order": 6.5,
+        "examples": ["cafe-data-aggregation-in-operations"]
     },
     {
         "id": "dependency-analysis-in-operations",
@@ -1719,7 +1921,8 @@
         "concept": "mapping",
         "topic": "operations",
         "order": 37,
-        "examples": ["cafe-mapping-in-operations"]
+        "examples": ["cafe-mapping-in-operations"],
+        "clarification": "The mapping says what corresponds. Using it on real data is a separate step."
     },
     {
         "id": "transformation-in-operations",
@@ -1740,7 +1943,15 @@
         "concept": "projection",
         "topic": "operations",
         "order": 40,
-        "examples": ["cafe-projection-in-operations"]
+        "examples": ["cafe-projection-in-operations"],
+        "clarification": "The view is the projection. The step that makes it is the projection operation."
+    },
+    {
+        "id": "projection-operation-in-operations",
+        "concept": "projection-operation",
+        "topic": "operations",
+        "order": 40.5,
+        "examples": ["cafe-projection-operation-in-operations"]
     },
     {
         "id": "generation-in-operations",
@@ -1862,6 +2073,41 @@
         "examples": ["cafe-proof-obligation-in-verification"]
     },
     {
+        "id": "loop-invariant-in-verification",
+        "concept": "loop-invariant",
+        "topic": "verification",
+        "order": 13.1,
+        "examples": ["cafe-loop-invariant-in-verification"]
+    },
+    {
+        "id": "loop-variant-in-verification",
+        "concept": "loop-variant",
+        "topic": "verification",
+        "order": 13.2,
+        "examples": ["cafe-loop-variant-in-verification"]
+    },
+    {
+        "id": "partial-correctness-in-verification",
+        "concept": "partial-correctness",
+        "topic": "verification",
+        "order": 13.3,
+        "examples": ["cafe-partial-correctness-in-verification"]
+    },
+    {
+        "id": "termination-in-verification",
+        "concept": "termination",
+        "topic": "verification",
+        "order": 13.4,
+        "examples": ["cafe-termination-in-verification"]
+    },
+    {
+        "id": "total-correctness-in-verification",
+        "concept": "total-correctness",
+        "topic": "verification",
+        "order": 13.5,
+        "examples": ["cafe-total-correctness-in-verification"]
+    },
+    {
         "id": "refinement-in-verification",
         "concept": "refinement",
         "topic": "verification",
@@ -1974,6 +2220,13 @@
         "examples": ["cafe-policy-in-decisions"]
     },
     {
+        "id": "decision-policy-in-decisions",
+        "concept": "decision-policy",
+        "topic": "decisions",
+        "order": 12.5,
+        "examples": ["cafe-decision-policy-in-decisions"]
+    },
+    {
         "id": "deterministic-model-in-decisions",
         "concept": "deterministic-model",
         "topic": "decisions",
@@ -2028,6 +2281,13 @@
         "topic": "transformation",
         "order": 5,
         "examples": ["cafe-mapping-in-transformation"]
+    },
+    {
+        "id": "mapping-application-in-transformation",
+        "concept": "mapping-application",
+        "topic": "transformation",
+        "order": 5.5,
+        "examples": ["cafe-mapping-application-in-transformation"]
     },
     {
         "id": "transformation-in-transformation",
@@ -2107,6 +2367,13 @@
         "examples": ["cafe-semantic-diff-in-transformation"]
     },
     {
+        "id": "model-composition-in-transformation",
+        "concept": "model-composition",
+        "topic": "transformation",
+        "order": 17,
+        "examples": ["cafe-model-composition-in-transformation"]
+    },
+    {
         "id": "interoperability-in-interoperability",
         "concept": "interoperability",
         "topic": "interoperability",
@@ -2132,7 +2399,8 @@
         "concept": "semantic-equivalence",
         "topic": "interoperability",
         "order": 4,
-        "examples": ["cafe-semantic-equivalence-in-interoperability"]
+        "examples": ["cafe-semantic-equivalence-in-interoperability"],
+        "clarification": "Agreeing on a few examples does not show it. The meanings must agree in every case that matters."
     },
     {
         "id": "portability-in-interoperability",
@@ -2146,7 +2414,8 @@
         "concept": "compatibility",
         "topic": "interoperability",
         "order": 6,
-        "examples": ["cafe-compatibility-in-interoperability"]
+        "examples": ["cafe-compatibility-in-interoperability"],
+        "clarification": "Versions that still work together are version compatible. Systems that exchange and use information are interoperable."
     },
     {
         "id": "adapter-in-interoperability",
@@ -2373,6 +2642,13 @@
         "examples": ["cafe-compatibility-in-evolution"]
     },
     {
+        "id": "version-compatibility-in-evolution",
+        "concept": "version-compatibility",
+        "topic": "evolution",
+        "order": 13.5,
+        "examples": ["cafe-version-compatibility-in-evolution"]
+    },
+    {
         "id": "synchronization-in-evolution",
         "concept": "synchronization",
         "topic": "evolution",
@@ -2398,7 +2674,8 @@
         "concept": "self-modification",
         "topic": "evolution",
         "order": 17,
-        "examples": ["cafe-self-modification-in-evolution"]
+        "examples": ["cafe-self-modification-in-evolution"],
+        "clarification": "Looking at itself is reflection, and describing itself is self-modeling. A suggested change stays a proposal until it is adopted."
     },
     {
         "id": "authority-in-governance",

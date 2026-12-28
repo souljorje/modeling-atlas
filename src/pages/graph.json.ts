@@ -17,7 +17,8 @@ export function GET() {
             label: 'in topic',
             to: topic(e.topic),
         })),
-        ...joinedStatements.map(({ subject, type, object }) => ({
+        ...joinedStatements.map(({ id, subject, type, object }) => ({
+            id,
             from: subject,
             label: type.wording,
             to: object,

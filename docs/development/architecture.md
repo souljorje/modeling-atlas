@@ -14,7 +14,7 @@ The site is a static Astro build. Authored content and code go in. Plain HTML pa
 
 | Folder | Holds |
 | --- | --- |
-| `content/` | What the site says: [records](./content-editing.md#records), topics, chapters, notes and diagrams |
+| `content/` | What the site says: [records](./content-editing.md#records), topics, [passages](./content-editing.md#passages), chapters, notes and diagrams |
 | `src/` | How the site works |
 | `motion/` | The HyperFrames project for the preview GIF and films |
 | `public/` | Files copied to the site unchanged |
@@ -53,8 +53,10 @@ The resolver joins the records:
 
 - Each placement gets the name and definition of its concept and the text of its examples.
 - A concept with a qualifier gets the name `Name (qualifier)`.
+- Each topic gets its passage, with every `source:` link turned into the address of the source.
 - Each placement gets the statements of its concept, in both directions. A neighbor opens in the same topic if it is placed there, and otherwise in its first placement in reading order.
 - A label index maps each name and alias to its concepts. Search uses it, so an alias finds its concept.
+- Each technology and pattern entry gets its sources, its concept links and its related entries. A related pair is written on one side, and the resolver adds it to both.
 
 The model of the Atlas is not the café model that it describes.
 
@@ -62,7 +64,21 @@ The model of the Atlas is not the café model that it describes.
 
 All site code is strict TypeScript. The build does not check types, so [run the check](./setup.md#check-a-change) too.
 
-`src/build/content.ts` holds the types of the content. `src/build/resolve.ts` reads the JSON files and states the type of each one. Nothing compares those files with their types. The [build checks](#what-the-build-checks) test the content instead. `content/plates.json` is imported, so the type check does compare it. When you add or change a field, update its type. Add a build check if a bad value must stop the build.
+The renderer turns a passage into HTML. It makes anchors from `{#...}` headings and figures from `diagram:` images. It counts concepts from the records, so a concept that several topics present counts once.
+
+`src/build/schema.ts` holds one [Zod](https://zod.dev) schema for each JSON file in `content/`. The record types come from these schemas, so a type and its check cannot drift apart. Zod comes with Astro: import it from `astro/zod`, which adds no second version.
+
+`src/build/content.ts` holds the types of the joined data that pages use, such as `Entry`. Only the build imports the schemas. Other code takes types with `import type`, so no Zod code reaches the browser. When you add or change a field, change its schema.
+
+## Why JSON and Zod
+
+The records are JSON, one Zod schema describes their shape, and the build checks the rules that span records. LinkML, SKOS and Factum were tried on these records and are not used: each would add tools without replacing the checks of the project. Look at one again when its need arises:
+
+| If | Look at |
+| --- | --- |
+| Another program needs the concepts | A SKOS export |
+| Another language needs the types | LinkML |
+| Facts with several roles become records | Factum |
 
 ## Stylesheets and scripts
 
@@ -112,10 +128,10 @@ To pass a new value, add it to `PageData` in `src/build/content.ts`, to `script(
 
 | File | Holds |
 | --- | --- |
-| `atlas.json` | The checked records, the topic texts, the reading order and the classification |
+| `atlas.json` | The checked records, the topic texts and passages, the reading order and the dimensions of topics. Its `version` changes with the shape of the data |
 | `concepts.csv` | One row for each placement |
 | `graph.json` | One node for each topic and each concept. Edges show the topics of a concept and the statements, with both wordings |
-| `atlas.md` | Topics, terms and technologies as text |
+| `atlas.md` | Topics, passages, terms, technologies and patterns as text |
 
 A concept can have the same ID as a topic, so topic nodes in `graph.json` start with `topic:`.
 
@@ -127,28 +143,43 @@ Keep it usable without the pages. New views can read the JSON data and import th
 
 ## What the build checks
 
-The resolver stops the build with a message when:
+The resolver reads every JSON file first and checks its shape against the schemas. It reports all shape errors at once, each with its file, its record and its field:
 
-- A record points to an ID that does not exist. This covers focus lists and comparisons.
+```text
+content/placements.json, simulation-in-decisions: order: expected number, received string
+```
+
+A record is named by its key in a map, and in a list by its ID, or by its position if it has none. The shape covers the type of each value, missing and unknown fields, empty or blank text, the form of IDs, source addresses without whitespace, the allowed entry kinds and example domains, and lists that need items.
+
+Then the resolver checks the rules that span records. Its messages take the same form and name the file when the rule concerns one file:
+
+```text
+content/placements.json, simulation-in-decisions: unknown concept "simulaton"
+```
+
+It stops the build when:
+
+- A record points to an ID that does not exist. This covers focus lists, comparisons and the source links of passages.
+- A passage file names no topic.
 - Two records of one type have the same ID.
 - A concept has no placement.
 - A name or alias leads to several concepts and one of them has no qualifier.
 - Two placements in one topic have the same `order` or show the same name.
-- A placement has no example, or a topic with placements has no focus list.
-- A focus list names a placement of another topic.
-- A record lacks a required text, an ID has other characters than lowercase letters, numbers and hyphens, or a source address does not start with `http`.
-- A topic lacks a title, a question or an introduction, or does not have two depth texts.
+- A topic with placements has no focus list, or a focus list names a placement of another topic.
+- A `related` pair is written twice, or an entry is related to itself.
+- A topic, placement or technology entry takes an anchor ID that another one has.
+- A topic lacks a title, a question, an introduction or depth texts.
 - `content/axes.json` or `content/path.json` does not cover the topics, or `technology-atlas` does not come last.
 - `content/depth.json` or `content/plates.json` names an unknown topic.
 - A goal route names an unknown topic or has a prerequisite cycle.
 
 The renderer stops the build when:
 
-- A drawing row does not have three illustrations, or a named drawing or icon is missing.
+- A topic has no drawing row, or a named drawing or icon is missing.
 - The page has a duplicate anchor or an unfilled slot, a same-page link (`href="#..."`) without its anchor, or a missing topic or record. Other internal links are not checked.
 
 The Learn page's checks run only when it is built, which by default means only in `bun run dev`.
 
 ## Trust
 
-HTML files in `content/` and topic Markdown are trusted editorial source and are compiled as written. The renderer escapes the text fields it inserts from JSON records.
+HTML files in `content/`, topic Markdown and passages are trusted editorial source and are compiled as written. The renderer escapes the text fields it inserts from JSON records. In technology and pattern texts, it then shows text between backticks as code. A worked use can also hold code on its own lines, between two lines of three backticks.

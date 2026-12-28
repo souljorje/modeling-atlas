@@ -1,21 +1,19 @@
 ---
 type: Decision
-title: Placement text and record IDs
-description: Let a placement explain its concept in its own way, and give statements and comparisons their own IDs.
+title: Narrative for each reading experience
+description: Let Learn and the Reference explain one concept differently, with narrative in Markdown that refers to placements.
 tags: [settled, content-model, data]
 generated: { by: "claude-code/claude-sonnet-5-6", at: "2026-12-27" }
 ---
 
-# Placement text and record IDs
+# Narrative for each reading experience
 
 ## Decision
 
-- **A placement can add more than a lead-in.** It can add a clarification and depth for its topic.
 - **Each reading experience can explain in its own way.** The Guide and the Reference can explain the same concept differently. A shared definition and its examples stay one source.
-- **Every item has its own stable ID.** Statements and comparisons do not have one yet.
-- **Narrative refers to placements.** Markdown holds the narrative and refers to placement IDs. This is not built yet.
+- **Narrative refers to placements.** Markdown holds the narrative and refers to placement IDs.
 
-The [records](../../development/content-editing.md#records) are described with the rest of the content.
+[Passages](../../development/content-editing.md#passages) already do this, and both editions show the same text. Notes and chapters are still HTML that does not refer to placements. Move them to Markdown when they are changed anyway.
 
 ## Why
 
@@ -23,5 +21,5 @@ A topic can teach a shared meaning in its own context without a copy of it.
 
 ## Built when
 
-- One placement's clarification or depth changes no other placement.
-- A statement and a comparison can be named by ID.
+- Learn can explain a concept differently from the Reference while its definition stays one.
+- Notes and chapters refer to placement IDs.

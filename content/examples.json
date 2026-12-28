@@ -20,9 +20,24 @@
         "text": "The actual espresso machine M-12."
     },
     {
+        "id": "cafe-symbol-in-philosophy",
+        "domain": "cafe",
+        "text": "A dot on a street map that stands for the café."
+    },
+    {
+        "id": "cafe-interpretation-in-philosophy",
+        "domain": "cafe",
+        "text": "On a seating plan, the same kind of dot is read as a table."
+    },
+    {
+        "id": "cafe-correspondence-in-philosophy",
+        "domain": "cafe",
+        "text": "Each table on the floor plan matches one table in the room."
+    },
+    {
         "id": "cafe-ontology-philosophical-in-philosophy",
         "domain": "cafe",
-        "text": "Customers, orders, drinks and their relationships."
+        "text": "Is “the morning rush” a thing, an event or only a pattern in the orders?"
     },
     {
         "id": "cafe-epistemology-in-philosophy",
@@ -42,17 +57,23 @@
     {
         "id": "cafe-equivalence-in-philosophy",
         "domain": "cafe",
-        "text": "Two drinks satisfy the same recipe."
+        "text": "Two pastry batches follow one recipe: equivalent in recipe, yet still two batches."
     },
     {
         "id": "cafe-causality-in-philosophy",
         "domain": "cafe",
-        "text": "A clogged filter contributes to slow coffee extraction."
+        "text": "A clogged filter helps to make coffee extraction slow."
+    },
+    {
+        "id": "cafe-correlation-in-philosophy",
+        "domain": "cafe",
+        "text": "Long queues and high sales tend to come on the same days.",
+        "scenario": "morning-rush"
     },
     {
         "id": "cafe-emergence-in-philosophy",
         "domain": "cafe",
-        "text": "Service speed depends on the whole café, not just the machine."
+        "text": "Orders arrive at their own times and each takes a while to serve. Together they form a queue that no single order has."
     },
     {
         "id": "cafe-purpose-in-philosophy",
@@ -62,7 +83,7 @@
     {
         "id": "cafe-assumption-in-philosophy",
         "domain": "cafe",
-        "text": "Assume the thermometer is calibrated."
+        "text": "Trust that thermometer T-2 is calibrated, without having checked it."
     },
     {
         "id": "cafe-idealization-in-philosophy",
@@ -72,7 +93,12 @@
     {
         "id": "cafe-fidelity-in-philosophy",
         "domain": "cafe",
-        "text": "A minute-by-minute order model versus a daily summary."
+        "text": "A model predicts a wait of four minutes and customers wait nine, so on waiting its fidelity is low."
+    },
+    {
+        "id": "cafe-granularity-in-philosophy",
+        "domain": "cafe",
+        "text": "A sales record for each drink, or only one total for the day."
     },
     {
         "id": "cafe-system-in-systems",
@@ -105,9 +131,15 @@
         "text": "A barista starts the espresso machine."
     },
     {
+        "id": "cafe-mechanism-in-systems",
+        "domain": "cafe",
+        "text": "Orders arrive faster than one station can serve them, so tickets pile up and waits grow.",
+        "scenario": "morning-rush"
+    },
+    {
         "id": "cafe-interface-in-systems",
         "domain": "cafe",
-        "text": "The order ticket passed from cashier to barista."
+        "text": "The pass shelf, where the cashier leaves each ticket and a barista picks it up."
     },
     {
         "id": "cafe-resource-in-systems",
@@ -137,7 +169,7 @@
     {
         "id": "cafe-bottleneck-in-systems",
         "domain": "cafe",
-        "text": "The slowest step in preparing orders."
+        "text": "Each grind takes seconds, but refills hold the one grinder to 40 coffees an hour, so the line makes no more than 40."
     },
     {
         "id": "cafe-equilibrium-in-systems",
@@ -177,12 +209,12 @@
     {
         "id": "cafe-abstract-syntax-in-metamodeling",
         "domain": "cafe",
-        "text": "A relationship has a source, target and kind."
+        "text": "“Ana orders a latte” and an order slip with both names share one structure: who orders what."
     },
     {
         "id": "cafe-concrete-syntax-in-metamodeling",
         "domain": "cafe",
-        "text": "A diagram, a text declaration or structured data."
+        "text": "The same order as a filled-in slip, a spoken sentence or a diagram."
     },
     {
         "id": "cafe-semantics-in-metamodeling",
@@ -202,22 +234,22 @@
     {
         "id": "cafe-conformance-in-metamodeling",
         "domain": "cafe",
-        "text": "A pastry batch record follows its schema."
+        "text": "A paper order slip has every box that the form requires."
     },
     {
         "id": "cafe-metalanguage-in-metamodeling",
         "domain": "cafe",
-        "text": "A schema language defining the café scheduling language."
+        "text": "Plain English used to explain what the symbols on a staff rota mean."
     },
     {
         "id": "cafe-reflection-in-metamodeling",
         "domain": "cafe",
-        "text": "Discover which fields the batch type requires."
+        "text": "The order system reads its own batch form to list the fields that a batch must have."
     },
     {
         "id": "cafe-extensibility-in-metamodeling",
         "domain": "cafe",
-        "text": "Introduce equipment maintenance events later."
+        "text": "Add equipment maintenance events later without rebuilding the order model."
     },
     {
         "id": "cafe-entity-in-structure",
@@ -232,7 +264,7 @@
     {
         "id": "cafe-identity-in-structure",
         "domain": "cafe",
-        "text": "Pastry batch B-42."
+        "text": "A pastry batch relabeled from B-42 to B-57 is still the same batch."
     },
     {
         "id": "cafe-property-structural-in-structure",
@@ -260,14 +292,24 @@
         "text": "A barista is assigned to a coffee machine."
     },
     {
+        "id": "cafe-identifier-in-structure",
+        "domain": "cafe",
+        "text": "B-42 written on a pastry batch."
+    },
+    {
         "id": "cafe-reference-in-structure",
         "domain": "cafe",
-        "text": "The source storage ID in a stock transfer."
+        "text": "A receipt line that points to the batch a pastry came from."
     },
     {
         "id": "cafe-role-in-structure",
         "domain": "cafe",
-        "text": "Source storage area in a transfer."
+        "text": "In a stock transfer, the pantry is the source and the counter fridge is the destination.",
+        "scenario": "stock-transfer",
+        "roles": {
+            "source": "pantry",
+            "destination": "counter fridge"
+        }
     },
     {
         "id": "cafe-composition-in-structure",
@@ -278,6 +320,11 @@
         "id": "cafe-aggregation-in-structure",
         "domain": "cafe",
         "text": "A team and its members."
+    },
+    {
+        "id": "cafe-structural-aggregation-in-structure",
+        "domain": "cafe",
+        "text": "A shift team groups its baristas, and each of them remains who they are."
     },
     {
         "id": "cafe-collection-in-structure",
@@ -292,7 +339,7 @@
     {
         "id": "cafe-arity-in-structure",
         "domain": "cafe",
-        "text": "A transfer involves stock, source and destination."
+        "text": "“Gives” joins a giver, a gift and a receiver, so its arity is three."
     },
     {
         "id": "cafe-connectivity-in-structure",
@@ -302,7 +349,37 @@
     {
         "id": "cafe-topology-in-structure",
         "domain": "cafe",
-        "text": "The routes from order counter to preparation stations."
+        "text": "The routes from the order counter to the stations, whether they are long or short."
+    },
+    {
+        "id": "cafe-fact-type-in-structure",
+        "domain": "cafe",
+        "text": "“Order line [L] has been given packet [P].”",
+        "scenario": "order-allocation",
+        "roles": {
+            "packet set aside": "[P]",
+            "line being served": "[L]"
+        }
+    },
+    {
+        "id": "cafe-population-in-structure",
+        "domain": "cafe",
+        "text": "At 10:00, L17 has been given packet P42 and L18 packet P43.",
+        "scenario": "order-allocation",
+        "roles": {
+            "packet set aside": "P42 and P43",
+            "line being served": "L17 and L18"
+        }
+    },
+    {
+        "id": "cafe-fact-oriented-modeling-in-structure",
+        "domain": "cafe",
+        "text": "Write down “order line L17 has been given packet P42”, then ask what else is true of lines and packets.",
+        "scenario": "order-allocation",
+        "roles": {
+            "packet set aside": "P42",
+            "line being served": "L17"
+        }
     },
     {
         "id": "cafe-concept-in-semantics",
@@ -312,7 +389,7 @@
     {
         "id": "cafe-type-in-semantics",
         "domain": "cafe",
-        "text": "Order status."
+        "text": "“Drink” is a type. Each latte on the counter is one case of it."
     },
     {
         "id": "cafe-category-in-semantics",
@@ -322,12 +399,12 @@
     {
         "id": "cafe-datatype-in-semantics",
         "domain": "cafe",
-        "text": "Integer, date or duration."
+        "text": "The date box on a paper form takes a date, not a name."
     },
     {
         "id": "cafe-enumeration-in-semantics",
         "domain": "cafe",
-        "text": "Pending, released, held."
+        "text": "Cup sizes on the menu: small, medium or large."
     },
     {
         "id": "cafe-unit-of-measure-in-semantics",
@@ -352,12 +429,12 @@
     {
         "id": "cafe-polymorphic-interpretation-in-semantics",
         "domain": "cafe",
-        "text": "Different machines accept the same preparation request."
+        "text": "“Clean it” means one thing for the grinder and another for the milk jug."
     },
     {
         "id": "cafe-mixin-shared-aspect-in-semantics",
         "domain": "cafe",
-        "text": "Any café asset can have maintenance records."
+        "text": "“Needs cleaning” can apply to a machine, a table and a delivery van."
     },
     {
         "id": "cafe-taxonomy-in-semantics",
@@ -375,9 +452,27 @@
         "text": "Define orders, drinks, equipment and their relationships."
     },
     {
+        "id": "cafe-intension-in-semantics",
+        "domain": "cafe",
+        "text": "A drink is available exactly when the café has enough of everything that goes into it and the equipment to make it is ready.",
+        "scenario": "menu"
+    },
+    {
+        "id": "cafe-extension-in-semantics",
+        "domain": "cafe",
+        "text": "At 09:00 the available drinks are espresso and latte.",
+        "scenario": "menu"
+    },
+    {
+        "id": "cafe-denotation-in-semantics",
+        "domain": "cafe",
+        "text": "Menu code D7 still names the latte after the milk has run out.",
+        "scenario": "menu"
+    },
+    {
         "id": "cafe-predicate-in-semantics",
         "domain": "cafe",
-        "text": "operational(M-12)."
+        "text": "“… is working” becomes a statement once a machine is named, as in “M-12 is working”."
     },
     {
         "id": "cafe-axiom-in-semantics",
@@ -387,7 +482,7 @@
     {
         "id": "cafe-equivalence-in-semantics",
         "domain": "cafe",
-        "text": "Two eligibility rules select exactly the same pastry batches."
+        "text": "Two differently worded rules accept exactly the same pastry batches, whatever batch you give them."
     },
     {
         "id": "cafe-disjointness-in-semantics",
@@ -402,7 +497,7 @@
     {
         "id": "cafe-namespace-in-semantics",
         "domain": "cafe",
-        "text": "Counter:Order versus Supplier:Order."
+        "text": "“Order” at the counter is a customer’s request. In the supplier file it is a purchase."
     },
     {
         "id": "cafe-constraint-in-constraints",
@@ -425,6 +520,12 @@
         "text": "Every order has an order time."
     },
     {
+        "id": "cafe-mandatory-participation-in-constraints",
+        "domain": "cafe",
+        "text": "Every order line marked fully allocated has been given at least one packet.",
+        "scenario": "order-allocation"
+    },
+    {
         "id": "cafe-uniqueness-in-constraints",
         "domain": "cafe",
         "text": "Each batch ID is unique."
@@ -432,7 +533,7 @@
     {
         "id": "cafe-referential-integrity-in-constraints",
         "domain": "cafe",
-        "text": "A transfer references existing inventory."
+        "text": "Every order slip names a table that exists."
     },
     {
         "id": "cafe-range-in-constraints",
@@ -477,7 +578,7 @@
     {
         "id": "cafe-classification-rule-in-constraints",
         "domain": "cafe",
-        "text": "Classify equipment as overdue for maintenance."
+        "text": "A machine past its service date counts as overdue for maintenance."
     },
     {
         "id": "cafe-decision-rule-in-constraints",
@@ -497,7 +598,7 @@
     {
         "id": "cafe-default-in-constraints",
         "domain": "cafe",
-        "text": "A new batch starts as Pending."
+        "text": "A coffee comes with milk on the side unless the customer says otherwise."
     },
     {
         "id": "cafe-exception-in-constraints",
@@ -517,7 +618,12 @@
     {
         "id": "cafe-action-in-behavior",
         "domain": "cafe",
-        "text": "Move milk cartons from the pantry to the counter fridge."
+        "text": "Move milk cartons from the pantry to the counter fridge.",
+        "scenario": "stock-transfer",
+        "roles": {
+            "source": "pantry",
+            "destination": "counter fridge"
+        }
     },
     {
         "id": "cafe-command-in-behavior",
@@ -532,27 +638,31 @@
     {
         "id": "cafe-event-in-behavior",
         "domain": "cafe",
-        "text": "Cartons were transferred."
+        "text": "Cartons are moved to the counter fridge, whether the log notes it once, twice or not at all."
     },
     {
         "id": "cafe-trigger-in-behavior",
         "domain": "cafe",
-        "text": "An order arrives."
+        "text": "An incoming order starts ticket printing."
     },
     {
         "id": "cafe-parameter-in-behavior",
         "domain": "cafe",
-        "text": "The transfer quantity."
+        "text": "“How many shots?” on the coffee order form."
     },
     {
-        "id": "cafe-argument-in-behavior",
+        "id": "cafe-argument-input-in-behavior",
         "domain": "cafe",
-        "text": "10 milk cartons."
+        "text": "The order asks how many shots, and the customer supplies 2."
     },
     {
         "id": "cafe-precondition-in-behavior",
         "domain": "cafe",
-        "text": "The source has enough stock."
+        "text": "The pantry, the source of the transfer, has enough cartons.",
+        "scenario": "stock-transfer",
+        "roles": {
+            "source": "pantry"
+        }
     },
     {
         "id": "cafe-guard-in-behavior",
@@ -567,12 +677,13 @@
     {
         "id": "cafe-side-effect-in-behavior",
         "domain": "cafe",
-        "text": "Record a stock-transfer receipt."
+        "text": "Brewing a coffee also fills the drip tray."
     },
     {
         "id": "cafe-postcondition-in-behavior",
         "domain": "cafe",
-        "text": "Combined stock stays the same."
+        "text": "Combined stock stays the same.",
+        "scenario": "stock-transfer"
     },
     {
         "id": "cafe-outcome-in-behavior",
@@ -590,19 +701,30 @@
         "text": "Move the cartons back if still permitted."
     },
     {
+        "id": "cafe-intervention-in-behavior",
+        "domain": "cafe",
+        "text": "Open a second coffee station and watch what the queue does.",
+        "scenario": "morning-rush"
+    },
+    {
         "id": "cafe-contract-in-behavior",
         "domain": "cafe",
-        "text": "Transfer stock without violating inventory and capacity limits."
+        "text": "Give a quantity, the pantry as source and the counter fridge as destination. The system moves exactly that many cartons or none, and never fills the fridge past 45.",
+        "scenario": "stock-transfer",
+        "roles": {
+            "source": "pantry",
+            "destination": "counter fridge"
+        }
     },
     {
         "id": "cafe-atomicity-in-behavior",
         "domain": "cafe",
-        "text": "Both stock updates happen or neither happens."
+        "text": "Two staff swap shifts: both rota entries change, or neither does."
     },
     {
         "id": "cafe-idempotence-in-behavior",
         "domain": "cafe",
-        "text": "Replaying a transfer ID does not move the same cartons twice."
+        "text": "Marking an order “ready” a second time still leaves it marked ready once."
     },
     {
         "id": "cafe-process-in-coordination",
@@ -622,7 +744,7 @@
     {
         "id": "cafe-procedure-in-coordination",
         "domain": "cafe",
-        "text": "Clean and calibrate the espresso machine."
+        "text": "To set up the espresso machine, flush it, pull a test shot, adjust the grind and pull another."
     },
     {
         "id": "cafe-protocol-in-coordination",
@@ -652,7 +774,7 @@
     {
         "id": "cafe-synchronization-in-coordination",
         "domain": "cafe",
-        "text": "Wait for a drink and pastry to be ready before serving together."
+        "text": "Baristas wait until both the drink and the pastry are ready."
     },
     {
         "id": "cafe-dependency-in-coordination",
@@ -667,7 +789,7 @@
     {
         "id": "cafe-choreography-in-coordination",
         "domain": "cafe",
-        "text": "The checker reacts to BatchPrepared; counter staff react to BatchReleased."
+        "text": "Nobody gives orders: a ticket starts the barista, and a bell brings counter staff to serve."
     },
     {
         "id": "cafe-handoff-in-coordination",
@@ -677,7 +799,7 @@
     {
         "id": "cafe-deadlock-in-coordination",
         "domain": "cafe",
-        "text": "Two tasks each hold a piece of equipment the other needs."
+        "text": "One barista holds the only jug and waits for the grinder. Another holds the grinder and waits for the jug."
     },
     {
         "id": "cafe-state-in-time",
@@ -725,9 +847,14 @@
         "text": "Machine maintenance history."
     },
     {
+        "id": "cafe-trace-in-time",
+        "domain": "cafe",
+        "text": "08:00 fridge on, 08:05 milk put in, 08:10 door opened."
+    },
+    {
         "id": "cafe-event-in-time",
         "domain": "cafe",
-        "text": "A pastry tray was checked."
+        "text": "A delivery arrives. The log may miss it, enter it twice or get the count wrong."
     },
     {
         "id": "cafe-timestamp-in-time",
@@ -762,7 +889,7 @@
     {
         "id": "cafe-event-sourcing-in-time",
         "domain": "cafe",
-        "text": "Rebuild stock from receipts and transfers."
+        "text": "A stock book lists every delivery and use, and today’s stock is worked out from its lines."
     },
     {
         "id": "cafe-temporal-constraint-in-time",
@@ -787,7 +914,18 @@
     {
         "id": "cafe-observation-in-knowledge",
         "domain": "cafe",
-        "text": "The thermometer reads 4°C."
+        "text": "A barista reads fridge thermometer T-2."
+    },
+    {
+        "id": "cafe-observation-result-in-knowledge",
+        "domain": "cafe",
+        "text": "The number read from T-2: 4 °C."
+    },
+    {
+        "id": "cafe-event-record-in-knowledge",
+        "domain": "cafe",
+        "text": "The stock log line “2 cartons moved to the counter fridge”, although three were moved.",
+        "scenario": "shelf-recount"
     },
     {
         "id": "cafe-evidence-in-knowledge",
@@ -827,7 +965,7 @@
     {
         "id": "cafe-assumption-in-knowledge",
         "domain": "cafe",
-        "text": "The thermometer was calibrated."
+        "text": "Take thermometer T-2 as right. A check against a reference thermometer would replace that assumption with a calibration record."
     },
     {
         "id": "cafe-belief-in-knowledge",
@@ -862,7 +1000,7 @@
     {
         "id": "cafe-closed-world-assumption-in-reasoning-foundations",
         "domain": "cafe",
-        "text": "Within the authoritative register, absent approval records count as no recorded approval."
+        "text": "For this decision the register is complete, so a tray with no approval entry counts as unapproved."
     },
     {
         "id": "cafe-monotonic-reasoning-in-reasoning-foundations",
@@ -892,7 +1030,37 @@
     {
         "id": "cafe-entailment-in-reasoning-foundations",
         "domain": "cafe",
-        "text": "If every espresso machine is a machine, M-12 is a machine."
+        "text": "Every espresso machine is a machine, and M-12 is an espresso machine. So M-12 is a machine."
+    },
+    {
+        "id": "cafe-premise-in-reasoning-foundations",
+        "domain": "cafe",
+        "text": "“A latte requires milk” and “There is no milk in stock”.",
+        "scenario": "menu"
+    },
+    {
+        "id": "cafe-quantifier-in-reasoning-foundations",
+        "domain": "cafe",
+        "text": "On a menu of espresso and latte, “every drink needs milk” is false and “some drink needs milk” is true.",
+        "scenario": "menu"
+    },
+    {
+        "id": "cafe-necessary-condition-in-reasoning-foundations",
+        "domain": "cafe",
+        "text": "Milk is necessary for a latte: without milk there is none.",
+        "scenario": "menu"
+    },
+    {
+        "id": "cafe-sufficient-condition-in-reasoning-foundations",
+        "domain": "cafe",
+        "text": "A served latte is sufficient to show that milk was used.",
+        "scenario": "menu"
+    },
+    {
+        "id": "cafe-counterfactual-in-reasoning-foundations",
+        "domain": "cafe",
+        "text": "Had a second station been open, the queue at 08:30 would have been shorter.",
+        "scenario": "morning-rush"
     },
     {
         "id": "cafe-soundness-in-reasoning-foundations",
@@ -1017,7 +1185,7 @@
     {
         "id": "cafe-contract-in-capabilities",
         "domain": "cafe",
-        "text": "A drink-preparation capability accepts a recipe and produces a drink meeting it."
+        "text": "Give a recipe and ingredients, get a matching drink within five minutes. The café must supply working equipment."
     },
     {
         "id": "cafe-allocation-in-capabilities",
@@ -1047,7 +1215,17 @@
     {
         "id": "cafe-query-in-operations",
         "domain": "cafe",
-        "text": "Return all pending pastry batches."
+        "text": "Ask which pastry batches are still pending."
+    },
+    {
+        "id": "cafe-query-evaluation-in-operations",
+        "domain": "cafe",
+        "text": "The stock system counts the cartons in pantry A and answers 30."
+    },
+    {
+        "id": "cafe-structured-query-in-operations",
+        "domain": "cafe",
+        "text": "“batches where status = Pending”, written in the form the system accepts."
     },
     {
         "id": "cafe-traversal-in-operations",
@@ -1072,7 +1250,12 @@
     {
         "id": "cafe-aggregation-in-operations",
         "domain": "cafe",
-        "text": "Total cartons in the pantry and counter fridge."
+        "text": "Total the cartons in the pantry and the counter fridge."
+    },
+    {
+        "id": "cafe-data-aggregation-in-operations",
+        "domain": "cafe",
+        "text": "“Three staff on shift” replaces the three names."
     },
     {
         "id": "cafe-dependency-analysis-in-operations",
@@ -1097,7 +1280,7 @@
     {
         "id": "cafe-deduction-in-operations",
         "domain": "cafe",
-        "text": "Every espresso machine is a machine; M-12 is an espresso machine."
+        "text": "The café has every espresso machine descaled weekly. M-12 is an espresso machine. So M-12 is due for descaling every week."
     },
     {
         "id": "cafe-induction-in-operations",
@@ -1132,7 +1315,7 @@
     {
         "id": "cafe-entity-resolution-in-operations",
         "domain": "cafe",
-        "text": "Resolve M12 and M-12 to the same machine."
+        "text": "“M12” in a repair note and “M-12” on the machine share a code, a strong clue that they are one."
     },
     {
         "id": "cafe-ontology-learning-in-operations",
@@ -1147,12 +1330,12 @@
     {
         "id": "cafe-parsing-in-operations",
         "domain": "cafe",
-        "text": "Interpret a structured order definition."
+        "text": "Read “two lattes, the first with oat” and work out which drink gets oat milk."
     },
     {
         "id": "cafe-type-checking-in-operations",
         "domain": "cafe",
-        "text": "Reject text where a numeric quantity is required."
+        "text": "Notice that someone wrote a name in the quantity box."
     },
     {
         "id": "cafe-validation-in-operations",
@@ -1177,12 +1360,12 @@
     {
         "id": "cafe-proof-in-operations",
         "domain": "cafe",
-        "text": "Prove that stock is conserved in every allowed transfer."
+        "text": "In a stock transfer one count falls by as much as the other rises, so their sum stays the same."
     },
     {
         "id": "cafe-simulation-in-operations",
         "domain": "cafe",
-        "text": "Predict stock after moving cartons."
+        "text": "Run the morning rush with two stations and see how long people wait."
     },
     {
         "id": "cafe-planning-in-operations",
@@ -1192,12 +1375,12 @@
     {
         "id": "cafe-scheduling-in-operations",
         "domain": "cafe",
-        "text": "Reserve a coffee station for order O-12."
+        "text": "Give order O-12 a coffee station that is free and working at that time."
     },
     {
         "id": "cafe-optimization-in-operations",
         "domain": "cafe",
-        "text": "Minimize waiting time given available resources."
+        "text": "Cut the wait as far as the available staff hours allow."
     },
     {
         "id": "cafe-decision-making-in-operations",
@@ -1217,7 +1400,7 @@
     {
         "id": "cafe-reconciliation-in-operations",
         "domain": "cafe",
-        "text": "Place an incorrectly released tray on hold."
+        "text": "Show that released tray B-42 has one approval of two, then put it on hold."
     },
     {
         "id": "cafe-adaptation-in-operations",
@@ -1227,22 +1410,27 @@
     {
         "id": "cafe-mapping-in-operations",
         "domain": "cafe",
-        "text": "Map order properties to storage fields."
+        "text": "Match each box on the paper order slip to a field in the till."
     },
     {
         "id": "cafe-transformation-in-operations",
         "domain": "cafe",
-        "text": "Generate a data schema from the shared model."
+        "text": "Turn each order line into station tickets by the rule “one ticket per drink”."
     },
     {
         "id": "cafe-normalization-in-operations",
         "domain": "cafe",
-        "text": "Normalize machine IDs and measurement units."
+        "text": "Write “M12”, “m-12” and “M 12” all as M-12."
     },
     {
         "id": "cafe-projection-in-operations",
         "domain": "cafe",
-        "text": "Show only equipment dependencies."
+        "text": "A list of open orders that shows only their numbers and drinks."
+    },
+    {
+        "id": "cafe-projection-operation-in-operations",
+        "domain": "cafe",
+        "text": "Build the list of open orders from the full café records."
     },
     {
         "id": "cafe-generation-in-operations",
@@ -1262,7 +1450,7 @@
     {
         "id": "cafe-migration-in-operations",
         "domain": "cafe",
-        "text": "Add required approval evidence to existing batch records."
+        "text": "Move paper batch sheets into a new system without losing who approved each batch."
     },
     {
         "id": "cafe-formal-syntax-in-verification",
@@ -1282,7 +1470,7 @@
     {
         "id": "cafe-property-verification-in-verification",
         "domain": "cafe",
-        "text": "No released tray lacks sufficient approvals."
+        "text": "Only a machine that is ready may start."
     },
     {
         "id": "cafe-safety-in-verification",
@@ -1330,9 +1518,34 @@
         "text": "Every allowed transfer preserves nonnegative stock."
     },
     {
+        "id": "cafe-loop-invariant-in-verification",
+        "domain": "cafe",
+        "text": "While milk is reserved request by request, stock left always equals the start minus what was accepted."
+    },
+    {
+        "id": "cafe-loop-variant-in-verification",
+        "domain": "cafe",
+        "text": "The number of requests still to handle falls by one each round."
+    },
+    {
+        "id": "cafe-partial-correctness-in-verification",
+        "domain": "cafe",
+        "text": "If the reservation steps finish, every request has the right answer."
+    },
+    {
+        "id": "cafe-termination-in-verification",
+        "domain": "cafe",
+        "text": "A list of ten requests is done after ten rounds."
+    },
+    {
+        "id": "cafe-total-correctness-in-verification",
+        "domain": "cafe",
+        "text": "The reservation steps finish, and every request has the right answer."
+    },
+    {
         "id": "cafe-refinement-in-verification",
         "domain": "cafe",
-        "text": "Implement an atomic stock transfer using a transactional protocol."
+        "text": "Turn “move stock” into exact steps for staff that still keep the total unchanged."
     },
     {
         "id": "cafe-implementation-conformance-in-verification",
@@ -1347,7 +1560,7 @@
     {
         "id": "cafe-traceability-in-verification",
         "domain": "cafe",
-        "text": "Link the approval invariant to its tests and procedure."
+        "text": "Follow “trays on display have two approvals” from the requirement to the rule and to the test of it."
     },
     {
         "id": "cafe-scenario-in-decisions",
@@ -1357,7 +1570,7 @@
     {
         "id": "cafe-simulation-in-decisions",
         "domain": "cafe",
-        "text": "Simulate moving cartons between storage areas."
+        "text": "Try two staffing plans in a model. Choosing between them afterwards is a separate step."
     },
     {
         "id": "cafe-scenario-analysis-in-decisions",
@@ -1392,7 +1605,7 @@
     {
         "id": "cafe-optimization-in-decisions",
         "domain": "cafe",
-        "text": "Choose a schedule with less overtime."
+        "text": "A third barista shortens the queue but adds paid hours. Find the best balance for the stated goal."
     },
     {
         "id": "cafe-trade-off-in-decisions",
@@ -1402,7 +1615,7 @@
     {
         "id": "cafe-scheduling-in-decisions",
         "domain": "cafe",
-        "text": "Allocate barista shifts and equipment time."
+        "text": "Plan shifts so every hour has a barista, nobody works over eight hours and each machine serves one order at a time."
     },
     {
         "id": "cafe-policy-in-decisions",
@@ -1410,9 +1623,14 @@
         "text": "Prioritize eligible urgent orders."
     },
     {
+        "id": "cafe-decision-policy-in-decisions",
+        "domain": "cafe",
+        "text": "If there is under 500 ml of milk, restock first. Otherwise take the next order."
+    },
+    {
         "id": "cafe-deterministic-model-in-decisions",
         "domain": "cafe",
-        "text": "Stock decreases by exactly the transfer amount."
+        "text": "Take 3 cartons from 10 and the model gives 7, every time."
     },
     {
         "id": "cafe-stochastic-model-in-decisions",
@@ -1437,12 +1655,12 @@
     {
         "id": "cafe-serialization-in-transformation",
         "domain": "cafe",
-        "text": "Store a batch model as text."
+        "text": "Write an order as one line of text that the till can send to the kitchen."
     },
     {
         "id": "cafe-deserialization-in-transformation",
         "domain": "cafe",
-        "text": "Read it back into a runtime representation."
+        "text": "The kitchen screen turns that line back into a ticket with a drink, size and table."
     },
     {
         "id": "cafe-mapping-in-transformation",
@@ -1450,19 +1668,24 @@
         "text": "Batch ID maps to a storage key."
     },
     {
+        "id": "cafe-mapping-application-in-transformation",
+        "domain": "cafe",
+        "text": "Use the map from batch IDs to storage keys to store batch B-42."
+    },
+    {
         "id": "cafe-transformation-in-transformation",
         "domain": "cafe",
-        "text": "Generate validation rules from a schema."
+        "text": "Make checks from a form by rule: every required box becomes a check that rejects a blank."
     },
     {
         "id": "cafe-normalization-in-transformation",
         "domain": "cafe",
-        "text": "Convert milk volumes to a common unit."
+        "text": "Write “1 l”, “1 litre” and “1,000 ml” all as 1,000 ml."
     },
     {
         "id": "cafe-projection-in-transformation",
         "domain": "cafe",
-        "text": "Show only batch state and approvals."
+        "text": "A table with only each batch’s state and approvals."
     },
     {
         "id": "cafe-view-in-transformation",
@@ -1477,32 +1700,37 @@
     {
         "id": "cafe-materialization-in-transformation",
         "domain": "cafe",
-        "text": "Store derived eligibility explicitly for fast retrieval."
+        "text": "Write today’s total on the board instead of adding it up at every question."
     },
     {
         "id": "cafe-code-generation-in-transformation",
         "domain": "cafe",
-        "text": "Generate a data validator."
+        "text": "From the price sheet, the till automatically creates a working button for each drink, and pressing “Latte” charges its listed price."
     },
     {
         "id": "cafe-reverse-engineering-in-transformation",
         "domain": "cafe",
-        "text": "Recover order-system integration contracts from source files."
+        "text": "Taste and weigh a house blend to work out its recipe."
     },
     {
         "id": "cafe-round-trip-engineering-in-transformation",
         "domain": "cafe",
-        "text": "Reflect accepted contract changes into the model."
+        "text": "When staff change how a tray is checked, the written procedure is updated too, and the reverse."
     },
     {
         "id": "cafe-structural-diff-in-transformation",
         "domain": "cafe",
-        "text": "A pastry batch gains a new property."
+        "text": "The new order form has an extra box for allergies."
     },
     {
         "id": "cafe-semantic-diff-in-transformation",
         "domain": "cafe",
-        "text": "Release requires three approvals instead of two."
+        "text": "Two versions of the form differ by a required box for a third approval, so a tray with two approvals now has to wait."
+    },
+    {
+        "id": "cafe-model-composition-in-transformation",
+        "domain": "cafe",
+        "text": "Join the carton count to the latte recipe through millilitres of milk."
     },
     {
         "id": "cafe-interoperability-in-interoperability",
@@ -1522,7 +1750,7 @@
     {
         "id": "cafe-semantic-equivalence-in-interoperability",
         "domain": "cafe",
-        "text": "Two approval formulas yield identical eligibility for all allowed states."
+        "text": "“At least two approvals” and “more than one approval” accept exactly the same trays."
     },
     {
         "id": "cafe-portability-in-interoperability",
@@ -1532,12 +1760,12 @@
     {
         "id": "cafe-compatibility-in-interoperability",
         "domain": "cafe",
-        "text": "An old till client understands a newly optional field."
+        "text": "A new till and an old coffee station can still work together."
     },
     {
         "id": "cafe-adapter-in-interoperability",
         "domain": "cafe",
-        "text": "Translate a coffee machine reading into a canonical format."
+        "text": "A converter turns a machine’s °F reading into the °C that the log expects."
     },
     {
         "id": "cafe-mapping-loss-in-interoperability",
@@ -1557,7 +1785,7 @@
     {
         "id": "cafe-realization-in-realization",
         "domain": "cafe",
-        "text": "An automatic coffee machine prepares a drink."
+        "text": "A barista at a hand machine and an automatic machine each deliver “make an espresso”."
     },
     {
         "id": "cafe-executor-in-realization",
@@ -1567,22 +1795,22 @@
     {
         "id": "cafe-interpreter-in-realization",
         "domain": "cafe",
-        "text": "A runtime evaluates a release transition."
+        "text": "A new barista makes a drink by following the recipe card line by line."
     },
     {
         "id": "cafe-compiler-in-realization",
         "domain": "cafe",
-        "text": "Generate a function that checks a release policy."
+        "text": "Turn a written recipe into the button settings that machine M-12 follows."
     },
     {
         "id": "cafe-binding-in-realization",
         "domain": "cafe",
-        "text": "Bind BrewEspresso to coffee machine M-12."
+        "text": "Decide that “brew espresso” is done on machine M-12."
     },
     {
         "id": "cafe-adapter-in-realization",
         "domain": "cafe",
-        "text": "Translate a preparation request to device commands."
+        "text": "A fitting lets a new milk jug sit on the old steam wand."
     },
     {
         "id": "cafe-actuator-in-realization",
@@ -1602,7 +1830,7 @@
     {
         "id": "cafe-controller-in-realization",
         "domain": "cafe",
-        "text": "Maintain milk stock above a target."
+        "text": "A stock monitor watches the milk level and reorders when it falls below the target."
     },
     {
         "id": "cafe-desired-state-in-realization",
@@ -1617,7 +1845,7 @@
     {
         "id": "cafe-reconciliation-loop-in-realization",
         "domain": "cafe",
-        "text": "Detect an incorrectly released tray and initiate a hold."
+        "text": "After each delivery, compare the fridge with the stock target, order what is still missing, then check again."
     },
     {
         "id": "cafe-human-execution-in-realization",
@@ -1647,17 +1875,17 @@
     {
         "id": "cafe-semantic-diff-in-evolution",
         "domain": "cafe",
-        "text": "A previously eligible tray is no longer eligible."
+        "text": "A third approval box is added to the form and made required, so a tray that was eligible yesterday now has to wait."
     },
     {
         "id": "cafe-patch-in-evolution",
         "domain": "cafe",
-        "text": "Add an approval evidence field."
+        "text": "A correction slip: cross out “2 approvals” and write “3”."
     },
     {
         "id": "cafe-migration-in-evolution",
         "domain": "cafe",
-        "text": "Populate a new required allergen-check field."
+        "text": "Move old records to a form with an allergen box, keeping every earlier check and its date."
     },
     {
         "id": "cafe-schema-evolution-in-evolution",
@@ -1687,32 +1915,37 @@
     {
         "id": "cafe-deprecation-in-evolution",
         "domain": "cafe",
-        "text": "Retire the old status value."
+        "text": "The menu marks an old drink “last month” before dropping it."
     },
     {
         "id": "cafe-compatibility-in-evolution",
         "domain": "cafe",
-        "text": "Old batch records remain valid after an optional field is added."
+        "text": "This year’s till can use last year’s order records."
+    },
+    {
+        "id": "cafe-version-compatibility-in-evolution",
+        "domain": "cafe",
+        "text": "Batch records written before the allergy box was added still pass."
     },
     {
         "id": "cafe-synchronization-in-evolution",
         "domain": "cafe",
-        "text": "Update a derived stock view."
+        "text": "The stock screen is brought up to date with the shelves."
     },
     {
         "id": "cafe-self-modeling-in-evolution",
         "domain": "cafe",
-        "text": "A model records its own schema revision."
+        "text": "The stock system keeps a description of its own reorder rule."
     },
     {
         "id": "cafe-reflection-in-evolution",
         "domain": "cafe",
-        "text": "Discover supported actions dynamically."
+        "text": "Before offering to help, an assistant checks its own list of supported actions."
     },
     {
         "id": "cafe-self-modification-in-evolution",
         "domain": "cafe",
-        "text": "Propose a new display-policy rule."
+        "text": "The stock system proposes reordering below 600 ml of milk instead of 500 ml. The manager adopts it, the system rewrites its rule, and at 550 ml it now orders."
     },
     {
         "id": "cafe-authority-in-governance",
@@ -1757,7 +1990,7 @@
     {
         "id": "cafe-traceability-in-governance",
         "domain": "cafe",
-        "text": "Connect a rule to its evidence and tests."
+        "text": "Follow a rule to the person who approved it and to the test that shows it is enforced."
     },
     {
         "id": "cafe-controlled-evolution-in-governance",
@@ -1812,7 +2045,7 @@
     {
         "id": "cafe-model-at-runtime-in-living",
         "domain": "cafe",
-        "text": "A live order and capacity model."
+        "text": "Before it promises a waiting time, the till checks its current picture of open orders and free machines."
     },
     {
         "id": "cafe-digital-twin-in-twins",
@@ -1827,7 +2060,7 @@
     {
         "id": "cafe-observation-in-twins",
         "domain": "cafe",
-        "text": "Fridge temperature reading."
+        "text": "A sensor measures the fridge temperature."
     },
     {
         "id": "cafe-state-estimation-in-twins",
@@ -1837,7 +2070,7 @@
     {
         "id": "cafe-drift-in-twins",
         "domain": "cafe",
-        "text": "Recorded milk stock differs from counted stock."
+        "text": "Week by week, the counted milk falls a little further below the recorded stock."
     },
     {
         "id": "cafe-feedback-loop-in-twins",
@@ -1857,12 +2090,12 @@
     {
         "id": "cafe-reconciliation-in-twins",
         "domain": "cafe",
-        "text": "Hold an improperly released tray pending review."
+        "text": "The register says 12 cartons and the count finds 10. Report the gap, then correct the record."
     },
     {
         "id": "cafe-control-action-in-twins",
         "domain": "cafe",
-        "text": "Adjust espresso brewing parameters within safe limits."
+        "text": "Adjust the grind and brewing time within safe limits."
     },
     {
         "id": "cafe-model-centric-system-in-organizations",
@@ -1887,7 +2120,7 @@
     {
         "id": "cafe-spec-driven-development-in-organizations",
         "domain": "cafe",
-        "text": "Generate and test a release contract."
+        "text": "Write down what a correct drink is before training starts, then check each new drink against it."
     },
     {
         "id": "cafe-operational-model-in-organizations",
@@ -1922,7 +2155,7 @@
     {
         "id": "cafe-entity-resolution-in-ai",
         "domain": "cafe",
-        "text": "Match “Coffee machine 12” with M-12."
+        "text": "Two records both say “coffee machine”. A shared name is a weaker clue than a shared code, because the café may have two."
     },
     {
         "id": "cafe-semantic-retrieval-in-ai",
@@ -1937,12 +2170,12 @@
     {
         "id": "cafe-agentic-planning-in-ai",
         "domain": "cafe",
-        "text": "Find an alternative station for a delayed order."
+        "text": "The scheduling assistant works out how to serve a delayed order at another station."
     },
     {
         "id": "cafe-tool-binding-in-ai",
         "domain": "cafe",
-        "text": "Bind a stock query to the inventory service."
+        "text": "Connect the question “how much milk is left?” to the stock system that can answer it."
     },
     {
         "id": "cafe-human-oversight-in-ai",
@@ -1982,7 +2215,7 @@
     {
         "id": "cafe-event-centered-modeling-in-methodology",
         "domain": "cafe",
-        "text": "Trace OrderAccepted → BatchPrepared → BatchReleased."
+        "text": "Trace “order accepted”, then “batch prepared”, then “batch released”."
     },
     {
         "id": "cafe-capability-based-modeling-in-methodology",

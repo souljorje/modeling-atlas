@@ -97,9 +97,9 @@
     },
     {
         "id": "evidence",
-        "meaning": "The subject gives a reason to believe the object.",
-        "wording": "supports",
-        "reverseWording": "is supported by"
+        "meaning": "The subject can give a reason to believe the object.",
+        "wording": "can support",
+        "reverseWording": "can be supported by"
     },
     {
         "id": "origin",
@@ -156,12 +156,6 @@
         "reverseWording": "is compared by"
     },
     {
-        "id": "version-comparison",
-        "meaning": "The subject compares versions of the object to find what changed.",
-        "wording": "compares versions of",
-        "reverseWording": "has its versions compared by"
-    },
-    {
         "id": "enablement",
         "meaning": "The subject provides what the object needs in order to happen.",
         "wording": "makes possible",
@@ -196,5 +190,53 @@
         "meaning": "The subject cannot do its work without the object.",
         "wording": "relies on",
         "reverseWording": "is relied on by"
+    },
+    {
+        "id": "reference",
+        "meaning": "The subject picks out the object.",
+        "wording": "points to",
+        "reverseWording": "is pointed to by"
+    },
+    {
+        "id": "application",
+        "meaning": "The subject puts the object to work on a particular case.",
+        "wording": "applies",
+        "reverseWording": "is applied by"
+    },
+    {
+        "id": "answer",
+        "meaning": "The subject works out a response to the object.",
+        "wording": "answers",
+        "reverseWording": "is answered by"
+    },
+    {
+        "id": "fulfillment",
+        "meaning": "The subject delivers what the object promises or asks for.",
+        "wording": "fulfills",
+        "reverseWording": "is fulfilled by"
+    },
+    {
+        "id": "study",
+        "meaning": "The subject is a field that examines the object.",
+        "wording": "studies",
+        "reverseWording": "is studied by"
+    },
+    {
+        "id": "questions",
+        "meaning": "The subject asks, about one field, what the object asks in general.",
+        "wording": "takes up the questions of",
+        "reverseWording": "raises the questions for"
+    },
+    {
+        "id": "contrast",
+        "meaning": "The two differ on one clear point, so each helps to explain the other.",
+        "wording": "contrasts with",
+        "reverseWording": "contrasts with"
+    },
+    {
+        "id": "detection",
+        "meaning": "The subject can find cases of the object.",
+        "wording": "can detect",
+        "reverseWording": "can be detected by"
     }
 ]

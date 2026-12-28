@@ -1,7 +1,7 @@
 {
     "philosophy": [
-        "A recipe tells you how to make a drink. A cost sheet tells you what it costs. Both leave something out.",
-        "A projection maps a system state to selected attributes. Two different states can have the same projection."
+        "A map shows the streets and leaves out the birds. Every model keeps some things and drops others.",
+        "A projection is the view that keeps selected attributes of a system’s state and drops the rest. Two different states can have the same projection."
     ],
     "systems": [
         "Draw a boundary around the counter. What crosses it in each direction?",

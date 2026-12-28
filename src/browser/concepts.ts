@@ -1,15 +1,36 @@
 import { depth, links } from './data.ts';
 import { child, element, instance } from './dom.ts';
 
+const panel = document.createElement('dialog');
+// The button that opened the panel. Focus returns to it on close.
+let opener: HTMLElement | null = null;
+
+// Search takes the place of an open panel. This closes the panel without focusing its opener, and
+// returns the opener, so that closing search can focus it.
+export function dismissConcept() {
+    if (!panel.open) return null;
+    panel.close();
+    return opener;
+}
+
 (() => {
-    const panel = document.createElement('dialog');
     panel.className = 'concept-panel';
     panel.setAttribute('aria-labelledby', 'concept-title');
     document.body.append(panel);
+    function close() {
+        panel.close();
+        opener?.focus({ preventScroll: true });
+    }
+    panel.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        close();
+    });
     function show(id: string) {
         const row = element(id, HTMLTableRowElement),
             section = instance(row.closest('.section'), HTMLElement, '.section');
-        const [term = '', meaning = '', example = ''] = [...row.cells].map((c) => c.textContent);
+        const [term = '', , example = ''] = [...row.cells].map((c) => c.textContent);
+        // The copy keeps the clarification and depth, which the styles show by reading depth.
+        const meaning = [...(row.cells[1]?.childNodes ?? [])].map((n) => n.cloneNode(true));
         const others = [...section.querySelectorAll('[data-inspect]')].filter(
             (b) => b.getAttribute('data-inspect') !== id,
         );
@@ -21,7 +42,7 @@ import { child, element, instance } from './dom.ts';
         const find = (s: string) => child(panel, s, HTMLElement);
         find('.meta').textContent = section.dataset.searchTitle ?? null;
         find('h2').textContent = term;
-        find('p').textContent = meaning;
+        find('p').replaceChildren(...meaning);
         find('h3+p').textContent = example;
         const graph = document.createElement('div');
         graph.className = 'neighbors';
@@ -95,10 +116,12 @@ import { child, element, instance } from './dom.ts';
         'click',
         (e) => {
             if (!(e.target instanceof Element)) return;
-            const button = e.target.closest('[data-inspect]');
-            if (button) show(button.getAttribute('data-inspect') ?? '');
-            else if (e.target.closest('.concept-panel a,.close-term') || e.target === panel)
-                panel.close();
+            const button = e.target.closest<HTMLElement>('[data-inspect]');
+            if (button) {
+                if (!panel.open) opener = button;
+                show(button.getAttribute('data-inspect') ?? '');
+            } else if (e.target.closest('.concept-panel a')) panel.close();
+            else if (e.target.closest('.close-term') || e.target === panel) close();
         },
         true,
     );
